@@ -38,6 +38,6 @@ One-way effect: visitor codes older than one day that 2.27.0 purged are not rest
 ## Publication status
 
 * GitHub: `Umarjaum/PublishRank` main contains the 2.27.0 release commit; annotated tag `v2.27.0` and the public release are live at https://github.com/Umarjaum/PublishRank/releases/tag/v2.27.0. The attached ZIP SHA-256 is `831fe3e452822e88ad2d1a9e92e85899ca4c3dba6fc9e974168c5a25dba66ecb`.
-* WordPress.org SVN: trunk release committed as r3850397; tag `2.27.0` created as r3850400. The tag export was verified against the installable ZIP: all 385 paths and file contents match, and the trunk working copy is clean.
+* WordPress.org SVN: trunk release committed as r3850397; tag `2.27.0` created as r3850400. The tag export was verified against the installable ZIP: all 385 paths and file contents match, and the trunk working copy is clean. The public API reports version 2.27.0; the official download returned HTTP 200 and its archive has the same 385 paths and file hashes as the built ZIP.
 * Official websites: the PublishRank site and UmarJaum site commits are pushed to their `main` branches. Live release pages, reports, screenshots, download ZIP and PublishRank JSON feed returned HTTP 200; the feed reports `latest_version` 2.27.0.
 * Regenerate `languages/publishrank.pot` (`wp i18n make-pot . languages/publishrank.pot`) and update the Urdu translation for the new strings.
