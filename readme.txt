@@ -9,13 +9,13 @@ License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: publishrank
 
-Free WordPress SEO for businesses, publishers and newsrooms: metadata, schema, sitemaps, Local SEO, WooCommerce SEO and redirects.
+Prepare WordPress pages for search engines and relevant search queries with metadata, schema, sitemaps, Local SEO and WooCommerce SEO.
 
 == Description ==
 
 PublishRank 2.27.0 fixes News sitemap eligibility so editing an older article does not make it appear newly published, adds server-side Do Not Track / Global Privacy Control handling and visitor opt-out for first-party analytics, protects editorial SEO data in REST responses, and improves sitemap cache freshness and article-score feedback. The supplied report records 321 integration checks and 161 browser checks on a disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite site; the owner's live site was not accessed or tested. The new test harness files named in the report were not supplied and are absent from the published source tree, so those results cannot be independently rerun from it. Review compatibility notes and back up before updating a production site.
 
-PublishRank is a free, open-source WordPress SEO plugin for businesses, stores, service providers, bloggers, creators, news publishers, newspapers, magazines and editorial teams. It brings technical SEO, Local SEO, WooCommerce SEO, site maintenance and optional newsroom workflows together. Compare the feature set with your current setup before switching; features and workflows are not identical across plugins.
+PublishRank is a free, open-source WordPress SEO plugin for businesses, stores, service providers, bloggers, creators, publishers, newsrooms and websites of every kind. It helps prepare pages for search engines and improve discoverability for relevant public search queries with SEO metadata, structured data, XML and News sitemaps, Local SEO, WooCommerce SEO, redirects and technical tools. Compare the feature set with your current setup before switching; features and workflows are not identical across plugins.
 
 Requires WordPress 6.3+ and PHP 7.4+; tested up to WordPress 7.1. The 2.27.0 report records WordPress 7.1.5, PHP 8.4.28 and SQLite. WordPress 6.3, PHP 7.4, MySQL/MariaDB, multisite, WooCommerce and multilingual integrations were not tested in that release round.
 
