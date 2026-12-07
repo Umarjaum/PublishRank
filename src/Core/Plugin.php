@@ -362,6 +362,19 @@ final class Plugin {
 			add_action( 'update_option_publishrank_seo_publisher_name', $invalidate, 20 );
 			add_action( 'update_option_publishrank_seo_publisher_logo', $invalidate, 20 );
 			add_action( 'update_option_publishrank_seo_publisher_type', $invalidate, 20 );
+			// 2.27.0: a changed site address or permalink structure changes every sitemap URL; without this,
+			// cached sitemap files kept the old address (for example after an http -> https or domain move).
+			foreach ( array( 'home', 'siteurl', 'permalink_structure', 'blogname', 'timezone_string', 'gmt_offset' ) as $core_option ) {
+				add_action( 'update_option_' . $core_option, $invalidate, 20 );
+			}
+			// Category changes can move an article in or out of the News sitemap (excluded categories).
+			add_action(
+				'set_object_terms',
+				static function () {
+					SitemapCursorStore::bump( 'news' );
+				},
+				21
+			);
 		$this->register_output_cache_invalidation();
 		foreach ( array( 'publishrank_primary_url', 'publishrank_media_host', 'publishrank_cdn_enabled', 'publishrank_cdn_host', 'publishrank_video_host', 'publishrank_api_host', 'publishrank_publication_short_name', 'publishrank_default_language', 'publishrank_indexnow_enabled', 'publishrank_indexnow_key', 'publishrank_indexnow_key_location', 'publishrank_indexnow_post_types', 'publishrank_seo_multilingual_enabled', 'publishrank_seo_hreflang_map', 'publishrank_seo_x_default_url', 'publishrank_default_locale', 'publishrank_timezone', 'publishrank_country', 'publishrank_copyright', 'publishrank_contact', 'publishrank_social_profiles', 'publishrank_author_mode', 'publishrank_seo_title_separator', 'publishrank_seo_default_robots', 'publishrank_seo_default_social_image', 'publishrank_seo_twitter_site', 'publishrank_sitemap_stylesheet', 'publishrank_robots_enabled', 'publishrank_robots_sitemaps', 'publishrank_robots_block_ai', 'publishrank_robots_custom', 'publishrank_seo_title_template_home', 'publishrank_seo_title_template_post', 'publishrank_seo_title_template_page', 'publishrank_seo_title_template_archive' ) as $setting ) {
 			add_action( 'update_option_' . $setting, $invalidate, 20 ); }

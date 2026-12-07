@@ -8,9 +8,16 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 		global $wpdb;
 		// Opt-in full erase (default OFF). Read before options are deleted below.
 		$delete_data = (bool) get_option( 'publishrank_delete_data_on_uninstall', 0 );
-		foreach ( array( 'publishrank_websub_ping', 'uj_newsroom_purge_trash', 'publishrank_404_retention', 'publishrank_shield_daily', 'publishrank_ai_log_retention', 'publishrank_ai_refresh_ip_lists', 'publishrank_ai_rdns_batch', 'publishrank_ai_citation_batch', 'publishrank_ai_citation_schedule' ) as $publishrank_hook ) {
+		foreach ( array( 'publishrank_websub_ping', 'uj_newsroom_purge_trash', 'publishrank_404_retention', 'publishrank_shield_daily', 'publishrank_ai_log_retention', 'publishrank_ai_refresh_ip_lists', 'publishrank_ai_rdns_batch', 'publishrank_ai_citation_batch', 'publishrank_ai_citation_schedule', 'publishrank_traffic_daily', 'publishrank_daily_analytics_snapshot' ) as $publishrank_hook ) {
 			wp_unschedule_hook( $publishrank_hook );
 		}
+		// 2.27.0: pseudonymous visitor codes have no value after removal; always erase them and the daily salt.
+		$publishrank_seen = $wpdb->prefix . 'publishrank_traffic_seen';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $publishrank_seen ) ) ) === $publishrank_seen ) {
+			$wpdb->query( $wpdb->prepare( 'DELETE FROM %i', $publishrank_seen ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+		delete_option( 'publishrank_traffic_salt' );
 		if ( $delete_data ) {
 			require_once plugin_dir_path( __FILE__ ) . 'src/Core/Database.php';
 			require_once plugin_dir_path( __FILE__ ) . 'src/Core/Capabilities.php';

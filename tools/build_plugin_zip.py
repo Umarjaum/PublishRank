@@ -26,6 +26,9 @@ OMIT_TOP_LEVEL = {
     "phpcs.xml.dist",
     "phpunit.xml.dist",
     "phpstan.neon",
+    "VERIFICATION-REPORT.md",
+    "VERIFICATION-REPORT-2.25.0.md",
+    "VERIFICATION-REPORT-2.25.1.md",
 }
 OMIT_PATH_PARTS = {"node_modules"}
 OMIT_FILE_NAMES = {

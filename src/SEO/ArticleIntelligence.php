@@ -252,6 +252,7 @@ final class ArticleIntelligence {
 				'checks'   => self::check_summary( $report ),
 				'keyphrase' => isset( $report['current']['keyphrase'] ) ? (string) $report['current']['keyphrase'] : '',
 				'combined'  => (int) $report['combined_score'],
+				'note'      => isset( $report['score_note'] ) ? (string) $report['score_note'] : '',
 			)
 		);
 	}
@@ -991,12 +992,48 @@ final class ArticleIntelligence {
 		// REST) reads this value, so the same post always shows the same number.
 		$content_score = $score;
 		$score         = $kp_result ? KeyphraseAnalyzer::combine( $content_score, $kp_result ) : $content_score;
+		// 2.27.0: honest ceilings. A weighted average let a 45-word story with three failed checks score 88
+		// ("Good") because many small checks passed. Thin content and repeated failures now limit the result.
+		$failed  = 0;
+		$is_thin = false;
+		foreach ( $checks as $check ) {
+			if ( 'bad' === $check['status'] ) {
+				++$failed;
+				if ( 'structure_length' === $check['id'] ) {
+					$is_thin = true;
+				}
+			}
+		}
+		$ceiling      = 100;
+		$ceiling_note = '';
+		if ( $is_thin ) {
+			$ceiling      = 69;
+			$ceiling_note = __( 'The score is limited to 69 while the article is too short.', 'publishrank' );
+		} elseif ( $failed >= 3 ) {
+			$ceiling      = 79;
+			$ceiling_note = __( 'The score is limited to 79 while three or more checks fail.', 'publishrank' );
+		}
+		/**
+		 * Filters the highest score an article can receive for its current failed checks.
+		 *
+		 * @param int   $ceiling 100, 79 (three or more failed checks) or 69 (too short).
+		 * @param array $checks  All checks.
+		 * @param array $d       Analysed data.
+		 */
+		$ceiling = max( 0, min( 100, (int) apply_filters( 'publishrank_seo_score_ceiling', $ceiling, $checks, $d ) ) );
+		if ( $score <= $ceiling ) {
+			$ceiling_note = '';
+		}
+		$content_score = min( $content_score, $ceiling );
+		$score         = min( (int) $score, $ceiling );
 		$score         = (int) apply_filters( 'publishrank_seo_score', max( 0, min( 100, (int) $score ) ), $d );
 
 		return array(
 			'score'       => $score,
 			'content_score' => $content_score,
 			'combined_score' => $score,
+			'score_ceiling'  => $ceiling,
+			'score_note'     => $ceiling_note,
 			'keyphrases'  => $kp_result,
 			'rating'      => $score >= 80 ? 'good' : ( $score >= 55 ? 'ok' : 'bad' ),
 			'groups'      => $groups,

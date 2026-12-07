@@ -162,10 +162,13 @@ final class PublishingDesk {
 		$out = array();
 		foreach ( array_slice( $hits, 0, $limit ) as $h ) {
 			// Links are built only for the matches actually returned (permalinks cost a lookup each).
-			$row   = $h[0];
-			$out[] = array(
-				'id'     => $row[0],
-				'title'  => html_entity_decode( $row[1], ENT_QUOTES, 'UTF-8' ),
+			$row = $h[0];
+			// 2.27.0: an unpublished headline is shown only to users who may open that post. Others still get
+			// the duplicate warning, without the wording of a colleague's draft.
+			$visible = 'publish' === $row[2] || current_user_can( 'edit_post', $row[0] );
+			$out[]   = array(
+				'id'     => $visible ? $row[0] : 0,
+				'title'  => $visible ? html_entity_decode( $row[1], ENT_QUOTES, 'UTF-8' ) : __( 'An unpublished story by another author', 'publishrank' ),
 				'status' => $row[2],
 				'date'   => $row[3],
 				'score'  => $h[1],

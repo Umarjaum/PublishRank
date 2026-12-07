@@ -90,7 +90,7 @@
 		var label = t[LABEL[b]] || '';
 		var rating = card.querySelector('[data-pr-esc-rating]'); if (rating) { rating.textContent = label; }
 		var pillLabel = card.querySelector('[data-pr-esc-pill-label]'); if (pillLabel) { pillLabel.textContent = label; }
-		var msg = card.querySelector('[data-pr-esc-msg]'); if (msg) { msg.textContent = t[MSG[b]] || ''; }
+		var msg = card.querySelector('[data-pr-esc-msg]'); if (msg) { msg.textContent = ((t[MSG[b]] || '') + (data.note ? ' ' + data.note : '')).trim(); }
 		if (data.stats) {
 			['words', 'images', 'internal', 'external'].forEach(function (k) {
 				var el = card.querySelector('[data-pr-esc-metric="' + k + '"]');

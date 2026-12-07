@@ -221,6 +221,14 @@ final class MetaGenerator {
 		if ( is_singular() ) {
 			return $this->canonical_for_post( get_queried_object_id() );
 		}
+		// 2.27.0: a search-results page is its own address. It used to fall through to the homepage URL, so a
+		// noindex search page claimed the homepage as canonical and reused the homepage schema IDs.
+		if ( is_search() ) {
+			$search_url = PublicationProfile::normalize_url( (string) get_search_link() );
+			if ( $search_url ) {
+				return $search_url;
+			}
+		}
 		$paged = max( 1, (int) get_query_var( 'paged' ) );
 		$posts_page = self::posts_page_id();
 		if ( $posts_page && 1 === $paged ) {
@@ -301,13 +309,15 @@ final class MetaGenerator {
 		$tags     = get_the_tags( $post_id );
 		if ( ! empty( $tags ) && is_array( $tags ) ) {
 			$keywords = array_map( 'wp_strip_all_tags', wp_list_pluck( $tags, 'name' ) ); }
-		$focus = PostMeta::get( $post_id, PostMeta::FOCUS_KEYWORD, '' );
-		if ( $focus ) {
-			$keywords[] = $focus; }
-		$primary = PostMeta::get( $post_id, PostMeta::PRIMARY_KEYPHRASE, '' );
-		if ( $primary ) {
-			$keywords[] = $primary; }
-		$keywords = array_merge( $keywords, PostMeta::get_list( $post_id, PostMeta::SECONDARY_KEYPHRASES ), PostMeta::get_list( $post_id, PostMeta::RELATED_TERMS ) );
+		if ( PostMeta::keyphrases_are_public( (int) $post_id ) ) {
+			$focus = PostMeta::get( $post_id, PostMeta::FOCUS_KEYWORD, '' );
+			if ( $focus ) {
+				$keywords[] = $focus; }
+			$primary = PostMeta::get( $post_id, PostMeta::PRIMARY_KEYPHRASE, '' );
+			if ( $primary ) {
+				$keywords[] = $primary; }
+			$keywords = array_merge( $keywords, PostMeta::get_list( $post_id, PostMeta::SECONDARY_KEYPHRASES ), PostMeta::get_list( $post_id, PostMeta::RELATED_TERMS ) );
+		}
 		return array_values( array_unique( array_filter( array_map( 'wp_strip_all_tags', $keywords ) ) ) );
 	}
 
@@ -347,6 +357,10 @@ final class MetaGenerator {
 	private function context_title( $context ) {
 		if ( 'home' === $context ) {
 			return \PublishRankSEO\Core\PublicationProfile::site_name();
+		}
+		if ( is_search() ) {
+			/* translators: %s: the words the visitor searched for. */
+			return sprintf( __( 'Search results for “%s”', 'publishrank' ), wp_strip_all_tags( (string) get_search_query( false ) ) );
 		}
 		if ( function_exists( 'get_the_archive_title' ) && ( is_archive() || is_search() ) ) {
 			return wp_strip_all_tags( (string) get_the_archive_title() );

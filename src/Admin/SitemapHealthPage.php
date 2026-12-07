@@ -420,11 +420,11 @@ final class SitemapHealthPage {
 		$no   = __( 'No', 'publishrank' );
 		$rows = array(
 			array( __( 'Provider enabled', 'publishrank' ), $d['enabled'] ? $yes : __( 'No. Switch on Google News above.', 'publishrank' ), $d['enabled'] ? 'good' : 'warn' ),
-			array( __( 'Sitemap status', 'publishrank' ), ! $d['enabled'] ? __( 'Off', 'publishrank' ) : ( $is_empty ? __( 'Empty: no new or updated articles in the time window', 'publishrank' ) : sprintf( /* translators: 1: total articles, 2: new articles, 3: updated articles. */ __( 'Has %1$d articles (%2$d new, %3$d updated)', 'publishrank' ), (int) $d['eligible'], (int) $d['new'], (int) $d['updated'] ) ), ! $d['enabled'] ? '' : ( $is_empty ? 'warn' : 'good' ) ),
+			array( __( 'Sitemap status', 'publishrank' ), ! $d['enabled'] ? __( 'Off', 'publishrank' ) : ( $is_empty ? __( 'Empty: no articles published inside the time window', 'publishrank' ) : sprintf( /* translators: 1: total articles, 2: articles not edited since publication, 3: articles edited after publication. */ __( 'Has %1$d articles (%2$d unchanged, %3$d edited since publication)', 'publishrank' ), (int) $d['eligible'], (int) $d['new'], (int) $d['updated'] ) ), ! $d['enabled'] ? '' : ( $is_empty ? 'warn' : 'good' ) ),
 			array( __( 'Listed in sitemap index', 'publishrank' ), $in_index ? $yes : $no, $in_index ? 'good' : ( $d['enabled'] ? 'bad' : '' ) ),
 			array( __( 'Returns valid XML', 'publishrank' ), $valid ? $yes : $no, $valid ? 'good' : ( $d['enabled'] ? 'bad' : '' ) ),
 			array( __( 'Publication window', 'publishrank' ), sprintf( /* translators: %d: hours */ __( '%d hours', 'publishrank' ), (int) $d['window_hours'] ), '' ),
-			array( __( 'Updated articles', 'publishrank' ), $d['include_modified'] ? sprintf( /* translators: %d: hours */ __( 'Included for %d hours after an edit', 'publishrank' ), (int) $d['modified_window_hours'] ) : __( 'Not included. Enable under Settings → News SEO and sitemaps.', 'publishrank' ), '' ),
+			array( __( 'Edited articles', 'publishrank' ), __( 'Listed only while the original publication date is inside the window. An edit never brings an older article back.', 'publishrank' ), '' ),
 			array( __( 'Eligible articles now', 'publishrank' ), (int) $d['eligible'] . ' (' . sprintf( /* translators: %d: files */ _n( '%d file', '%d files', (int) $d['shards'], 'publishrank' ), (int) $d['shards'] ) . ')', '' ),
 			array( __( 'Publication name / language', 'publishrank' ), ( '' !== (string) $d['publication'] ? $d['publication'] : '—' ) . ' / ' . $d['language'], '' === (string) $d['publication'] ? 'warn' : '' ),
 			array( __( 'Last generated', 'publishrank' ), $d['generated_at'] ? gmdate( 'Y-m-d H:i', (int) $d['generated_at'] ) . ' UTC' : __( 'Not yet', 'publishrank' ), '' ),

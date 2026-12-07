@@ -48,10 +48,17 @@ abstract class AbstractPostProvider implements SitemapProviderInterface {
 				return $cache[ $key ] = (int) $opt['n'];
 			}
 			if ( time() - (int) $opt['t'] < 6 * HOUR_IN_SECONDS && ! wp_doing_cron() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
-				if ( ! wp_next_scheduled( 'publishrank_sitemap_recount', array( $slug ) ) ) {
+				$due = wp_next_scheduled( 'publishrank_sitemap_recount', array( $slug ) );
+				if ( ! $due ) {
 					wp_schedule_single_event( time() + 30, 'publishrank_sitemap_recount', array( $slug ) );
+					return $cache[ $key ] = (int) $opt['n'];
 				}
-				return $cache[ $key ] = (int) $opt['n'];
+				// 2.27.0: when the background recount is more than two minutes overdue, WP-Cron is not running.
+				// Count now instead of serving the old total (and a sitemap index with missing files) for hours.
+				if ( $due > time() - 2 * MINUTE_IN_SECONDS ) {
+					return $cache[ $key ] = (int) $opt['n'];
+				}
+				wp_unschedule_event( $due, 'publishrank_sitemap_recount', array( $slug ) );
 			}
 		}
 		return $cache[ $key ] = $this->count_now();

@@ -16,7 +16,8 @@ body.toplevel_page_publishrank-seo-dashboard #wpbody-content .pr-modules-dash { 
 body.toplevel_page_publishrank-seo-dashboard #wpbody-content .pr-modules-grid--compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 10px; align-items: stretch; }
 body.toplevel_page_publishrank-seo-dashboard #wpbody-content .pr-modules-grid--compact .pr-module { box-sizing: border-box; min-height: 64px; align-items: center; }
 body.toplevel_page_publishrank-seo-dashboard #wpbody-content .pr-modules-grid--compact .pr-module__body { min-width: 0; }
-body.toplevel_page_publishrank-seo-dashboard #wpbody-content .pr-modules-grid--compact .pr-module__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 2.27.0: feature names wrap onto a second line instead of being cut off ("Google News …"). */
+body.toplevel_page_publishrank-seo-dashboard #wpbody-content .pr-modules-grid--compact .pr-module__title { overflow: hidden; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; line-height: 1.25; }
 body.toplevel_page_publishrank-seo-dashboard #wpbody-content .pr-module__lock--compact { display: flex; align-items: flex-start; gap: 6px; margin: 3px 0 0; padding: 0; border: 0; border-radius: 0; background: none; color: #74560f; font-size: 12px; line-height: 1.4; }
 body.toplevel_page_publishrank-seo-dashboard #wpbody-content .pr-module__lock--compact > span { min-width: 0; }
 body.toplevel_page_publishrank-seo-dashboard #wpbody-content .pr-module__lock--compact a { white-space: nowrap; }

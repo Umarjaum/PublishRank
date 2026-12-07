@@ -108,24 +108,23 @@ final class NewsSitemapProvider implements SitemapProviderInterface {
 			set_transient( $key, $rows, self::CANDIDATE_TTL );
 		}
 		// Cached rows are re-checked against the clock so entries leave the window exactly on time.
-		$mod_cutoff = $this->include_modified() ? $now - ( $this->modified_window_hours() * HOUR_IN_SECONDS ) : PHP_INT_MAX;
-		$rows       = array_values(
+		// 2.27.0: eligibility is decided by the ORIGINAL publication date only. Editing an article never
+		// brings it back into the News sitemap; an edit inside the window only refreshes <lastmod>.
+		$rows = array_values(
 			array_filter(
 				$rows,
-				static function ( $row ) use ( $cutoff, $now, $mod_cutoff ) {
-					if ( (int) $row['published'] > $now + 60 ) {
-						return false; }
-					return (int) $row['published'] >= $cutoff || (int) $row['modified'] >= $mod_cutoff;
+				static function ( $row ) use ( $cutoff, $now ) {
+					$published = (int) $row['published'];
+					return $published <= $now + 60 && $published >= $cutoff;
 				}
 			)
 		);
-		// Newest activity first: a freshly updated article ranks by its update time.
+		// Newest publication first; the ID breaks ties so the order is stable between requests.
 		usort(
 			$rows,
 			static function ( $a, $b ) {
-				$ta = max( (int) $a['published'], (int) $a['modified'] );
-				$tb = max( (int) $b['published'], (int) $b['modified'] );
-				return $tb <=> $ta ? $tb <=> $ta : (int) $b['id'] <=> (int) $a['id'];
+				$order = (int) $b['published'] <=> (int) $a['published'];
+				return $order ? $order : (int) $b['id'] <=> (int) $a['id'];
 			}
 		);
 		$this->memo = array( 'rows' => $rows );
@@ -137,14 +136,9 @@ final class NewsSitemapProvider implements SitemapProviderInterface {
 		$skipped = array();
 		$from    = gmdate( 'Y-m-d H:i:s', $cutoff );
 		$to      = gmdate( 'Y-m-d H:i:s', $now + 60 );
-		// Updated articles: published earlier than the window but modified inside the "updated articles" window.
-		$mod_from = $this->include_modified() ? gmdate( 'Y-m-d H:i:s', $now - ( $this->modified_window_hours() * HOUR_IN_SECONDS ) ) : '';
-		$where    = static function ( $sql ) use ( $from, $to, $mod_from ) {
+		$where   = static function ( $sql ) use ( $from, $to ) {
 			global $wpdb;
 			$fresh = $wpdb->prepare( "( {$wpdb->posts}.post_date_gmt >= %s AND {$wpdb->posts}.post_date_gmt <= %s )", $from, $to );
-			if ( '' !== $mod_from ) {
-				$fresh = '( ' . $fresh . ' OR ' . $wpdb->prepare( "( {$wpdb->posts}.post_modified_gmt >= %s AND {$wpdb->posts}.post_date_gmt <= %s )", $mod_from, $to ) . ' )';
-			}
 			return $sql . ' AND ' . $fresh . " AND {$wpdb->posts}.post_date_gmt > '1000-01-01 00:00:00'";
 		};
 		add_filter( 'posts_where', $where, 10, 1 );
@@ -290,10 +284,13 @@ final class NewsSitemapProvider implements SitemapProviderInterface {
 
 	public function window_hours() {
 		return max( 1, min( 168, (int) get_option( 'publishrank_seo_news_window', 48 ) ) ); }
-	/** Whether articles published earlier but modified recently are listed too (default on). */
+	/**
+	 * Always false since 2.27.0: an edit never makes an article eligible again. The stored
+	 * publishrank_seo_news_include_modified option is kept untouched for export/rollback but has no effect.
+	 */
 	public function include_modified() {
-		return (bool) get_option( 'publishrank_seo_news_include_modified', true ); }
-	/** Hours an edited article stays listed after its last modification. */
+		return false; }
+	/** Kept for backwards compatibility with code that reads it; no longer affects eligibility. */
 	public function modified_window_hours() {
 		return max( 1, min( 168, (int) get_option( 'publishrank_seo_news_modified_window', 48 ) ) ); }
 	private function limit() {
@@ -362,18 +359,18 @@ final class NewsSitemapProvider implements SitemapProviderInterface {
 		$stored = is_array( $stored ) ? $stored : array();
 		$rows   = $this->eligible();
 		$cutoff = $this->now() - ( $this->window_hours() * HOUR_IN_SECONDS );
-		$new    = 0;
+		$updated = 0;
 		foreach ( $rows as $row ) {
-			if ( (int) $row['published'] >= $cutoff ) {
-				++$new; }
+			if ( (int) $row['modified'] > (int) $row['published'] + 60 ) {
+				++$updated; }
 		}
 		return array(
 			'enabled'      => $this->is_enabled(),
 			'window_hours' => $this->window_hours(),
 			'include_modified'      => $this->include_modified(),
 			'modified_window_hours' => $this->modified_window_hours(),
-			'new'          => $new,
-			'updated'      => count( $rows ) - $new,
+			'new'          => count( $rows ) - $updated,
+			'updated'      => $updated,
 			'eligible'     => count( $rows ),
 			'shards'       => $this->get_shard_count(),
 			'generated_at' => (int) ( $stored['generated_at'] ?? 0 ),

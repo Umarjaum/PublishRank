@@ -78,6 +78,11 @@ final class SitemapEngine {
 		$versions = array();
 		foreach ( $this->providers() as $provider ) {
 			$versions[] = $provider->get_slug() . ':' . SitemapCursorStore::version( $provider->get_slug() ) . ':' . SitemapCursorStore::gens_hash( $provider->get_slug() ) . ':' . ( $provider->is_enabled() ? 1 : 0 );
+			// 2.27.0: the stored URL total is part of the key, so a recount that adds or removes a sitemap file
+			// refreshes the index at once instead of leaving it without the new file until the cache expires.
+			if ( method_exists( $provider, 'candidate_total' ) && $provider->is_enabled() ) {
+				$versions[] = 'n' . (int) $provider->candidate_total();
+			}
 		}
 		$key    = 'publishrank_sitemap_index_' . md5( implode( '|', $versions ) . '|' . gmdate( 'YmdH' ) );
 		$cached = get_transient( $key );

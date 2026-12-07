@@ -530,7 +530,7 @@ final class AnalyticsPage {
 		}
 		$total = array_sum( array_map( static function ( $c ) { return $c['visitors']; }, $all ) );
 		echo '<div class="prc-grid prc-grid--main">';
-		self::card_open( __( 'Visitors around the world', 'publishrank' ), 'fa-earth-europe', __( 'Country comes from your host or CDN when available, otherwise from the visitor\'s time zone. No IP addresses are stored.', 'publishrank' ), '', 'prc-span-2' );
+		self::card_open( __( 'Visitors around the world', 'publishrank' ), 'fa-earth-europe', __( 'Country comes from your host or CDN when available, otherwise from the visitor\'s time zone. IP addresses are not stored.', 'publishrank' ), '', 'prc-span-2' );
 		echo Charts::world( $map ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		self::card_close();
 		self::card_open( __( 'Top countries', 'publishrank' ), 'fa-flag' );
@@ -666,19 +666,19 @@ final class AnalyticsPage {
 
 	private function settings() {
 		$s = Store::settings();
-		self::card_open( __( 'Visitor tracking', 'publishrank' ), 'fa-sliders', __( 'Privacy-friendly by design: no cookies, no IP addresses stored, nothing sent to other companies.', 'publishrank' ) );
+		self::card_open( __( 'Visitor tracking', 'publishrank' ), 'fa-sliders', __( 'Measured on your own site: no cookies, nothing sent to other companies. Visitors are counted with a pseudonymous daily code built from the IP address and browser; the IP address itself is not stored and the code is deleted within two days.', 'publishrank' ) );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="prc-form"><input type="hidden" name="action" value="publishrank_traffic_settings">';
 		wp_nonce_field( 'publishrank_traffic_settings' );
 		$toggles = array(
 			'enabled'       => array( __( 'Measure visitors', 'publishrank' ), __( 'Adds a tiny script (under 1 KB) to your pages. It works with page caching.', 'publishrank' ) ),
 			'exclude_staff' => array( __( 'Don\'t count logged-in editors and admins', 'publishrank' ), __( 'Your own visits won\'t inflate the numbers.', 'publishrank' ) ),
-			'respect_dnt'   => array( __( 'Respect "Do Not Track" and Global Privacy Control', 'publishrank' ), __( 'Visitors who asked not to be tracked are skipped.', 'publishrank' ) ),
+			'respect_dnt'   => array( __( 'Respect "Do Not Track" and Global Privacy Control', 'publishrank' ), __( 'Visitors whose browser sends either signal are skipped, both in the page script and on the server.', 'publishrank' ) ),
 		);
 		foreach ( $toggles as $k => $t ) {
 			echo '<label class="prc-toggle"><input type="checkbox" name="traffic[' . esc_attr( $k ) . ']" value="1"' . checked( ! empty( $s[ $k ] ), true, false ) . '><span class="prc-toggle__ui" aria-hidden="true"></span><span><strong>' . esc_html( $t[0] ) . '</strong><small>' . esc_html( $t[1] ) . '</small></span></label>';
 		}
 		echo '<label class="prc-field"><span>' . esc_html__( 'Keep daily totals for', 'publishrank' ) . '</span><select name="traffic[retention_days]">';
-		foreach ( array( 90 => __( '3 months', 'publishrank' ), 180 => __( '6 months', 'publishrank' ), 400 => __( '13 months', 'publishrank' ), 760 => __( '25 months', 'publishrank' ), 1100 => __( '3 years', 'publishrank' ) ) as $d => $l ) {
+		foreach ( array( 30 => __( '30 days', 'publishrank' ), 90 => __( '3 months', 'publishrank' ), 180 => __( '6 months', 'publishrank' ), 400 => __( '13 months', 'publishrank' ), 760 => __( '25 months', 'publishrank' ), 1100 => __( '3 years', 'publishrank' ) ) as $d => $l ) {
 			echo '<option value="' . (int) $d . '"' . selected( (int) $s['retention_days'], $d, false ) . '>' . esc_html( $l ) . '</option>';
 		}
 		echo '</select></label>';
@@ -688,7 +688,7 @@ final class AnalyticsPage {
 		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Save settings', 'publishrank' ) . '</button></p></form>';
 		self::card_close();
 		self::card_open( __( 'How it works', 'publishrank' ), 'fa-circle-question' );
-		echo '<ul class="prc-list"><li>' . esc_html__( 'Each visitor is recognised for one day with a scrambled code that changes every day, so nobody can be followed over time.', 'publishrank' ) . '</li><li>' . esc_html__( 'Search engines, AI crawlers, uptime monitors and other bots are left out automatically.', 'publishrank' ) . '</li><li>' . esc_html__( 'Country comes from your host or CDN (Cloudflare, CloudFront, Fastly…) when it provides it, otherwise from the visitor\'s time zone.', 'publishrank' ) . '</li><li>' . esc_html__( 'Because no cookies are used, a cookie banner is normally not needed for these statistics. Check the rules where you operate.', 'publishrank' ) . '</li></ul>';
+		echo '<ul class="prc-list"><li>' . esc_html__( 'Each visitor is recognised for one day with a pseudonymous code made from the IP address, the browser and a random value that is replaced every day. The IP address is not stored, the code is deleted within two days and codes from different days cannot be linked. This is pseudonymous data, not anonymous data: mention it in your privacy policy (a suggested text is under Settings > Privacy).', 'publishrank' ) . '</li><li>' . wp_kses( __( 'Add the shortcode <code>[publishrank_analytics_optout]</code> to your privacy page to give visitors a button that stops counting their visits in their browser.', 'publishrank' ), array( 'code' => array() ) ) . '</li><li>' . esc_html__( 'Stored per day: page views, visitors, visits, time on page, referring site, campaign tags, country, device, browser and operating system. Daily totals are deleted after the period chosen above.', 'publishrank' ) . '</li><li>' . esc_html__( 'Search engines, AI crawlers, uptime monitors and other bots are left out automatically.', 'publishrank' ) . '</li><li>' . esc_html__( 'Country comes from your host or CDN (Cloudflare, CloudFront, Fastly…) when it provides it, otherwise from the visitor\'s time zone.', 'publishrank' ) . '</li><li>' . esc_html__( 'No cookies are set. Whether you need a consent notice depends on the law that applies to you, because the daily visitor code is derived from the IP address.', 'publishrank' ) . '</li></ul>';
 		self::card_close();
 	}
 }

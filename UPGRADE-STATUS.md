@@ -1,6 +1,10 @@
-# PublishRank 2.26.2 — release status
+# PublishRank 2.27.0 — release status
 
-2.26.2 is the audit-driven release: SEO editing is gated by the Edit SEO permission, the block-editor save bridge no longer replays other plugins' save actions, the Classic Editor gets the full seven-box dock, a Media tab with image details and licence metadata ships in both editors, previews add Bing, LinkedIn and WhatsApp, and a first-class SEO REST API is added. Upgrading keeps every setting and saved value. Evidence: `docs/release-2.26.2/VALIDATION-REPORT.md`.
+2.27.0 is a privacy, News sitemap and reliability release. Editing an older article no longer brings it back into the News sitemap (the configurable freshness window, up to seven days, is unchanged). Analytics privacy documentation matches the code, Do Not Track / Global Privacy Control are honoured on the server, and visitors get an opt-out shortcode. PublishRank post meta and keyphrases are no longer exposed to anonymous visitors. Search-page canonicals, sitemap refresh after a site-address change and the sitemap index on very large sites are fixed. Upgrading keeps every setting and saved value; the retired "updated articles" News option stays stored but has no effect. Evidence: `docs/release-2.27.0/`.
+
+## Previous release: 2.26.2
+
+2.26.2 was the audit-driven release: SEO editing is gated by the Edit SEO permission, the block-editor save bridge no longer replays other plugins' save actions, the Classic Editor gets the full seven-box dock, a Media tab with image details and licence metadata ships in both editors, previews add Bing, LinkedIn and WhatsApp, and a first-class SEO REST API is added. Upgrading keeps every setting and saved value. Evidence: `docs/release-2.26.2/VALIDATION-REPORT.md`.
 
 ## Previous release: 2.26.0
 

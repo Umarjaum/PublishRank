@@ -3,8 +3,14 @@
  * First-party, cookie-free visitor tracking.
  *
  * A tiny inline script sends one beacon per page view and one "engagement" beacon when the tab is
- * hidden. Visitors are counted with a daily-rotating salted hash of IP + browser: no cookies, no IP
- * addresses stored, nothing sent to a third party, and Do Not Track / Global Privacy Control are honoured.
+ * hidden. Visitors are counted with a pseudonymous daily code: a truncated SHA-256 hash of a salt that
+ * is replaced every day + the IP address + the browser user agent. The IP address is used in memory to
+ * build that code and is never written to the database; the code itself is kept for up to two days in
+ * the "seen" table and cannot be linked to the next day's code. No cookies, nothing sent to a third
+ * party. Do Not Track / Global Privacy Control are honoured in the browser AND on the server, and a
+ * visitor can opt out on the site with the [publishrank_analytics_optout] shortcode.
+ *
+ * This is pseudonymous, not anonymous, data: describe it that way in documentation.
  *
  * @package PublishRankSEO
  */
@@ -21,9 +27,65 @@ final class Tracker {
 	public function register() {
 		Store::register_cron();
 		add_action( 'rest_api_init', array( $this, 'routes' ) );
+		add_shortcode( 'publishrank_analytics_optout', array( __CLASS__, 'optout_shortcode' ) );
+		add_action( 'admin_init', array( __CLASS__, 'privacy_policy_content' ) );
 		if ( Store::enabled() ) {
 			add_action( 'wp_footer', array( $this, 'script' ), 99 );
 		}
+	}
+
+	/** Browser storage key that marks a visitor who opted out on this site. */
+	const OPTOUT_KEY = 'publishrank_optout';
+
+	/** True when the request carries a Do Not Track or Global Privacy Control signal. */
+	public static function request_opted_out() {
+		$dnt = isset( $_SERVER['HTTP_DNT'] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_DNT'] ) ) ) : '';
+		$gpc = isset( $_SERVER['HTTP_SEC_GPC'] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_SEC_GPC'] ) ) ) : '';
+		return '1' === $dnt || '1' === $gpc;
+	}
+
+	/**
+	 * [publishrank_analytics_optout] - a button visitors use to switch measurement off (and on again) for
+	 * their browser. The choice is stored in the browser's local storage, never on the server.
+	 */
+	public static function optout_shortcode( $atts = array() ) {
+		$atts = shortcode_atts(
+			array(
+				'optout_label' => __( 'Do not count my visits', 'publishrank' ),
+				'optin_label'  => __( 'Count my visits again', 'publishrank' ),
+				'on_text'      => __( 'Your visits to this site are not being counted in this browser.', 'publishrank' ),
+				'off_text'     => __( 'This site counts visits without cookies. You can switch this off for your browser.', 'publishrank' ),
+			),
+			is_array( $atts ) ? $atts : array(),
+			'publishrank_analytics_optout'
+		);
+		if ( ! Store::enabled() ) {
+			return '<p class="publishrank-optout">' . esc_html__( 'Visitor measurement is switched off on this site.', 'publishrank' ) . '</p>';
+		}
+		$id   = wp_unique_id( 'publishrank-optout-' );
+		$data = array(
+			'k'  => self::OPTOUT_KEY,
+			'a'  => (string) $atts['optout_label'],
+			'b'  => (string) $atts['optin_label'],
+			'on' => (string) $atts['on_text'],
+			'of' => (string) $atts['off_text'],
+		);
+		$html  = '<div class="publishrank-optout" id="' . esc_attr( $id ) . '"><p class="publishrank-optout__status" role="status" aria-live="polite">' . esc_html( $atts['off_text'] ) . '</p>';
+		$html .= '<button type="button" class="publishrank-optout__button" aria-pressed="false">' . esc_html( $atts['optout_label'] ) . '</button></div>';
+		$html .= '<script>(function(){var c=' . wp_json_encode( $data ) . ',w=document.getElementById(' . wp_json_encode( $id ) . ');if(!w)return;var s=w.querySelector("p"),b=w.querySelector("button");function g(){try{return localStorage.getItem(c.k)==="1";}catch(e){return false;}}function r(){var o=g();s.textContent=o?c.on:c.of;b.textContent=o?c.b:c.a;b.setAttribute("aria-pressed",o?"true":"false");}b.addEventListener("click",function(){try{if(g()){localStorage.removeItem(c.k);}else{localStorage.setItem(c.k,"1");}}catch(e){}r();});r();})();</script>';
+		return $html;
+	}
+
+	/** Suggested privacy-policy text (Settings > Privacy > policy guide). */
+	public static function privacy_policy_content() {
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+			return;
+		}
+		$text  = '<p>' . esc_html__( 'When visitor measurement is switched on (PublishRank > Analytics > Settings), this site counts page views itself. Nothing is sent to another company and no cookies are set.', 'publishrank' ) . '</p>';
+		$text .= '<p>' . esc_html__( 'For each page view the site records: the page address (without query string), the referring website, campaign tags (utm_source, utm_medium, utm_campaign), the country (from the hosting provider or CDN when available, otherwise estimated from the browser time zone), the device type, browser and operating system family, and the time spent on the page. These are stored as daily totals.', 'publishrank' ) . '</p>';
+		$text .= '<p>' . esc_html__( 'To count a visitor once per day, the site builds a pseudonymous code from the visitor IP address, the browser user agent and a random value that is replaced every day. The IP address itself is not stored. The code is kept for up to two days together with the last page viewed, country and traffic source, then deleted; it cannot be linked to the code of another day. A short-lived (about one minute) hashed counter is also kept to limit abusive request rates.', 'publishrank' ) . '</p>';
+		$text .= '<p>' . esc_html__( 'Because the code is derived from the IP address, it is pseudonymous personal data rather than anonymous data. Browsers that send Do Not Track or Global Privacy Control are not counted when that option is on, and visitors can opt out with the button provided by the [publishrank_analytics_optout] shortcode (the choice is stored in the browser local storage).', 'publishrank' ) . '</p>';
+		wp_add_privacy_policy_content( 'PublishRank', wp_kses_post( $text ) );
 	}
 
 	public function routes() {
@@ -33,7 +95,7 @@ final class Tracker {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'collect' ),
-				'permission_callback' => '__return_true', // Public by design: anonymous page-view beacons.
+				'permission_callback' => '__return_true', // Public by design: page-view beacons from visitors who are not signed in.
 			)
 		);
 		// Report endpoints for the admin screen (REST requests are never is_admin(), so they live here).
@@ -56,8 +118,8 @@ final class Tracker {
 		}
 		$endpoint = esc_url_raw( rest_url( 'publishrank/v1/collect' ) );
 		$dnt      = Store::settings()['respect_dnt'] ? 1 : 0;
-		// Kept inline and tiny (≈700 bytes) so it adds no request and works with page caching.
-		echo "<script id=\"publishrank-analytics\">(function(){var n=navigator,d=document;if(" . (int) $dnt . "&&(n.globalPrivacyControl||n.doNotTrack==='1'||window.doNotTrack==='1'))return;var u=" . wp_json_encode( $endpoint ) . ",v=0,l=Date.now();function s(b){b=JSON.stringify(b);try{if(n.sendBeacon&&n.sendBeacon(u,new Blob([b],{type:'text/plain'})))return;}catch(e){}try{fetch(u,{method:'POST',body:b,keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain'}});}catch(e){}}var q=new URLSearchParams(location.search),z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}s({e:'pv',p:location.pathname,r:d.referrer,us:q.get('utm_source')||'',um:q.get('utm_medium')||'',uc:q.get('utm_campaign')||'',tz:z,w:screen.width||0});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden'){v+=Date.now()-l;if(v>999){s({e:'ping',p:location.pathname,s:Math.round(v/1000)});}v=0;}else{l=Date.now();}});})();</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- endpoint JSON-encoded, integer flag.
+		// Kept inline and tiny (under 1 KB) so it adds no request and works with page caching.
+		echo "<script id=\"publishrank-analytics\">(function(){var n=navigator,d=document;try{if(localStorage.getItem('" . self::OPTOUT_KEY . "')==='1')return;}catch(e){}if(" . (int) $dnt . "&&(n.globalPrivacyControl||n.doNotTrack==='1'||window.doNotTrack==='1'))return;var u=" . wp_json_encode( $endpoint ) . ",v=0,l=Date.now();function s(b){try{if(localStorage.getItem('" . self::OPTOUT_KEY . "')==='1')return;}catch(e){}b=JSON.stringify(b);try{if(n.sendBeacon&&n.sendBeacon(u,new Blob([b],{type:'text/plain'})))return;}catch(e){}try{fetch(u,{method:'POST',body:b,keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain'}});}catch(e){}}var q=new URLSearchParams(location.search),z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}s({e:'pv',p:location.pathname,r:d.referrer,us:q.get('utm_source')||'',um:q.get('utm_medium')||'',uc:q.get('utm_campaign')||'',tz:z,w:screen.width||0});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden'){v+=Date.now()-l;if(v>999){s({e:'ping',p:location.pathname,s:Math.round(v/1000)});}v=0;}else{l=Date.now();}});})();</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- endpoint JSON-encoded, integer flag.
 	}
 
 	/** Daily-rotating salt so visitor hashes cannot be linked across days. */
@@ -66,6 +128,8 @@ final class Tracker {
 		if ( ! is_array( $s ) || ( isset( $s['day'] ) ? $s['day'] : '' ) !== $day || empty( $s['salt'] ) ) {
 			$s = array( 'day' => $day, 'salt' => wp_generate_password( 32, true, true ) );
 			update_option( self::SALT, $s, false );
+			// 2.27.0: purge on rotation too, so yesterday's visitor codes are removed even when WP-Cron never runs.
+			Store::retention();
 		}
 		return (string) $s['salt'];
 	}
@@ -87,6 +151,11 @@ final class Tracker {
 	public function collect( \WP_REST_Request $request ) {
 		$ok = new \WP_REST_Response( null, 204 );
 		if ( ! Store::enabled() || ! Store::ready() ) {
+			return $ok;
+		}
+		// 2.27.0: honour Do Not Track / Global Privacy Control on the server as well, so a cached or modified
+		// page script cannot override the visitor's signal.
+		if ( Store::settings()['respect_dnt'] && self::request_opted_out() ) {
 			return $ok;
 		}
 		// 2.26.2: per-client rate limit (filterable through publishrank_rate_limit, bucket "collect").

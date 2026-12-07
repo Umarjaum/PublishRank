@@ -213,6 +213,7 @@ final class PostMeta {
 			);
 		}
 		foreach ( self::post_types() as $post_type ) {
+			add_filter( 'rest_prepare_' . $post_type, array( __CLASS__, 'hide_private_rest_meta' ), 99, 2 );
 			foreach ( self::overridable() as $key => $kind ) {
 				register_post_meta(
 					$post_type,
@@ -281,6 +282,47 @@ final class PostMeta {
 				);
 			}
 		}
+	}
+
+	/**
+	 * Whether the focus keyword and keyphrase lists may appear in public output (keywords in structured
+	 * data and meta tags). Off by default since 2.27.0: they are editorial strategy, not reader content.
+	 */
+	public static function keyphrases_are_public( $post_id = 0 ) {
+		/**
+		 * Filters whether keyphrases are printed in public keywords output.
+		 *
+		 * @param bool $public  Default false.
+		 * @param int  $post_id Post ID.
+		 */
+		return (bool) apply_filters( 'publishrank_public_keyphrases', false, (int) $post_id );
+	}
+
+	/**
+	 * 2.27.0: core REST responses (/wp/v2/posts and friends) listed PublishRank's registered post meta,
+	 * including the focus keyword, to anonymous readers. Protected PublishRank meta is now returned only to
+	 * users who can edit the post; the block editor (edit context, editors) is unaffected.
+	 *
+	 * @param \WP_REST_Response $response Response.
+	 * @param \WP_Post          $post     Post.
+	 */
+	public static function hide_private_rest_meta( $response, $post ) {
+		if ( ! $response instanceof \WP_REST_Response || ! $post instanceof \WP_Post ) {
+			return $response;
+		}
+		if ( current_user_can( 'edit_post', $post->ID ) || apply_filters( 'publishrank_rest_public_editorial_fields', false, $post->ID ) ) {
+			return $response;
+		}
+		$data = $response->get_data();
+		if ( isset( $data['meta'] ) && is_array( $data['meta'] ) ) {
+			foreach ( array_keys( $data['meta'] ) as $key ) {
+				if ( 0 === strpos( (string) $key, '_publishrank_' ) ) {
+					unset( $data['meta'][ $key ] );
+				}
+			}
+			$response->set_data( $data );
+		}
+		return $response;
 	}
 
 	/** Never write the editor change marker to the database. */

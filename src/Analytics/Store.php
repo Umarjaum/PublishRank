@@ -142,7 +142,7 @@ final class Store {
 		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$t} WHERE last_at >= %s", gmdate( 'Y-m-d H:i:s', time() - $minutes * MINUTE_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
 	}
 
-	/** Latest visitor activity (no personal data: page, country, source, time). */
+	/** Latest visitor activity (page, country, source, time; the pseudonymous visitor code is never returned). */
 	public static function recent( $limit = 8 ) {
 		global $wpdb;
 		if ( ! self::ready() ) {
@@ -185,7 +185,7 @@ final class Store {
 		$seen = Database::table( 'traffic_seen' );
 		$t    = Database::table( 'traffic_daily' );
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$seen} WHERE day < %s", self::today( time() - 2 * DAY_IN_SECONDS ) ) );
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$seen} WHERE day < %s", self::today( time() - DAY_IN_SECONDS ) ) );
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$t} WHERE day < %s", self::today( time() - (int) $s['retention_days'] * DAY_IN_SECONDS ) ) );
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$t} WHERE dim = 'page' AND views <= 1 AND day < %s", self::today( time() - 90 * DAY_IN_SECONDS ) ) );
 		// phpcs:enable

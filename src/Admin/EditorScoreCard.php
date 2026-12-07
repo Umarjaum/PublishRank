@@ -176,7 +176,8 @@ final class EditorScoreCard {
 		echo '<span class="pr-esc__num"><b data-pr-esc-score>' . esc_html( (string) $score ) . '</b><small>/100</small></span>';
 		echo '</div>';
 		echo '<p class="pr-esc__rating" data-pr-esc-rating>' . esc_html( $labels[ $band ] ) . '</p>';
-		echo '<p class="pr-esc__msg" data-pr-esc-msg>' . esc_html( $msgs[ $band ] ) . '</p>';
+		$note = $report && ! empty( $report['score_note'] ) ? (string) $report['score_note'] : '';
+		echo '<p class="pr-esc__msg" data-pr-esc-msg>' . esc_html( trim( $msgs[ $band ] . ' ' . $note ) ) . '</p>';
 
 		echo '<div class="pr-esc__metrics" role="list">';
 		foreach ( array( 'words' => __( 'Words', 'publishrank' ), 'images' => __( 'Images', 'publishrank' ), 'internal' => __( 'Internal', 'publishrank' ), 'external' => __( 'External', 'publishrank' ) ) as $key => $label ) {

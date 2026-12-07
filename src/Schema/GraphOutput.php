@@ -753,10 +753,14 @@ final class GraphOutput {
 		$categories = get_the_category( $post->ID );
 		if ( is_array( $categories ) ) {
 			$terms = array_merge( $terms, wp_list_pluck( $categories, 'name' ) ); }
-		$focus = PostMeta::get( $post->ID, PostMeta::FOCUS_KEYWORD, '' );
-		if ( $focus ) {
-			$terms[] = wp_strip_all_tags( (string) $focus ); }
-		$terms        = array_merge( $terms, PostMeta::get_list( $post->ID, PostMeta::SECONDARY_KEYPHRASES ), PostMeta::get_list( $post->ID, PostMeta::RELATED_TERMS ) );
+		// 2.27.0: the focus keyword and keyphrase lists are editorial strategy (private in the REST API since
+		// 2.26.2), so they are no longer printed in public structured data unless a site opts in.
+		if ( PostMeta::keyphrases_are_public( (int) $post->ID ) ) {
+			$focus = PostMeta::get( $post->ID, PostMeta::FOCUS_KEYWORD, '' );
+			if ( $focus ) {
+				$terms[] = wp_strip_all_tags( (string) $focus ); }
+			$terms = array_merge( $terms, PostMeta::get_list( $post->ID, PostMeta::SECONDARY_KEYPHRASES ), PostMeta::get_list( $post->ID, PostMeta::RELATED_TERMS ) );
+		}
 		$entity_topic = PostMeta::get( $post->ID, PostMeta::ENTITY_TOPIC, '' );
 		if ( $entity_topic ) {
 			$terms[] = $entity_topic; }
