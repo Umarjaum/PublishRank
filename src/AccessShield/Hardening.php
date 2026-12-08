@@ -138,10 +138,18 @@ final class Hardening {
 
 	/** Remove ?ver=<WordPress version> from enqueued assets. */
 	public static function strip_core_version( $src ) {
-		if ( is_string( $src ) && false !== strpos( $src, 'ver=' . get_bloginfo( 'version' ) ) ) {
-			$src = remove_query_arg( 'ver', $src );
+		$version = get_bloginfo( 'version' );
+		if ( is_string( $src ) && false !== strpos( $src, 'ver=' . $version ) ) {
+			// Swap the version for an opaque token instead of dropping it: with no ?ver= at all,
+			// browsers and CDNs keep serving the previous release's core files after a WordPress update.
+			$src = add_query_arg( 'ver', self::core_version_token(), $src );
 		}
 		return $src;
+	}
+
+	/** Opaque cache-busting token: changes with every WordPress release without revealing the version. */
+	public static function core_version_token() {
+		return substr( hash_hmac( 'sha256', 'core|' . get_bloginfo( 'version' ), wp_salt( 'nonce' ) ), 0, 10 );
 	}
 
 	/** Replace every ?ver= with a salted short hash so caches still bust but versions are not revealed. */

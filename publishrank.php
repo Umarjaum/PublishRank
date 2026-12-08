@@ -2,8 +2,8 @@
 /**
  * Plugin Name: PublishRank
  * Plugin URI: https://publishrankseo.vercel.app/
- * Description: Advanced SEO, News SEO, XML sitemaps, schema, redirects and robots controls for WordPress publishers.
- * Version: 2.27.0
+ * Description: WordPress SEO for businesses, stores and publishers: metadata, schema, sitemaps, Local SEO, WooCommerce SEO and redirects.
+ * Version: 2.27.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Muhammad Umar Jabbar

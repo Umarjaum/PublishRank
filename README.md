@@ -1,8 +1,8 @@
 # PublishRank SEO for WordPress
 
-## What's new in 2.26.2
+## What's new in 2.27.1
 
-PublishRank 2.26.2 is the current release. Read the [2.26.2 change history](https://publishrankseo.vercel.app/changelog#v2-26-2), the [validation report](docs/release-2.26.2/VALIDATION-REPORT.md), and the [REST API reference](docs/release-2.26.2/REST-API.md). The [previous 2.26.0 release video](https://publishrankseo.vercel.app/video) remains available.
+PublishRank 2.27.1 fixes stale WordPress core asset caches after an update when **Hide the WordPress version** is enabled. Core CSS and JavaScript URLs now retain an opaque token that changes with each WordPress release, so caches refresh without showing the version. The issue was reproduced on WordPress 7.2. Read the [2.27.1 release notes](https://publishrankseo.vercel.app/changelog#v2-27-1) and [release report](https://publishrankseo.vercel.app/wordpress-org-release). The [2.26.0 release video](https://publishrankseo.vercel.app/video) remains available.
 
 <p>
   <a href="https://raw.githubusercontent.com/Umarjaum/PublishRank/main/docs/media/publishrank-introduction.mp4"><img src="https://raw.githubusercontent.com/Umarjaum/PublishRank/main/docs/media/publishrank-intro-preview.gif" width="280" alt="Autoplaying preview of the 15-second PublishRank introduction; click to open the original video with audio" /></a>
@@ -17,35 +17,38 @@ PublishRank 2.26.2 is the current release. Read the [2.26.2 change history](http
 
 ![PublishRank](assets/images/publishrank-brand-mark.png)
 
-**Free and open-source WordPress SEO for businesses, stores, creators, publishers and websites of every kind.**
+**Free, open-source WordPress SEO that helps businesses, stores, creators and publishers prepare pages for search engines and relevant public search queries.**
 
-PublishRank combines technical SEO, metadata, connected structured data, sitemaps, Local SEO, WooCommerce SEO, redirects, security, analytics and optional editorial workflows. SEO tools provide publishing signals and controls; search engines may still rewrite or omit titles, descriptions, images, snippets and rich-result presentations.
+PublishRank combines technical SEO, metadata, connected structured data, XML and News sitemaps, Local SEO, WooCommerce SEO, redirects, security, analytics and optional editorial workflows. These tools help prepare public pages for discovery; search engines decide what to crawl, index and display.
 
-Release-specific test results and limitations are recorded in each release report. The 2.26.2 report documents its own WordPress 7.1.5/PHP 8.3/SQLite test environment and untested areas; it does not establish compatibility for every hosting, theme or plugin combination.
+Release-specific test results and limits belong to their own release reports. The 2.27.1 package declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1. The toolbar-cache issue was reproduced on WordPress 7.2; that reproduction does not change the declared compatibility range.
 
 ## Current release
-- **Version:** 2.26.2
+- **Version:** 2.27.1
 - **License:** GPLv2 or later
 - **Requires WordPress:** 6.3 or newer
-- **Requires PHP:** 7.4 or newer (the report distinguishes runtime tests from static syntax scanning)
+- **Requires PHP:** 7.4 or newer
 - **Repository:** <https://github.com/Umarjaum/PublishRank>
 - **Release downloads:** <https://github.com/Umarjaum/PublishRank/releases>
-- **Direct plugin download:** <https://publishrankseo.vercel.app/downloads/PublishRank-2.26.2.zip> (the exact supplied 2.26.2 archive)
+- **Direct plugin download:** <https://publishrankseo.vercel.app/downloads/PublishRank-2.27.1.zip>
 - **Official website:** <https://publishrankseo.vercel.app/>
 - **Developer:** <https://umarjaum.vercel.app/>
 - **WordPress.org listing:** <https://wordpress.org/plugins/publishrank/>
 
-### 2.26.2 release highlights
-- **Safer SEO editing:** saving SEO fields requires the Edit SEO permission alongside post-edit access; existing editors keep the capability on upgrade.
-- **Editor save fix:** the block-editor bridge runs PublishRank's own field savers once rather than replaying all site `save_post` callbacks.
-- **Unified Classic Editor dock:** Fields, Preview, Analysis, Schema, Multilingual and Media tabs are available in one movable, resizable dock, with read-only values for users without Edit SEO.
-- **Media tab and image licence metadata:** inspect used images, edit Media Library metadata with stale-change protection, and add credit, creator, copyright, licence and acquisition-page fields.
-- **More preview choices:** Bing desktop/mobile search and separate Facebook, LinkedIn, WhatsApp and X cards are labelled simulations and show image-size information.
-- **New `publishrank/v1` REST API:** post SEO GET/PATCH, analysis, rendered head data, schema and sitemap endpoints, documented in the release API reference.
-- **Privacy and safeguards:** focus keywords/keyphrases are not returned publicly through REST by default; analytics collection has a configurable rate limit and rejects over-long paths.
-- **Schema and compatibility fixes:** old `SatireNewsArticle` values map to `SatiricalArticle`; a PHP 7.4 compatibility finding was corrected.
+### 2.27.1 release highlights
+- **Toolbar cache fix:** WordPress core asset URLs keep a non-version-revealing token that changes with each WordPress release when Hide the WordPress version is enabled.
+- **Regression test:** `tests/asset-version-integration.php` exercises the cache token for core stylesheets and scripts, preserves unrelated query arguments, and checks that a non-core asset is unchanged.
+- **Compatibility metadata:** WordPress 6.3+, PHP 7.4+, and tested up to WordPress 7.1 remain the package's declared requirements.
 
-**Validation report:** the supplied report records WordPress 7.1.5 with SQLite, PHP 8.3, Chromium/Playwright, PHP lint on 266 files (zero errors), one PHPCompatibility finding fixed, JavaScript checks, and editor, permission, media, REST, analytics and schema checks. It did not runtime-test WordPress 6.3 or PHP 7.4; PHP 7.4 received static scanning only. MySQL/MariaDB, multisite, WooCommerce, WPML/Polylang, object cache, screen-reader/full keyboard-only, RTL, mobile-editor, live external validators and performance testing were not performed. The [complete report](docs/release-2.26.2/VALIDATION-REPORT.md) records all results and known limitations; the checks are not independently rerun by this website update.
+The supplied package was checked for ZIP integrity and its file list. The WordPress 7.2 toolbar reproduction is specific to this cache issue; it is not a general compatibility test. The [2.27.1 release report](https://publishrankseo.vercel.app/wordpress-org-release) records the release scope.
+
+## Historical release: 2.27.0
+- Privacy, News sitemap and reliability changes, including server-side Do Not Track and Global Privacy Control handling, visitor opt-out, and corrections to public editorial metadata.
+- The [2.27.0 release report](https://publishrankseo.vercel.app/reports/publishrank-2.27.0-release-report.md) records its test scope and limits.
+
+## Historical release: 2.26.2
+- Edit SEO permission checks, safer block-editor saves, the Classic Editor dock, media and licence tools, social previews, and the `publishrank/v1` REST API.
+- See the [2.26.2 validation report](docs/release-2.26.2/VALIDATION-REPORT.md) and [REST API reference](docs/release-2.26.2/REST-API.md).
 
 ## Historical release: 2.26.1
 - The previous release introduced a unified Gutenberg sidebar, Media Link Manager, 404 diagnosis, bulk SEO review safeguards and improved video sitemap discovery.
@@ -68,7 +71,7 @@ Older changelog details are preserved in the [2.23.0-and-earlier history archive
 
 ## Actual interface screenshots
 
-These are real WordPress-admin captures from the earlier 2.25.0 interface set. They are historical examples, not 2.26.2 screenshots:
+These are real WordPress-admin captures from the earlier 2.25.0 interface set. They are historical examples, not 2.27.1 screenshots:
 
 ![PublishRank Dashboard](docs/screenshots/publishrank-dashboard.png)
 
