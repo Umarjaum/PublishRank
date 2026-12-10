@@ -36,7 +36,10 @@
 	var SCOPE = 'publishrank/seo-editor';
 	var DEFAULTS = { pinTouched: false, sidebarWidth: 0, floatSize: null, openOnLoad: true, userClosed: false, rememberSection: true, lastTab: 'seo', panelsOpen: {}, expand: 'essential', density: 'comfortable', floating: false, floatMin: false, floatPos: null };
 	var REST = cfg.restKeys || {};
-	var CAN_EDIT = cfg.canEdit !== false;
+	/* wp_localize_script turns PHP false into '' and true into '1', so a strict "!== false" test was always true
+	   and roles without the permission saw editable fields that the server then refused to save (fixed in 2.28.0). */
+	function flag(v) { return !(v === false || v === '' || v === '0' || v === 0 || v === null); }
+	var CAN_EDIT = flag(cfg.canEdit);
 
 	/* ------------------------------------------------------------------ preferences */
 	var prefStore = null;
@@ -124,6 +127,13 @@
 			return function () { document.removeEventListener('publishrank:score', on); };
 		}, []);
 		return st[0];
+	}
+	/* Header line: the score in words ("69/100 · Needs improvement"), updated live. */
+	function ScoreLabel() {
+		var s = useScore(), n = Math.max(0, Math.min(100, parseInt(s.score, 10) || 0));
+		return el(Fragment, null,
+			el('strong', null, sprintf(__('SEO score %d/100', 'publishrank'), n)),
+			s.label ? el('span', { className: 'pr-ue-help pr-ue-head__label is-' + (s.band || band(n)) }, s.label) : null);
 	}
 	function Badge(props) {
 		var s = useScore(), n = Math.max(0, Math.min(100, parseInt(s.score, 10) || 0));
@@ -326,14 +336,14 @@
 	var OV = 'publishrank-seo-overrides';
 	var TABS = [
 		{ name: 'seo', title: __('SEO', 'publishrank'), panels: [
-			{ id: 'overview', title: __('Overview & SEO score', 'publishrank'), essential: true, render: function () { return el(Overview); } },
-			{ id: 'search', title: __('Search appearance: full live preview & checks', 'publishrank'), essential: true, parts: [{ box: 'publishrank-live-preview' }], empty: __('Live previews are switched off for this content type.', 'publishrank') },
-			{ id: 'meta', title: __('Google preview, SEO title & meta description', 'publishrank'), essential: true, render: function () { return el(GooglePreview); }, parts: [{ field: '_publishrank_seo_title' }, { field: '_publishrank_seo_description' }] },
+			{ id: 'overview', title: __('Score & checks', 'publishrank'), essential: true, render: function () { return el(Overview); } },
+			{ id: 'search', title: __('Full live preview', 'publishrank'), essential: true, parts: [{ box: 'publishrank-live-preview' }], empty: __('Live previews are switched off for this content type.', 'publishrank') },
+			{ id: 'meta', title: __('Title & description', 'publishrank'), essential: true, render: function () { return el(GooglePreview); }, parts: [{ field: '_publishrank_seo_title' }, { field: '_publishrank_seo_description' }] },
 			{ id: 'keywords', title: __('Focus keywords', 'publishrank'), essential: true, parts: [{ box: OV, sel: '[data-publishrank-keyword-fields]' }] }
 		] },
 		{ name: 'social', title: __('Social', 'publishrank'), panels: [
 			{ id: 'social-preview', title: __('Social previews', 'publishrank'), essential: true, render: function () { return el(SocialPreview); } },
-			{ id: 'social', title: __('Social titles, descriptions & images', 'publishrank'), essential: true, parts: [{ box: OV, sel: 'section[aria-labelledby="pr-seo-social-title"]' }] }
+			{ id: 'social', title: __('Social text & images', 'publishrank'), essential: true, parts: [{ box: OV, sel: 'section[aria-labelledby="pr-seo-social-title"]' }] }
 		] },
 		{ name: 'schema', title: __('Schema', 'publishrank'), panels: [
 			{ id: 'schema-studio', title: __('Schema Studio', 'publishrank'), essential: true, parts: [{ box: 'publishrank-schema-studio' }], render: function () { return el(SchemaTools); } },
@@ -353,7 +363,7 @@
 		{ name: 'insights', title: __('Insights', 'publishrank'), panels: [
 			{ id: 'intel', title: __('Article Intelligence', 'publishrank'), essential: true, parts: [{ box: 'publishrank_article_intelligence' }], empty: __('Article Intelligence is switched off or not available for this content type.', 'publishrank') },
 			{ id: 'links', title: __('Internal linking', 'publishrank'), render: function () { return el(LinksPanel); } },
-			{ id: 'diagnostics', title: __('Indexing & technical diagnostics', 'publishrank'), essential: true, parts: [{ box: OV, sel: '[data-publishrank-resolved-summary]' }], render: function () { return el(Diagnostics); } }
+			{ id: 'diagnostics', title: __('Indexing diagnostics', 'publishrank'), essential: true, parts: [{ box: OV, sel: '[data-publishrank-resolved-summary]' }], render: function () { return el(Diagnostics); } }
 		] }
 	];
 	if (!CAN_EDIT || !window.PublishRankMediaTab) { TABS = TABS.filter(function (t) { return t.name !== 'media'; }); }
@@ -902,7 +912,7 @@
 			CAN_EDIT ? null : el(C.Notice, { status: 'info', isDismissible: false, className: 'pr-ue-readonly' }, __('You can view these SEO settings, but your role is not allowed to change them. Ask an administrator for the "Edit SEO fields on posts" permission.', 'publishrank')),
 			el('div', { className: 'pr-ue-head' },
 				el(Badge, { large: true }),
-				el('div', { className: 'pr-ue-head__text' }, el('strong', null, __('Live SEO score', 'publishrank')), el(SaveState), el('span', { className: 'pr-ue-help' }, __('Tabs group every SEO setting for this item.', 'publishrank'))),
+				el('div', { className: 'pr-ue-head__text' }, el(ScoreLabel), el(SaveState)),
 				inFloat ? null : el(C.Button, { icon: 'external', label: __('Open as a movable window', 'publishrank'), onClick: popOut }),
 				el(C.Button, { icon: 'admin-generic', label: __('Editor preferences', 'publishrank'), isPressed: showPrefs, onClick: function () { setShowPrefs(!showPrefs); } })),
 			showPrefs ? el(Preferences, { prefs: prefs, onClose: function () { setShowPrefs(false); } }) : null,

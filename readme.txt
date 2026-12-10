@@ -4,7 +4,7 @@ Tags: seo, sitemap, schema, news, redirects
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 2.27.1
+Stable tag: 2.28.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: publishrank
@@ -13,11 +13,11 @@ Prepare WordPress pages for search engines and relevant search queries with meta
 
 == Description ==
 
-PublishRank 2.27.1 fixes doubled WordPress toolbar icons after an update when **Hide the WordPress version** is enabled. It keeps an opaque per-release cache token on WordPress core asset URLs so browsers can load refreshed files without exposing the version. The issue was reproduced on WordPress 7.2. Back up first and test updates on a staging copy.
+PublishRank 2.28.0 shortens the WordPress admin menu and block-editor SEO panel, adds a one-save **Minor edit** option for typo fixes, and fixes the block-editor panel for users without the **Edit SEO** permission. Minor edit preserves the last real modified date for one save on published content. It does not apply when the headline, publication date or status changes, and each use is recorded on the post. Back up first and test updates on a staging copy.
 
 PublishRank is a free, open-source WordPress SEO plugin for businesses, stores, service providers, bloggers, creators, publishers, newsrooms and websites of every kind. It helps prepare public pages for search engines and improve discoverability for relevant public search queries with SEO metadata, structured data, XML and News sitemaps, Local SEO, WooCommerce SEO, redirects and technical tools. Compare features with your current setup before switching; workflows are not identical across plugins.
 
-Requires WordPress 6.3+ and PHP 7.4+; the plugin readme lists WordPress 7.1 as tested up to. The 2.27.0 report records WordPress 7.1.5, PHP 8.4.28 and SQLite. WordPress 6.3, PHP 7.4, MySQL/MariaDB, multisite, WooCommerce and multilingual integrations were not tested in that release round; PHP 7.4 received static compatibility scanning only. The 2.27.1 toolbar fix was reproduced on WordPress 7.2.
+Requires WordPress 6.3+ and PHP 7.4+; the package lists WordPress 7.1 as tested up to. The supplied 2.28.0 status record reports a sandbox run on WordPress 7.2, PHP 8.4 and SQLite with 346 integration checks and browser checks as administrator, author and contributor; it also reports one Classic Editor Minor edit save. That targeted run does not change the listed tested-up-to version. PHP 7.4, MySQL/MariaDB and the owner's live site were not verified for 2.28.0.
 
 Copyright and project rights: Muhammad Umar Jabbar.
 
@@ -72,7 +72,7 @@ PublishRank includes reviewable PHP, JavaScript and CSS source. The maintained s
 == Documentation ==
 
 * In WordPress: **PublishRank → Documentation & Help** explains titles, variables, output controls, breadcrumbs, sitemaps, schema, robots, redirects, the robust 404 Monitor, IndexNow, Baidu, diagnostics, the admin menu and toolbar, the sitemap browser view, versions and troubleshooting.
-* Earlier REST API and validation materials are in `docs/release-2.26.2/`. The current 2.27.1 release notes and report are published on the [PublishRank release page](https://publishrankseo.vercel.app/wordpress-org-release). The feature list and module guidance are in PublishRank → Features and PublishRank → Documentation & Help.
+* Current 2.28.0 release notes and the package report are on the [PublishRank release page](https://publishrankseo.vercel.app/wordpress-org-release). Earlier REST API and validation materials remain in `docs/release-2.26.2/` in the source repository.
 * Online: [publishrankseo.vercel.app](https://publishrankseo.vercel.app/).
 
 == Frequently Asked Questions ==
@@ -89,11 +89,17 @@ No. Search engines decide whether and where pages appear. PublishRank cannot gua
 = Is PublishRank only for news websites? =
 No. It supports business and service websites, stores, blogs, creators, publishers and other WordPress sites. News and newsroom tools are optional.
 
-= What does PublishRank 2.27.1 fix? =
-When **Hide the WordPress version** is enabled, WordPress core asset URLs now keep an opaque per-release cache token. This fixes doubled toolbar icons caused by a stale cached `admin-bar.css` after WordPress updates.
+= What changed in PublishRank 2.28.0? =
+The admin menu and block-editor SEO panel are shorter. The one-save Minor edit option preserves the last real modified date for typo fixes on published content. The block-editor panel now shows read-only SEO fields to users without the Edit SEO permission.
 
-= What WordPress and PHP versions does PublishRank require? =
-PublishRank requires WordPress 6.3+ and PHP 7.4+. Its readme lists WordPress 7.1 as tested up to. The specific 2.27.1 toolbar-cache issue was reproduced on WordPress 7.2.
+= What does Minor edit do? =
+In the block editor or Classic Editor, select Minor edit for one save to keep the last real modified date while correcting a published post. It does not change the publication date, is ignored if the headline, date or status changes, and records who used it and when. The feature can be disabled with the `publishrank_minor_edit_enabled` filter.
+
+= Which WordPress and PHP versions does PublishRank require? =
+PublishRank requires WordPress 6.3+ and PHP 7.4+; the package lists WordPress 7.1 as tested up to. The supplied 2.28.0 record reports targeted sandbox checks on WordPress 7.2, PHP 8.4 and SQLite. PHP 7.4, MySQL/MariaDB and the owner's live site were not verified for this release.
+
+= Does the 2.28.0 test record establish general WordPress 7.2 compatibility? =
+No. The package lists WordPress 7.1 as tested up to. The 2.28.0 record describes a specific sandbox environment and does not change that metadata.
 
 = Can I use PublishRank with another SEO plugin? =
 Yes, but overlapping output can create duplicate titles, canonicals, robots directives, schema or sitemaps. Assign one plugin to manage each type of output and check a public page after changing settings.
@@ -151,6 +157,13 @@ PublishRank is provided under the GPLv2-or-later license. The plugin does not gu
 Other website links in the administration interface (including the Schema.org vocabulary and links to provider documentation) are ordinary references, not background API integrations. PublishRank's source-provenance markers are technical metadata only; the plugin does not insert a visible footer credit or promotional link.
 
 == Changelog ==
+
+= 2.28.0 =
+* **Shorter PublishRank menu.** The sidebar shows the main screens; remaining tools are grouped under a folded “More tools” menu. No screen was removed and direct links still work.
+* **Shorter, clearer block-editor SEO panel.** The six tabs fit on one row, the score summary is more compact, and each check can reveal its explanation on demand.
+* **New: Minor edit.** A one-save option in the block or Classic Editor keeps the modified date for typo fixes on published content. It never changes the publication date, is skipped if the headline, date or status changes, and records each use on the post.
+* **Fixed: block-editor permission state.** Users without the Edit SEO permission now see read-only SEO fields and an explanation instead of controls that the server would reject.
+* **Validation record:** the supplied status note reports 346 integration checks on sandbox WordPress 7.2 / PHP 8.4 / SQLite and browser checks as administrator, author and contributor. It also reports one Classic Editor Minor edit save. PHP 7.4, MySQL/MariaDB and the owner's live site were not verified; see the release report.
 
 = 2.27.1 =
 * **Fixed: the top toolbar showed every icon twice after a WordPress update.** With “Hide the WordPress version” on (the default), PublishRank removed `?ver=` from WordPress’s own CSS and JavaScript links, so browsers and CDNs kept the previous release’s files after an update (seen on WordPress 7.2, where the toolbar icons changed). The version is now replaced by an opaque code that changes with every WordPress release: the version stays hidden and caches refresh. A regression test is included in the source repository.

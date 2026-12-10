@@ -209,3 +209,12 @@
 .pr-live-chip{display:inline-flex;align-items:center;gap:2px;margin-left:8px;padding:2px 8px 2px 4px;border-radius:999px;background:#fcf0f1;color:#8a2424;font-size:12px;font-weight:600;line-height:1.6;vertical-align:middle;letter-spacing:.02em;text-transform:uppercase}
 .publishrank-update-notice .pr-live-dot{margin-left:0}
 @media (max-width:782px){#wpadminbar #wp-admin-bar-publishrank-live .ab-label{display:none}#wpadminbar #wp-admin-bar-publishrank-live{display:block}#wpadminbar #wp-admin-bar-publishrank-live > .ab-item{padding:0 10px;justify-content:center}}
+
+/* 2.28.0: short sidebar. Screens outside the main list sit in a folded "More tools" group. */
+.js #adminmenu #toplevel_page_publishrank-seo-dashboard .wp-submenu > li.pr-submenu-more { display: none; }
+.js #adminmenu #toplevel_page_publishrank-seo-dashboard .wp-submenu.pr-more-open > li.pr-submenu-more { display: list-item; }
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li { margin: 0 !important; }
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li > a {
+  min-height: 30px !important;
+  padding: 4px 10px 4px 12px !important;
+}

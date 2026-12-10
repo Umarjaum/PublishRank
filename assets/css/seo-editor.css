@@ -321,3 +321,26 @@ body.pr-ue-sized .interface-complementary-area:has(.pr-ue-sidebar) { width: var(
 /* 2.26.2: the sidebar's pin button uses the PublishRank accent instead of WordPress's dark pressed state. */
 .interface-complementary-area:has(.pr-ue-sidebar) .interface-complementary-area-header .components-button.is-pressed,
 .interface-complementary-area:has(.pr-ue-sidebar) .interface-complementary-area-header .components-button.is-pressed:hover:not(:disabled) { background: #9B1245; color: #fff; }
+
+/* 2.28.0: shorter sidebar. One row of tabs, a one-line header and compact insight rows. */
+.pr-ue-head { padding-top: 8px; padding-bottom: 8px; }
+.pr-ue-head__label.is-excellent, .pr-ue-head__label.is-good { color: #006b1b; }
+.pr-ue-head__label.is-ok { color: #7a5600; }
+.pr-ue-head__label.is-bad { color: #b32d2e; }
+.pr-ue-tabs .components-tab-panel__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.pr-ue-tabs .components-tab-panel__tabs::-webkit-scrollbar { display: none; }
+.pr-ue-tabs .components-tab-panel__tabs-item { flex: 1 1 auto; min-width: 0; min-height: 38px; padding: 0 3px; font-size: 12px; letter-spacing: -.01em; }
+.pr-ue-slot .pr-intel__head .description { display: none; }
+.pr-ue-slot .pr-dash__head { padding: 10px 12px; gap: 10px; flex-direction: row; align-items: flex-start; text-align: left; }
+.pr-ue-slot .pr-dash__explainer { display: none; }
+.pr-ue-slot .pr-dash__cats { gap: 0; border: 1px solid #e2e4e7; border-radius: 8px; overflow: hidden; background: #fff; }
+.pr-ue-slot .pr-cat { display: grid; grid-template-columns: minmax(0, 1fr) 56px; align-items: center; column-gap: 8px; padding: 7px 10px; border: 0; border-radius: 0; border-bottom: 1px solid #f0f0f1; }
+.pr-ue-slot .pr-cat:last-child { border-bottom: 0; }
+.pr-ue-slot .pr-cat__top { grid-column: 1 / -1; margin-bottom: 3px; font-size: 12.5px; }
+.pr-ue-slot .pr-cat__bar { grid-column: 1 / -1; height: 4px; }
+.pr-ue-slot .pr-cat__meta { display: none; }
+.pr-ue-slot .pr-cat--na { display: none; }
+.pr-ue-slot .pr-issue { flex-wrap: wrap; gap: 4px 8px; padding: 8px 10px; }
+.pr-ue-slot .pr-issue__badge { align-self: flex-start; order: 0; }
+.pr-ue-slot .pr-issue__body { flex: 1 1 100%; order: 2; }
+.pr-ue-slot .pr-dash__tally { gap: 4px 12px; padding: 6px 10px; font-size: 12px; }

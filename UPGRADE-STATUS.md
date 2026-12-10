@@ -1,4 +1,6 @@
-# PublishRank 2.27.1 — release status
+# PublishRank 2.28.0 — release status
+
+2.28.0 shortens the admin menu (other screens fold into “More tools”) and the block-editor SEO panel, adds the one-save “Minor edit” option that keeps the modified date for typo fixes, and fixes the block-editor panel not being read-only for roles without the Edit SEO permission (the flag arrived from `wp_localize_script` as an empty string). Verified in a sandbox WordPress 7.2 / PHP 8.4 / SQLite with 346 integration checks and a browser run as administrator, author and contributor. Minor edit was also saved once through the Classic Editor in a browser. Not verified: PHP 7.4, MySQL/MariaDB, the owner's live site.
 
 2.27.1 fixes doubled WordPress toolbar icons after a WordPress update (reproduced on WordPress 7.2): “Hide the WordPress version” removed `?ver=` from core asset links, so caches kept the previous release's `admin-bar.css`. Core links now carry an opaque per-release token. Regression test: `tests/asset-version-integration.php`.
 

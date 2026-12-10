@@ -112,7 +112,7 @@
 
 /* ---------- check groups ---------- */
 .pr-esc__group { border-top: 1px solid var(--esc-line); }
-.pr-esc__group summary {
+.pr-esc__group > summary {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -123,10 +123,10 @@
 	cursor: pointer;
 	list-style: none;
 }
-.pr-esc__group summary::-webkit-details-marker { display: none; }
-.pr-esc__group summary::after { content: ""; width: 7px; height: 7px; margin-left: 4px; border-right: 2px solid var(--esc-muted); border-bottom: 2px solid var(--esc-muted); transform: rotate(45deg) translateY(-2px); transition: transform .2s ease; }
-.pr-esc__group[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
-.pr-esc__group summary span:first-child { margin-right: auto; }
+.pr-esc__group > summary::-webkit-details-marker { display: none; }
+.pr-esc__group > summary::after { content: ""; width: 7px; height: 7px; margin-left: 4px; border-right: 2px solid var(--esc-muted); border-bottom: 2px solid var(--esc-muted); transform: rotate(45deg) translateY(-2px); transition: transform .2s ease; }
+.pr-esc__group[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.pr-esc__group > summary span:first-child { margin-right: auto; }
 .pr-esc__count { min-width: 22px; padding: 1px 7px; border-radius: 999px; text-align: center; font-size: 11px; font-weight: 700; }
 .pr-esc__group--fix .pr-esc__count { background: var(--esc-bad-soft); color: #a3222b; }
 .pr-esc__group--pass .pr-esc__count { background: var(--esc-good-soft); color: #11713a; }
@@ -262,3 +262,28 @@
 @media (prefers-reduced-motion: reduce) {
 	.pr-esc-badge { transition: none; }
 }
+
+/* 2.28.0: checks open on demand so the list stays short; the title alone is always visible. */
+.pr-esc__detail { flex: 1 1 auto; min-width: 0; }
+.pr-esc__detail > summary { display: flex; align-items: center; justify-content: space-between; gap: 6px; list-style: none; cursor: pointer; font-size: 12.5px; font-weight: 600; line-height: 1.4; border-radius: 4px; }
+.pr-esc__detail > summary::-webkit-details-marker { display: none; }
+.pr-esc__detail > summary::after { content: ""; flex: 0 0 auto; width: 6px; height: 6px; margin-right: 3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; opacity: .55; transform: rotate(45deg); transition: transform .15s ease; }
+.pr-esc__detail[open] > summary::after { transform: rotate(-135deg); }
+.pr-esc__detail > summary:focus-visible { outline: 2px solid var(--esc-tone, #9B1245); outline-offset: 2px; }
+.pr-esc__detail > small { margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .pr-esc__detail > summary::after { transition: none; } }
+
+/* 2.28.0: compact score summary when the card sits in a sidebar (block editor panel, classic right column). */
+.pr-esc.is-docked .pr-esc__head { padding: 4px 6px 4px 12px; min-height: 0; }
+.pr-esc.is-docked .pr-esc__scroll { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 12px 12px 6px; }
+.pr-esc.is-docked .pr-esc__scroll > * { grid-column: 1 / -1; }
+.pr-esc.is-docked .pr-esc__score { grid-column: 1; grid-row: 1 / span 2; width: 64px; height: 64px; margin: 0; }
+.pr-esc.is-docked .pr-esc__ring { width: 64px; height: 64px; }
+.pr-esc.is-docked .pr-esc__num { padding-top: 0; align-items: center; }
+.pr-esc.is-docked .pr-esc__num b { font-size: 20px; }
+.pr-esc.is-docked .pr-esc__num small { display: none; }
+.pr-esc.is-docked .pr-esc__rating { grid-column: 2; grid-row: 1; margin: 0; text-align: left; font-size: 14px; align-self: end; }
+.pr-esc.is-docked .pr-esc__msg { grid-column: 2; grid-row: 2; margin: 2px 0 0; max-width: none; text-align: left; font-size: 11.5px; line-height: 1.4; align-self: start; }
+.pr-esc.is-docked .pr-esc__metrics { margin: 12px 0 8px; }
+.pr-esc.is-docked .pr-esc__metrics span { padding: 5px 2px; }
+.pr-esc.is-docked .pr-esc__check { padding: 5px 0; }

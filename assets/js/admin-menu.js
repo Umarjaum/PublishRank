@@ -85,7 +85,7 @@
 					nextGroupIndex += 1;
 				}
 				var hasVisibleItems = items.slice(index, nextGroupIndex).some(function (candidate) {
-					return !candidate.classList.contains('pr-submenu-hidden') && !candidate.hidden;
+					return !candidate.classList.contains('pr-submenu-hidden');
 				});
 				marker.remove();
 				currentGroup = null;
@@ -98,19 +98,25 @@
 					var toggle = document.createElement('button');
 					toggle.type = 'button';
 					toggle.className = 'pr-submenu-group-toggle';
-					toggle.setAttribute('aria-expanded', 'true');
+					toggle.setAttribute('aria-expanded', 'false');
 					toggle.setAttribute('aria-controls', currentGroup);
 					toggle.innerHTML = '<span class="pr-submenu-group-toggle__label"></span><span class="pr-submenu-group-toggle__chevron" aria-hidden="true">⌄</span>';
 					toggle.querySelector('.pr-submenu-group-toggle__label').textContent = title;
 					item.parentNode.insertBefore(toggle, item);
+					/* The group starts folded so the sidebar stays short. It opens when the reader opened it
+					   before (remembered per browser) or when one of its screens is the current one. */
+					var holdsCurrent = !!menu.querySelector('li.pr-submenu-more.current, li.pr-submenu-more > a.current');
+					var remembered = false;
+					try { remembered = window.localStorage.getItem('publishrankMenuMore') === '1'; } catch (error) {}
+					var setOpen = function (open) {
+						toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+						menu.classList.toggle('pr-more-open', open);
+					};
+					setOpen(holdsCurrent || remembered);
 					toggle.addEventListener('click', function () {
-						var expanded = toggle.getAttribute('aria-expanded') === 'true';
-						toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-						Array.prototype.slice.call(menu.children).forEach(function (candidate) {
-							if (candidate.getAttribute('data-pr-group') === groupKey) {
-								candidate.hidden = expanded;
-							}
-						});
+						var open = toggle.getAttribute('aria-expanded') !== 'true';
+						setOpen(open);
+						try { window.localStorage.setItem('publishrankMenuMore', open ? '1' : '0'); } catch (error) {}
 					});
 				}
 			}

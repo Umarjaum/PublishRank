@@ -1,8 +1,8 @@
 # PublishRank SEO for WordPress
 
-## What's new in 2.27.1
+## What's new in 2.28.0
 
-PublishRank 2.27.1 fixes stale WordPress core asset caches after an update when **Hide the WordPress version** is enabled. Core CSS and JavaScript URLs now retain an opaque token that changes with each WordPress release, so caches refresh without showing the version. The issue was reproduced on WordPress 7.2. Read the [2.27.1 release notes](https://publishrankseo.vercel.app/changelog#v2-27-1) and [release report](https://publishrankseo.vercel.app/wordpress-org-release). The [2.26.0 release video](https://publishrankseo.vercel.app/video) remains available.
+PublishRank 2.28.0 shortens the admin menu and block-editor SEO panel, adds a one-save Minor edit option for typo fixes, and makes SEO fields read-only in the block editor for users without the Edit SEO permission. Read the [2.28.0 release notes](https://publishrankseo.vercel.app/changelog#v2-28-0) and [package report](https://publishrankseo.vercel.app/reports/publishrank-2.28.0-release-report.md). The [2.26.0 release video](https://publishrankseo.vercel.app/video) remains available.
 
 <p>
   <a href="https://raw.githubusercontent.com/Umarjaum/PublishRank/main/docs/media/publishrank-introduction.mp4"><img src="https://raw.githubusercontent.com/Umarjaum/PublishRank/main/docs/media/publishrank-intro-preview.gif" width="280" alt="Autoplaying preview of the 15-second PublishRank introduction; click to open the original video with audio" /></a>
@@ -21,26 +21,32 @@ PublishRank 2.27.1 fixes stale WordPress core asset caches after an update when 
 
 PublishRank combines technical SEO, metadata, connected structured data, XML and News sitemaps, Local SEO, WooCommerce SEO, redirects, security, analytics and optional editorial workflows. These tools help prepare public pages for discovery; search engines decide what to crawl, index and display.
 
-Release-specific test results and limits belong to their own release reports. The 2.27.1 package declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1. The toolbar-cache issue was reproduced on WordPress 7.2; that reproduction does not change the declared compatibility range.
+Release-specific test results and limits belong to their own release reports. The 2.28.0 package declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1. The supplied status note reports targeted sandbox checks on WordPress 7.2, PHP 8.4 and SQLite; that run does not change the declared tested-up-to version. PHP 7.4, MySQL/MariaDB and the owner's live site were not verified for 2.28.0.
 
 ## Current release
-- **Version:** 2.27.1
+- **Version:** 2.28.0
 - **License:** GPLv2 or later
 - **Requires WordPress:** 6.3 or newer
 - **Requires PHP:** 7.4 or newer
 - **Repository:** <https://github.com/Umarjaum/PublishRank>
 - **Release downloads:** <https://github.com/Umarjaum/PublishRank/releases>
-- **Direct plugin download:** <https://publishrankseo.vercel.app/downloads/PublishRank-2.27.1.zip>
+- **Direct plugin download:** <https://publishrankseo.vercel.app/downloads/PublishRank-2.28.0.zip>
 - **Official website:** <https://publishrankseo.vercel.app/>
 - **Developer:** <https://umarjaum.vercel.app/>
 - **WordPress.org listing:** <https://wordpress.org/plugins/publishrank/>
 
-### 2.27.1 release highlights
-- **Toolbar cache fix:** WordPress core asset URLs keep a non-version-revealing token that changes with each WordPress release when Hide the WordPress version is enabled.
-- **Regression test:** `tests/asset-version-integration.php` exercises the cache token for core stylesheets and scripts, preserves unrelated query arguments, and checks that a non-core asset is unchanged.
-- **Compatibility metadata:** WordPress 6.3+, PHP 7.4+, and tested up to WordPress 7.1 remain the package's declared requirements.
+### 2.28.0 release highlights
+- **Shorter admin menu:** the main screens stay visible and other screens are grouped under a folded “More tools” section; no screen was removed.
+- **Clearer block-editor SEO panel:** six tabs fit in one row, the score summary is compact and check explanations open on demand.
+- **Minor edit:** one save can preserve the modified date for typo fixes on published content; headline, date or status changes bypass it, and each use is recorded.
+- **Permission-aware editor:** users without Edit SEO see read-only fields in the block editor.
+- **Package metadata:** WordPress 6.3+, PHP 7.4+, tested up to WordPress 7.1. The supplied status note reports 346 integration checks on sandbox WordPress 7.2 / PHP 8.4 / SQLite and browser checks as administrator, author and contributor; it does not verify PHP 7.4, MySQL/MariaDB or the owner's live site.
 
-The supplied package was checked for ZIP integrity and its file list. The WordPress 7.2 toolbar reproduction is specific to this cache issue; it is not a general compatibility test. The [2.27.1 release report](https://publishrankseo.vercel.app/wordpress-org-release) records the release scope.
+The [2.28.0 release report](https://publishrankseo.vercel.app/reports/publishrank-2.28.0-release-report.md) records the final package hash, verification and test limits.
+
+## Historical release: 2.27.1
+- Fixed stale cached WordPress toolbar CSS when version hiding is enabled by adding a non-revealing per-release cache token to core asset URLs.
+- The package listed WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1; the targeted WordPress 7.2 reproduction did not broaden that claim.
 
 ## Historical release: 2.27.0
 - Privacy, News sitemap and reliability changes, including server-side Do Not Track and Global Privacy Control handling, visitor opt-out, and corrections to public editorial metadata.

@@ -100,7 +100,7 @@ final class DashboardPage {
 		$groups = array(
 			array(
 				'label' => '',
-				'items' => array( Branding::MENU_SLUG, 'publishrank-modules', 'publishrank-onboarding', 'publishrank-analytics', 'publishrank-woocommerce', 'publishrank-access-shield', 'publishrank-theme-seo' ),
+				'items' => array( Branding::MENU_SLUG, 'publishrank-modules', 'publishrank-onboarding', 'publishrank-analytics' ),
 			),
 			array(
 				'label' => __( 'Content & publishing', 'publishrank' ),
@@ -129,7 +129,7 @@ final class DashboardPage {
 			),
 		);
 
-		$essential = apply_filters( 'publishrank_seo_sidebar_essential_pages', array( Branding::MENU_SLUG, 'publishrank-modules', 'publishrank-onboarding', 'publishrank-analytics', 'publishrank-woocommerce', 'publishrank-access-shield', 'publishrank-theme-seo', 'uj-newsroom', 'publishrank', 'publishrank-documentation' ) );
+		$essential = apply_filters( 'publishrank_seo_sidebar_essential_pages', array( Branding::MENU_SLUG, 'publishrank-modules', 'publishrank-onboarding', 'publishrank-analytics', 'uj-newsroom', 'publishrank', 'publishrank-documentation' ) );
 		$ordered   = array();
 		foreach ( $groups as $group ) {
 			$items = array();
@@ -157,14 +157,17 @@ final class DashboardPage {
 			}
 		}
 
-		// Preserve screens added by other modules or third-party extensions.
+		// Screens outside the task groups (and screens added by extensions) sit in one "More tools"
+		// group that starts folded, so the sidebar stays short. admin-menu.js opens it on demand and
+		// keeps it open while one of its screens is the current one.
 		if ( ! empty( $registered ) ) {
 			$first = true;
 			foreach ( $registered as $item ) {
+				$item[4] = trim( ( isset( $item[4] ) ? $item[4] . ' ' : '' ) . 'pr-submenu-more' );
 				if ( $first ) {
-					$item[0] = '<span class="pr-submenu-group" aria-hidden="true">' . esc_html__( 'Additional tools', 'publishrank' ) . '</span><span class="pr-submenu-item-label">' . $item[0] . '</span>';
-					$item[4] = trim( ( isset( $item[4] ) ? $item[4] . ' ' : '' ) . 'pr-submenu-group-start' );
-					$first   = false;
+					$item[0]  = '<span class="pr-submenu-group" aria-hidden="true">' . esc_html__( 'More tools', 'publishrank' ) . '</span><span class="pr-submenu-item-label">' . $item[0] . '</span>';
+					$item[4] .= ' pr-submenu-group-start';
+					$first    = false;
 				}
 				$ordered[] = $item;
 			}

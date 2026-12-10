@@ -39,6 +39,7 @@
 		window.requestAnimationFrame(step);
 	}
 
+	var openChecks = {};
 	function renderList(card, kind, rows) {
 		var group = card.querySelector('[data-pr-esc-group="' + kind + '"]');
 		if (!group) { return; }
@@ -47,11 +48,18 @@
 		if (count) { count.textContent = String(rows.length); }
 		if (!rows.length) { var e = document.createElement('li'); e.className = 'pr-esc__empty'; e.textContent = list.getAttribute('data-empty') || ''; list.appendChild(e); return; }
 		rows.forEach(function (row) {
-			var li = document.createElement('li'), dot = document.createElement('span'), text = document.createElement('span'), strong = document.createElement('strong'), small = document.createElement('small');
+			/* Each check is a native disclosure: the title is always visible, the explanation opens on demand.
+			   The first item to improve starts open; what the writer opened stays open across live updates. */
+			var li = document.createElement('li'), dot = document.createElement('span'), text = document.createElement('details'), strong = document.createElement('summary'), small = document.createElement('small');
+			var key = kind + ':' + (row.id || row.title || '');
 			li.className = 'pr-esc__check is-' + (row.status || 'ok');
 			dot.className = 'pr-esc__dot'; dot.setAttribute('aria-hidden', 'true');
+			text.className = 'pr-esc__detail';
 			strong.textContent = row.title || '';
 			small.textContent = row.message || '';
+			if (!openChecks.hasOwnProperty(key)) { openChecks[key] = ('fix' === kind && row === rows[0]); }
+			text.open = !!openChecks[key];
+			text.addEventListener('toggle', function () { openChecks[key] = text.open; });
 			text.appendChild(strong); text.appendChild(small);
 			li.appendChild(dot); li.appendChild(text);
 			if (row.status !== 'good' && row.fix) {

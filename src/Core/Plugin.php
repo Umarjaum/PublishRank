@@ -121,6 +121,7 @@ final class Plugin {
 		$this->loader->register( \PublishRankSEO\Analytics\Tracker::class, false );
 		$this->loader->register( \PublishRankSEO\Compatibility\ThemeSeo::class, false );
 		$this->loader->register( \PublishRankSEO\Newsroom\PublishingDesk::class, false );
+		$this->loader->register( \PublishRankSEO\Newsroom\MinorEdit::class, false );
 		$this->loader->register( \PublishRankSEO\News\WhatsNew::class, false );
 		$this->loader->register( \PublishRankSEO\News\UpdateNotifier::class, false );
 		$this->loader->register( \PublishRankSEO\Admin\SeoInspectorPage::class, false );
