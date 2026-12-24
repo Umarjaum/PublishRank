@@ -250,7 +250,7 @@ body[class*="publishrank"] .wrap table.widefat tfoot td {
    variables (cards, Newsroom lanes, robots.txt, calendar…) follows automatically. */
 .pr-modules-wrap {
 	--prm-line-strong: #d5d8e0;
-	--prm-focus: rgba(155, 18, 69, .18);
+	--prm-focus: rgba(91, 61, 245, .18);
 	--pr-canvas: var(--prm-canvas);
 	--pr-surface: #fff;
 	--pr-border: var(--prm-line);

@@ -101,7 +101,7 @@
 		function applyTemplate(key) { var t = TEMPLATES[key]; if (!t) { return; } set({ items: items.concat(t.items.map(function (p) { return { id: uid(), q: p[0], a: p[1] }; })) }); }
 
 		var showSSR = !!(SSR && (preview || a.collection));
-		var blockProps = be.useBlockProps(showSSR ? {} : { className: 'publishrank-faq publishrank-faq--editor publishrank-faq--' + a.layout + ' publishrank-faq--icon-' + a.icon + ' publishrank-faq--icon-' + a.iconPosition + ' publishrank-faq--sep-' + a.separator, style: styleVars(a) });
+		var blockProps = be.useBlockProps(showSSR ? {} : { className: 'publishrank-faq publishrank-faq--editor publishrank-faq--' + a.layout + ' publishrank-faq--icon-' + a.icon + ' publishrank-faq--icon-' + a.iconPosition + ' publishrank-faq--sep-' + a.separator + (a.numbered ? ' publishrank-faq--numbered' : ''), style: styleVars(a) });
 		var problems = issues(items);
 		var complete = items.filter(function (it) { return strip(it.q) && strip(it.a); }).length;
 
@@ -122,9 +122,13 @@
 			),
 			el(c.PanelBody, { title: __('Layout and behaviour', 'publishrank'), initialOpen: true },
 				el(c.SelectControl, { label: __('Layout', 'publishrank'), value: a.layout, options: [{ value: 'accordion', label: __('Accordion (expand / collapse)', 'publishrank') }, { value: 'list', label: __('List (all answers visible)', 'publishrank') }], onChange: function (v) { set({ layout: v }); } }),
+				el(c.SelectControl, { label: __('Columns on wide screens', 'publishrank'), value: String(a.columns || 1), options: [{ value: '1', label: __('One column', 'publishrank') }, { value: '2', label: __('Two columns', 'publishrank') }], onChange: function (v) { set({ columns: parseInt(v, 10) }); }, help: __('Phones always show one column.', 'publishrank') }),
+				el(c.ToggleControl, { label: __('Number the questions', 'publishrank'), checked: !!a.numbered, onChange: function (v) { set({ numbered: v }); } }),
+				el(c.ToggleControl, { label: __('Add a "Copy link" to each answer', 'publishrank'), help: __('Readers can share a link that opens one question.', 'publishrank'), checked: !!a.showLinks, onChange: function (v) { set({ showLinks: v }); } }),
 				a.layout === 'accordion' && el(Fragment, null,
 					el(c.SelectControl, { label: __('Open on load', 'publishrank'), value: a.open, options: [{ value: 'first', label: __('First question', 'publishrank') }, { value: 'all', label: __('All questions', 'publishrank') }, { value: 'none', label: __('None', 'publishrank') }], onChange: function (v) { set({ open: v }); } }),
 					el(c.ToggleControl, { label: __('Keep only one answer open', 'publishrank'), checked: !!a.singleOpen, onChange: function (v) { set({ singleOpen: v }); } }),
+					el(c.ToggleControl, { label: __('Smooth open and close animation', 'publishrank'), checked: a.animate !== false, onChange: function (v) { set({ animate: v }); } }),
 					el(c.ToggleControl, { label: __('Show a search box', 'publishrank'), checked: !!a.showSearch, onChange: function (v) { set({ showSearch: v }); } }),
 					el(c.ToggleControl, { label: __('Show "Expand all / Collapse all"', 'publishrank'), checked: !!a.showControls, onChange: function (v) { set({ showControls: v }); } }),
 					el(c.SelectControl, { label: __('Icon', 'publishrank'), value: a.icon, options: [{ value: 'chevron', label: __('Chevron', 'publishrank') }, { value: 'plus', label: __('Plus / minus', 'publishrank') }, { value: 'caret', label: __('Triangle', 'publishrank') }, { value: 'none', label: __('No icon', 'publishrank') }], onChange: function (v) { set({ icon: v }); } }),

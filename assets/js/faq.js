@@ -29,15 +29,32 @@
 					if (match) { shown++; if (q) { d.open = true; } }
 				});
 				if (status) { status.textContent = q ? shown + ' / ' + items.length : ''; }
+				var empty = root.querySelector('[data-faq-empty]');
+				if (empty) { empty.hidden = !(q && shown === 0); }
 			});
 		}
-		// Open the question addressed by the URL fragment.
-		if (location.hash) {
-			try {
-				var target = root.querySelector(location.hash);
-				if (target && target.tagName === 'DETAILS') { target.open = true; }
-			} catch (e) { /* invalid selector */ }
+		// Open the question addressed by the URL fragment, now and when the fragment changes.
+		function openHash() {
+			if (!location.hash) { return; }
+			var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (target && root.contains(target) && target.tagName === 'DETAILS') { target.open = true; }
 		}
+		openHash();
+		window.addEventListener('hashchange', openHash);
+		// "Copy link": copies the address of one question; the plain #anchor link still works without the clipboard.
+		Array.prototype.forEach.call(root.querySelectorAll('[data-faq-link]'), function (link) {
+			link.addEventListener('click', function (e) {
+				if (!navigator.clipboard || !navigator.clipboard.writeText) { return; }
+				e.preventDefault();
+				var url = location.href.split('#')[0] + link.getAttribute('href');
+				var label = link.textContent;
+				navigator.clipboard.writeText(url).then(function () {
+					if (history.replaceState) { history.replaceState(null, '', link.getAttribute('href')); }
+					link.textContent = link.getAttribute('data-copied') || label;
+					setTimeout(function () { link.textContent = label; }, 1800);
+				}, function () { location.hash = link.getAttribute('href'); });
+			});
+		});
 	}
 	function run() { Array.prototype.forEach.call(document.querySelectorAll('.publishrank-faq'), init); }
 	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', run); } else { run(); }

@@ -644,7 +644,7 @@ final class OnboardingPage {
 	 * ---------------------------------------------------------------- */
 
 	public function menu() {
-		$label = $this->is_setup_complete() ? __( 'Setup Wizard', 'publishrank' ) : __( 'Complete Setup →', 'publishrank' );
+		$label = $this->is_setup_complete() ? __( 'Setup Wizard', 'publishrank' ) : __( 'Complete setup', 'publishrank' );
 		add_submenu_page( Branding::MENU_SLUG, __( 'PublishRank Setup', 'publishrank' ), $label, \PublishRank_Newsroom::CAP_SETUP, self::SLUG, array( $this, 'page' ) );
 	}
 

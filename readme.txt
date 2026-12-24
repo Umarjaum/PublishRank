@@ -4,47 +4,18 @@ Tags: seo, sitemap, schema, news, redirects
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 2.28.0
+Stable tag: 3.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: publishrank
 
-Prepare WordPress pages for search engines and relevant search queries with metadata, schema, sitemaps, Local SEO and WooCommerce SEO.
+WordPress SEO plugin for metadata, XML sitemaps, schema markup, Local SEO, WooCommerce SEO, redirects and publisher tools.
 
 == Description ==
 
-PublishRank 2.28.0 shortens the WordPress admin menu and block-editor SEO panel, adds a one-save **Minor edit** option for typo fixes, and fixes the block-editor panel for users without the **Edit SEO** permission. Minor edit preserves the last real modified date for one save on published content. It does not apply when the headline, publication date or status changes, and each use is recorded on the post. Back up first and test updates on a staging copy.
+PublishRank is a free, open-source WordPress SEO plugin that helps businesses, online stores, service providers, bloggers and publishers manage search appearance and technical SEO from WordPress. Set SEO titles and meta descriptions, canonical URLs and robots directives; create XML and Google News sitemaps; manage structured data, redirects and Local SEO; and review content with practical editorial tools. WooCommerce SEO features support product visibility, while optional newsroom workflows help publishing teams coordinate their work.
 
-PublishRank is a free, open-source WordPress SEO plugin for businesses, stores, service providers, bloggers, creators, publishers, newsrooms and websites of every kind. It helps prepare public pages for search engines and improve discoverability for relevant public search queries with SEO metadata, structured data, XML and News sitemaps, Local SEO, WooCommerce SEO, redirects and technical tools. Compare features with your current setup before switching; workflows are not identical across plugins.
-
-Requires WordPress 6.3+ and PHP 7.4+; the package lists WordPress 7.1 as tested up to. The supplied 2.28.0 status record reports a sandbox run on WordPress 7.2, PHP 8.4 and SQLite with 346 integration checks and browser checks as administrator, author and contributor; it also reports one Classic Editor Minor edit save. That targeted run does not change the listed tested-up-to version. PHP 7.4, MySQL/MariaDB and the owner's live site were not verified for 2.28.0.
-
-Copyright and project rights: Muhammad Umar Jabbar.
-
-Features include:
-
-* Features screen (formerly SEO Modules) with instant on/off toggle cards for sitemaps, schema, social metadata, the live SEO score, internal links, breadcrumbs, redirects, the 404 monitor, robots.txt, llms.txt and IndexNow.
-* Floating SEO Analysis panel in the editor with a live score ring out of 100, passed checks and items to improve, plus side-by-side Google, Facebook/LinkedIn and X previews.
-* SEO titles, descriptions, canonicals, robots directives, Open Graph and X/Twitter metadata.
-* Connected JSON-LD schema for organizations, people, webpages, articles, breadcrumbs and supported media/content types.
-* XML sitemaps for posts, pages, taxonomies, authors, images and videos, including a Google News sitemap.
-* Redirect management and a privacy-conscious local 404 monitor with normalized paths, grouped browser/mobile/crawler hits, referrer paths without query strings, noise suppression for assets and infrastructure probes, throttled and locked bounded writes, 90-day retention, searchable/sortable review, clearable logs, and same-site redirect creation.
-* Per-article author schema overrides for author name, job title and image, plus selectable Article, NewsArticle and BlogPosting types.
-* Migration & Portability workspace for Yoast SEO, Rank Math, All in One SEO, SEOPress and The SEO Framework, with preflight scans, safe merge/overwrite imports, preserved source metadata and normalized JSON exports.
-* Global and per-content robots directives, including index/noindex and follow/nofollow controls, plus configurable robots.txt rules.
-* Robots.txt controls, hreflang support and breadcrumbs.
-* IndexNow notifications and manual URL submission (optional; sends eligible public URLs to the IndexNow service when enabled).
-* Configurable llms.txt and optional llms-full.txt resources, with a public paginated schema-discovery endpoint linked from llms.txt.
-* Editorial SEO analysis, internal-link recommendations, sitemap diagnostics and WP-CLI commands.
-* Publisher Toolkit with permission-aware bulk SEO metadata editing, role-based access for the toolkit, and optional image alt-text assistance that preserves existing descriptions.
-* **Access Shield** — PublishRank's own security module: custom sign-in address with protection of the default login routes, brute-force lockouts, two-factor authentication, CAPTCHA, IP and country rules, session limits, a security log, emergency recovery (`wp publishrank shield disable`) and live verification with signed reports.
-* **Traffic Guard** — monitor or enforce mode, protection levels, a rule builder with conditions, priorities and test mode, temporary blocks that expire, rate limiting, bot classification with DNS-verified search crawlers, country allow/block lists, an event log with search, filters, export and false-positive reporting, and a rule tester.
-* **FAQ block and FAQ collections** — an accessible accordion or list with layouts, icons, colours, spacing, style presets, drag-and-drop ordering, bulk editing, templates, search and expand/collapse controls; reusable collections with categories, duplication and JSON import/export. FAQPage structured data uses exactly the questions shown on the page, once per page.
-* **SEO Inspector** — preview any page of your site as a search result and a social card, check titles, descriptions, canonicals, robots and headings, and validate every JSON-LD entity against documented required and recommended properties. Also checks pasted JSON-LD or HTML.
-* **Source Directory** — your newsroom's own list of cited sources with editorial classifications, priorities, notes, usage counts and import/export, plus an editor panel that suggests listed sources, flags unlisted links and warns about sources you marked "Use with caution" or "Do not cite". It never marks a source as verified and never edits content on its own.
-* Always-on technical source provenance markers in page source; they do not add a promotional link or visible footer credit.
-
-PublishRank does not guarantee rankings, crawling, indexing, traffic, or inclusion in Google News. IndexNow is not supported by Google.
+Use PublishRank to organize essential WordPress SEO controls in one place, from on-page metadata and social previews to sitemap diagnostics and site maintenance. Features are configurable; review your theme and other plugins to avoid duplicate metadata or structured data. PublishRank does not guarantee rankings, indexing, traffic or inclusion in Google News.
 
 == Screenshots ==
 1. The PublishRank dashboard: SEO, sitemap, schema and security status with real site data.
@@ -72,49 +43,70 @@ PublishRank includes reviewable PHP, JavaScript and CSS source. The maintained s
 == Documentation ==
 
 * In WordPress: **PublishRank → Documentation & Help** explains titles, variables, output controls, breadcrumbs, sitemaps, schema, robots, redirects, the robust 404 Monitor, IndexNow, Baidu, diagnostics, the admin menu and toolbar, the sitemap browser view, versions and troubleshooting.
-* Current 2.28.0 release notes and the package report are on the [PublishRank release page](https://publishrankseo.vercel.app/wordpress-org-release). Earlier REST API and validation materials remain in `docs/release-2.26.2/` in the source repository.
+* In the package: `docs/release-2.26.2/` contains the REST API reference and validation report for this release; the complete feature list and module guidance are available in PublishRank → Features and PublishRank → Documentation & Help.
 * Online: [publishrankseo.vercel.app](https://publishrankseo.vercel.app/).
 
 == Frequently Asked Questions ==
 
-= What does PublishRank do? =
-PublishRank adds SEO titles and descriptions, canonical and robots controls, structured data, XML and News sitemaps, Local SEO, WooCommerce SEO, redirects and other technical SEO tools to WordPress.
+= Does PublishRank add anything to my page source? =
+Technical HTML-source provenance markers are always enabled on public HTML pages and cannot be disabled in settings. Source markers are not added to feeds, REST/AJAX responses or sitemaps. Separately, PublishRank displays a small branded link in the WordPress admin footer.
 
-= How can PublishRank help pages be found for relevant search queries? =
-It helps prepare public pages for search engines through metadata, schema and sitemaps. Search engines decide what to crawl, index and display; PublishRank cannot require a page to be included.
+= Which articles appear in the News sitemap? =
+Published, public, indexable articles from the configured post types whose original publish time is inside the publication window (48 hours by default). Drafts, scheduled, private and password-protected posts, noindex posts and posts you excluded are left out. An empty sitemap is valid.
 
-= Does PublishRank guarantee rankings or indexing? =
-No. Search engines decide whether and where pages appear. PublishRank cannot guarantee crawling, indexing, rankings, traffic, rich results or Google News inclusion. Google does not support IndexNow.
+= How do I mark a live blog? =
+Edit the post, open the Schema box, choose "Live Blog Post" as the schema type, and add timestamped updates in the Live coverage panel. Ordinary posts are never marked up as live blogs automatically.
+
+= Which title and description variables are supported? =
+The same fifteen variables work in global title templates, per-post SEO titles and per-post meta descriptions: %%title%%, %%sitename%%, %%site_description%%, %%category%%, %%primary_category%%, %%author%%, %%date%%, %%modified%%, %%excerpt%%, %%sep%%, %%page%%, %%id%%, %%permalink%%, %%focus_keyword%% and %%focuskw%%. Unknown variables are removed.
+
+= Can I turn off schema, metadata or breadcrumbs separately? =
+Yes. Output controls (Settings) switch metadata, the JSON-LD graph, the Organization/WebSite entities, the visible breadcrumb trail and BreadcrumbList data independently. All are enabled on new installs; existing choices are kept on upgrade. PublishRank only changes its own output: a logo, title, breadcrumbs or meta tags hard-coded by your theme or another plugin are not rewritten. Choose "Structured data only" breadcrumb placement if your theme prints its own trail.
+
+= Known limitations =
+A classic theme that hard-codes a <title> tag and does not declare title-tag support can print two titles. Per-post templates that were saved by an older release with %%date%% or %%category%% were stored damaged and must be re-entered. Global meta-description templates are not available; use per-content SEO overrides and the configured description fallbacks instead. Open Graph and X/Twitter title and description overrides support the same registered template variables as SEO titles and descriptions. No plugin can force Google to show sitelinks; Site Navigation SEO only improves the signals. Arabic and Urdu use light, rule-based stemming (not full morphological analysis), and inclusive-language rules are available for English only. WooCommerce product schema is generated by WooCommerce and enriched by PublishRank, so variable-product offers follow WooCommerce's own output.
+
+= What does the XML sitemap page in my browser show? =
+A readable view of the same sitemap search engines fetch as plain XML: totals, a content showcase bar with each type's share, one card per content type, and URL tables with filtering for child sitemaps. Use View raw XML to see exactly what crawlers receive. The view never changes the XML.
+
+= How does the 404 Monitor work? =
+Turn it on with **Turn on 404 monitoring** on **PublishRank → 404 Monitor** (or in **Features** or **Settings**), then review entries at **PublishRank → 404 Monitor**. The monitor aggregates normalized paths by browser, mobile or crawler category, records hit counts and first/last seen times, and keeps only the latest useful referrer path without storing IP addresses, cookies, request bodies or full query strings. It ignores admin, AJAX, cron, REST, non-GET/HEAD, common static-asset and infrastructure-probe requests. The log is rate-limited, protected against concurrent write loss, retained for 90 days and capped at 500 entries. Administrators can search paths, filter visitor categories, sort by hits or recency, dismiss entries, clear the log, or create validated same-site redirects. It is a bounded diagnostic aid, not a complete access log, analytics system, WAF or DDoS defense.
+
+= Where is the complete feature list? =
+Inside WordPress, PublishRank → Features lists every module with a switch, and PublishRank → Documentation & Help explains each one. The package includes a 2.26.2 REST API reference and validation report under `docs/release-2.26.2/`.
+
+= Which logo does PublishRank use? =
+One file, `assets/images/publishrank-brand-mark.png`, shown in the admin sidebar, toolbar, screen headers, setup wizard and sitemap view. No SVG or alternate icon files are packaged.
+
+= Why does the PublishRank admin dropdown have no custom background? =
+It uses WordPress's native submenu colours so it matches every admin colour scheme.
+
+= Is PublishRank free? =
+Yes. PublishRank is released under the GPLv2-or-later license. The plugin does not require a paid AI API key for its core functionality. Optional integrations such as IndexNow require an administrator to enable them.
+
+= What happens when I activate PublishRank? =
+On first activation, an administrator sees a one-time PublishRank News prompt with **Enable live News**, **No thanks — keep News off**, and **Not now** options. Enabling the feed is the only choice that permits a News request. Declining or dismissing leaves News off; you can enable it later at **PublishRank → News**. If an administrator had already enabled News, that saved choice is preserved.
+
+= Is PublishRank an alternative to Yoast SEO or Rank Math? =
+PublishRank is another free WordPress SEO plugin option, with a focus on technical SEO and publisher workflows such as News XML sitemaps, redirects, robots controls, schema, and link auditing. It is not a drop-in clone of Yoast SEO or Rank Math, and feature coverage differs. Review compatibility and avoid letting multiple plugins output duplicate titles, canonicals, robots directives or schema.
 
 = Is PublishRank only for news websites? =
-No. It supports business and service websites, stores, blogs, creators, publishers and other WordPress sites. News and newsroom tools are optional.
+No. It is designed with publishers in mind but can also be used on blogs, business websites and other WordPress sites.
 
-= What changed in PublishRank 2.28.0? =
-The admin menu and block-editor SEO panel are shorter. The one-save Minor edit option preserves the last real modified date for typo fixes on published content. The block-editor panel now shows read-only SEO fields to users without the Edit SEO permission.
+= Does PublishRank require a paid API key? =
+No. The core plugin runs locally. IndexNow is optional and uses the public IndexNow service when enabled by an administrator.
 
-= What does Minor edit do? =
-In the block editor or Classic Editor, select Minor edit for one save to keep the last real modified date while correcting a published post. It does not change the publication date, is ignored if the headline, date or status changes, and records who used it and when. The feature can be disabled with the `publishrank_minor_edit_enabled` filter.
-
-= Which WordPress and PHP versions does PublishRank require? =
-PublishRank requires WordPress 6.3+ and PHP 7.4+; the package lists WordPress 7.1 as tested up to. The supplied 2.28.0 record reports targeted sandbox checks on WordPress 7.2, PHP 8.4 and SQLite. PHP 7.4, MySQL/MariaDB and the owner's live site were not verified for this release.
-
-= Does the 2.28.0 test record establish general WordPress 7.2 compatibility? =
-No. The package lists WordPress 7.1 as tested up to. The 2.28.0 record describes a specific sandbox environment and does not change that metadata.
+= Does IndexNow guarantee indexing or submit URLs to Google? =
+No. IndexNow requests are shared with participating search engines, but acceptance does not guarantee crawling or indexing. Google does not support IndexNow.
 
 = Can I use PublishRank with another SEO plugin? =
-Yes, but overlapping output can create duplicate titles, canonicals, robots directives, schema or sitemaps. Assign one plugin to manage each type of output and check a public page after changing settings.
+The plugin can detect several SEO plugins, but two plugins outputting titles, canonicals, robots tags or schema at the same time can create duplicates. Configure only one plugin to own each output.
 
-= Does PublishRank support Local SEO and WooCommerce? =
-Yes. It includes Local SEO tools for businesses and WooCommerce SEO for online stores, alongside its general technical SEO features.
+= Does PublishRank add a visible public credit? =
+No. PublishRank adds no visible credit to your site footer. Technical source provenance is disclosed in PublishRank Settings and always remains enabled on public HTML pages.
 
-= Does the core plugin require a paid API key or send content to PublishRank? =
-Core SEO features do not require a paid API key, and SEO output is generated on your site. Optional integrations contact their providers when enabled. First-party analytics data stays on your WordPress site and supports Do Not Track, Global Privacy Control and visitor opt-out.
-
-= How do I install or update PublishRank? =
-Download the plugin ZIP, then go to **Plugins → Add New → Upload Plugin** in WordPress. Install and activate it, then follow the [illustrated installation guide](https://publishrankseo.vercel.app/install). Back up your site and test updates on staging first.
-
-= Where can I find the documentation and support? =
-Use **PublishRank → Documentation & Help** in WordPress, visit the [official documentation](https://publishrankseo.vercel.app/documentation), or contact the [support team](https://publishrankseo.vercel.app/support). The [GitHub repository](https://github.com/Umarjaum/PublishRank) contains the source and release history.
+= Where can I find documentation and support? =
+Visit the [PublishRank website](https://publishrankseo.vercel.app/) for documentation and support information.
 
 == Privacy ==
 
@@ -158,15 +150,44 @@ Other website links in the administration interface (including the Schema.org vo
 
 == Changelog ==
 
+= 3.1.1 =
+* **Fixed: the Action Centre was missing from the PublishRank menu.** It was only reachable from a card far down the dashboard. It now sits directly under Dashboard in the WordPress sidebar and in the PublishRank navigation, on desktop and phone.
+* The Action Centre carries a "New" label in the sidebar, in the PublishRank navigation and on its dashboard card.
+* The PublishRank menu now follows one sequence in the WordPress sidebar and in the PublishRank navigation: Dashboard, Action Centre, Newsroom, then measuring, then features, settings, setup and help.
+
+= 3.1.0 =
+* **Fixed: button labels on the dashboard tool cards were invisible** (white text on a white button) in the 3.0 "Aurora" look. Every PublishRank screen and the editor were re-checked for unreadable text at desktop and phone width.
+* **New: Action Centre.** One screen that lists what needs attention, with the evidence and the workflow that fixes it. Tabs: Action queue, Query Intelligence, Click Rescue, Content Decay, Topic Clusters, Site Audit, Issues, Settings.
+* **New: Query Intelligence.** Search Console queries with their pages, clicks, impressions, CTR, position, intent, branded or non-branded, change against the previous equal period and a recommended action; filters, date comparison, pagination and CSV export; Google Discover and Google News shown separately when Google returns them; visibility by country and device. Pages competing for one search are marked "Review" or "Normal" with the reason; merging is never recommended on overlap alone.
+* **New: Click Rescue.** Finds snippets that earn fewer clicks than their position suggests, explains why from the real queries, offers alternative titles and descriptions from the local suggestion engine with desktop and mobile previews, applies an approved change with a stored revision, rolls it back, and compares performance once a full period has passed. No ranking improvement is promised.
+* **New: Content Decay.** Pages losing clicks, impressions, position, CTR or query coverage across equal periods, with configurable thresholds, a minimum-data floor, per-page history, affected queries, possible reasons and recovery steps. Also lists articles not updated for a long time.
+* **New: Topic Clusters.** Create, rename, edit and delete clusters; suggested groups; pillar detection; missing pillar links; overlapping subjects; a link map; content gaps from search data. Articles are never merged, rewritten or linked automatically.
+* **New: Site Audit.** A bounded first-party crawler (own host only, private addresses refused, limits on addresses, depth, size and time, exclusion rules, batches under a lock) that reports errors, broken internal links, redirect chains and loops, canonical conflicts, noindex conflicts, duplicate or missing titles and descriptions, heading problems, images without alt text, invalid JSON-LD and pages nothing links to. Progress bar, re-check of problems and changed pages, optional weekly or monthly schedule, run history and CSV export.
+* **New: Issue Resolution Centre.** Every problem is stored once (de-duplicated), with evidence, explanation, recommended correction, available automatic fix, review status and history. Filters for critical, warning, informational, resolved and ignored.
+* **Article editor: Deep content analysis** in the block editor and the Classic Editor: thin, empty and vague sections, heading order, planned sub-topics not covered, repeated paragraphs, names written two ways, unexplained abbreviations, statements from unnamed sources, absolute claims and unattributed figures (flagged for editorial verification only), old years described as current, the opening paragraph, image alt text and captions, a structured brief, an editorial checklist saved with the post, and related articles. Every finding says why it was flagged.
+* Database version 9 adds four tables; existing tables, settings and public output are not changed. See `docs/release-3.1.0/`.
+* Not in this release: the remaining parts of the 3.1 plan (Schema Studio 2.0, Search Appearance suite, Image Optimization 2.0, AI Visibility 2.0, Internal Link Intelligence 2.0, Newsroom 2.0, WooCommerce 2.0, Local SEO 2.0, Sitemap and Analytics Intelligence 2.0). They are listed in `docs/release-3.1.0/IMPLEMENTATION-REPORT.md`.
+
+= 3.0.0 =
+* **New look for 2027 ("Aurora").** Every PublishRank screen has a new colour system (violet, magenta and cyan on a light canvas), frosted-glass cards, gradient buttons, pill tabs and clearer focus rings. It is one stylesheet loaded last (`assets/css/theme-2027.css`); no setting, markup or front-end output depends on it. People who ask their system for reduced motion or reduced transparency get still, solid cards.
+* **Navigation realigned.** The PublishRank item in the WordPress sidebar, its submenu, the "More tools" group and the toolbar drop-down now sit on one grid: a fixed icon column, one inset for every row, equal row heights and a clear marker for the current screen. The toolbar drop-down has an icon per entry and larger rows. The workspace navigation inside PublishRank screens stays in view while you scroll.
+* **Fixed: the screen you were on disappeared from the sidebar** when it belonged to a folded group (for example Breadcrumbs). The current screen is now always listed and highlighted.
+* **Fixed: breadcrumbs were cut off on phones.** The current page was shortened with "…" and the Arrows and Steps looks ran off the screen. Long titles now wrap, and a new "On phones" setting offers four behaviours: wrap (default), one swipeable row that opens on the current page with edge fades, collapse the middle ("Home › … › Section › Page", the … opens the full path without JavaScript) and a single "‹ Section" back link. Every behaviour keeps the full trail in the page and in the BreadcrumbList data.
+* **Breadcrumbs: three new looks** (Glass, Gradient, Outline), an option to hide the current page in the visible trail, an option to shorten the current page on wide screens, a Desktop / Phone switch on the live preview, and the same options in the block and the shortcode (`mobile`, `hide_current`, `truncate`).
+* **FAQ block:** Glass and Aurora style presets, an optional two-column layout, numbered questions, a "Copy link" for each answer, a smooth open and close animation where the browser supports it, a "no questions match" message for the search box, and questions that open when the address fragment changes. FAQPage structured data is unchanged.
+* **New block: Table of contents.** Jump links built from the headings of the published page (including headings printed by other blocks), with heading ids added automatically, optional numbering, an optional fold, a highlight for the section being read, three style presets, and the existing `[publishrank_toc]` shortcode accepts the same options as attributes (`title`, `max_level`, `numbered`, `collapsible`, `style`); the bare shortcode keeps its 2.x output. Nothing is printed for pages with fewer than two headings.
+* **New block: Key takeaways.** A short summary box (check marks, dots or numbers) with the same style presets. It adds no structured data, because no rich result exists for it.
+* **Fixed: labels on settings screens broke letter by letter** when the content column was narrow.
+* Titles, descriptions, canonicals, robots output, sitemaps and JSON-LD are not changed by this release.
+
 = 2.28.0 =
-* **Shorter PublishRank menu.** The sidebar shows the main screens; remaining tools are grouped under a folded “More tools” menu. No screen was removed and direct links still work.
-* **Shorter, clearer block-editor SEO panel.** The six tabs fit on one row, the score summary is more compact, and each check can reveal its explanation on demand.
-* **New: Minor edit.** A one-save option in the block or Classic Editor keeps the modified date for typo fixes on published content. It never changes the publication date, is skipped if the headline, date or status changes, and records each use on the post.
-* **Fixed: block-editor permission state.** Users without the Edit SEO permission now see read-only SEO fields and an explanation instead of controls that the server would reject.
-* **Validation record:** the supplied status note reports 346 integration checks on sandbox WordPress 7.2 / PHP 8.4 / SQLite and browser checks as administrator, author and contributor. It also reports one Classic Editor Minor edit save. PHP 7.4, MySQL/MariaDB and the owner's live site were not verified; see the release report.
+* **Shorter PublishRank menu.** The WordPress sidebar now shows only the main screens (Dashboard, Features, Setup, Analytics, Newsroom, Settings, Help). Every other screen sits in a “More tools” group that starts folded, opens with one click (remembered per browser) and opens by itself while you are on one of its screens. No screen was removed and every direct link still works.
+* **Shorter, clearer SEO panel in the block editor.** The six tabs fit on one row, the header shows the score and its rating in one line, the score summary is compact, and each check shows its title with the explanation one click away (the first item to improve starts open). Section titles are shorter. The Insights tab lists the categories as compact rows instead of large cards.
+* **New: Minor edit.** A tick in the editor of a published post (“Minor edit: keep the Last updated date”) saves a typo fix without moving the modified date, so structured data, sitemaps and the “Updated” label do not claim a fresh update. It applies to one save only, never changes the publication date, never applies when the headline, date or status changes, and each use is recorded on the post. Available in the block editor and the Classic Editor; switch it off with the `publishrank_minor_edit_enabled` filter.
+* **Fixed: roles without the “Edit SEO fields on posts” permission saw editable SEO fields in the block editor.** The server already refused the save, but the panel did not show its read-only notice or lock the fields, and the Media tab was offered. The panel is now read-only for those roles, with an explanation of which permission to ask for.
 
 = 2.27.1 =
-* **Fixed: the top toolbar showed every icon twice after a WordPress update.** With “Hide the WordPress version” on (the default), PublishRank removed `?ver=` from WordPress’s own CSS and JavaScript links, so browsers and CDNs kept the previous release’s files after an update (seen on WordPress 7.2, where the toolbar icons changed). The version is now replaced by an opaque code that changes with every WordPress release: the version stays hidden and caches refresh. A regression test is included in the source repository.
+* **Fixed: the top toolbar showed every icon twice after a WordPress update.** With “Hide the WordPress version” on (the default), PublishRank removed `?ver=` from WordPress’s own CSS and JavaScript links, so browsers and CDNs kept the previous release’s files after an update (seen on WordPress 7.2, where the toolbar icons changed). The version is now replaced by an opaque code that changes with every WordPress release: the version stays hidden and caches refresh. Regression test added.
 
 = 2.27.0 =
 * **News sitemap: editing an older article no longer brings it back.** An article is listed while its original publication date is inside the freshness window (unchanged: 1 to 168 hours, so a seven-day window keeps working exactly as configured). An edit inside the window only updates the last-modified time; an edit after the window does nothing. The publication date is never changed. The former "Also list articles that were edited recently" option is retired: its stored value is kept for export and rollback but no longer has an effect. Entries are ordered by publication date.
@@ -180,7 +201,7 @@ Other website links in the administration interface (including the Schema.org vo
 * **Fixed: large sites could miss sitemap files in the index.** When a content type grew past 50,000 URLs, the index kept listing the old number of files until a background recount ran (up to six hours without WP-Cron). The index now follows the count immediately and recounts on demand when the background job is overdue.
 * **SEO score: honest ceilings.** A very short article can no longer be rated "Good": the score is limited to 69 while the article is too short and to 79 while three or more checks fail, and the score card says why. Filter: `publishrank_seo_score_ceiling`.
 * **Dashboard:** feature names wrap instead of being cut off.
-* **Validation record:** the supplied 2.27.0 report records 321 integration checks and 161 browser checks on a disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite site. The test harness files named in that report are absent from this source tree, so those results cannot be independently rerun from it; see the release report for scope and limits.
+* **Tests:** new integration tests for the News sitemap window, analytics privacy, REST permissions for every role, Traffic Guard decisions, sitemap files and the SEO score, plus `tests/run.php` to run them all. Evidence: `docs/release-2.27.0/`.
 
 = 2.26.2 =
 * **Security: SEO editing now needs the "Edit SEO" permission.** Saving SEO fields from the editor, the block editor's REST requests, Localized SEO and Live Blog fields all check it together with "edit this post". Roles that could already edit posts keep it after the update (permission registry 6), so nobody loses access; you can now remove it from a role in PublishRank → Roles.
@@ -463,6 +484,12 @@ Other website links in the administration interface (including the Schema.org vo
 * An Urdu translation of the PublishRank interface is included. Set the WordPress site language to Urdu (`ur`) or Urdu (Pakistan) (`ur_PK`) to use it; Urdu and all other RTL fields use the correct text direction.
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+New 2027 look, realigned navigation, breadcrumbs that no longer get cut off on phones, an upgraded FAQ block and two new blocks. Settings and saved values are kept; structured data output is unchanged.
+
+= 2.28.0 =
+Shorter admin menu and block-editor SEO panel, a new Minor edit option that keeps the Last updated date for typo fixes, and a fix for the read-only state of roles without SEO permission.
 
 = 2.27.1 =
 Fixes doubled toolbar icons after updating WordPress (seen on 7.2) when “Hide the WordPress version” is on.

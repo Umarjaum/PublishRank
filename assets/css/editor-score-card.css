@@ -1,6 +1,6 @@
 /* PublishRank SEO Analysis panel (post editor): docked in the sidebar by default, or floating. */
 .pr-esc {
-	--esc-primary: var(--pr-primary, #9b1245);
+	--esc-primary: var(--pr-primary, #5B3DF5);
 	--esc-text: #1e2230;
 	--esc-muted: #5f6475;
 	--esc-line: #e8e9ee;
@@ -269,7 +269,7 @@
 .pr-esc__detail > summary::-webkit-details-marker { display: none; }
 .pr-esc__detail > summary::after { content: ""; flex: 0 0 auto; width: 6px; height: 6px; margin-right: 3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; opacity: .55; transform: rotate(45deg); transition: transform .15s ease; }
 .pr-esc__detail[open] > summary::after { transform: rotate(-135deg); }
-.pr-esc__detail > summary:focus-visible { outline: 2px solid var(--esc-tone, #9B1245); outline-offset: 2px; }
+.pr-esc__detail > summary:focus-visible { outline: 2px solid var(--esc-tone, #5B3DF5); outline-offset: 2px; }
 .pr-esc__detail > small { margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .pr-esc__detail > summary::after { transition: none; } }
 

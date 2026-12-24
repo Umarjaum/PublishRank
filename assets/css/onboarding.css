@@ -543,13 +543,13 @@ a.prw-steps__link:hover .prw-steps__dot { border-color: color-mix(in srgb, var(-
 
 /* Private Login step: private address composer and the Save & exit control. */
 .prw-slug{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 9px;border:1px solid #d9d0d4;border-radius:12px;background:#fff}
-.prw-slug:focus-within{border-color:#9b1245;box-shadow:0 0 0 3px rgba(155,18,69,.12)}
+.prw-slug:focus-within{border-color:#5B3DF5;box-shadow:0 0 0 3px rgba(91, 61, 245,.12)}
 .prw-slug__prefix,.prw-slug__suffix{flex:0 0 auto;color:#4d424b;font-size:12px;overflow-wrap:anywhere;background:transparent}
-.prw-slug input[type="text"]{flex:1 1 160px;min-width:0;min-height:40px;border:1px solid #e3dce0;border-radius:8px;color:#241c22;background:#fffefc}
+.prw-slug input[type="text"]{flex:1 1 160px;min-width:0;min-height:40px;border:1px solid #e3dce0;border-radius:8px;color:#241c22;background:#FFFFFF}
 .prw-btn.prw-exit[disabled],.prw-btn.prw-exit:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:782px){.prw-slug{flex-wrap:wrap}.prw-slug__prefix{flex-basis:100%}.prw-slug input[type="text"]{flex-basis:100%;min-height:46px}.prw-slug__suffix{display:none}}
 .prw-loginurl{align-items:flex-start}
 .prw-loginurl p{margin:0 0 8px}
 .prw-loginurl__row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.prw-loginurl__row code{overflow-wrap:anywhere;padding:4px 8px;border-radius:8px;background:rgba(155,18,69,.08);color:#4d424b}
+.prw-loginurl__row code{overflow-wrap:anywhere;padding:4px 8px;border-radius:8px;background:rgba(91, 61, 245,.08);color:#4d424b}
 .prw-loginurl__status{font-size:12px;color:#4d424b}

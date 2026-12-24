@@ -79,7 +79,7 @@
 .pr-ds-table th { white-space: nowrap; text-align: left; font-weight: 700; color: var(--pr-muted); font-size: var(--pr-fs-xs); text-transform: uppercase; letter-spacing: .04em; background: var(--pr-canvas); padding: 10px 12px; border-bottom: 1px solid var(--pr-border); }
 .pr-ds-table td { padding: 10px 12px; border-bottom: 1px solid var(--pr-border); vertical-align: middle; }
 .pr-ds-table tr:last-child td { border-bottom: 0; }
-.pr-ds-table tbody tr:hover td { background: #FFFDF9; }
+.pr-ds-table tbody tr:hover td { background: #FAF9FF; }
 .pr-ds-table-wrap { position: relative; overflow-x: auto; }
 
 /* Badges */
@@ -88,7 +88,7 @@
 .pr-ds-badge--warn { background: var(--pr-warn-soft); color: var(--pr-warn); border-color: #EBD3A3; }
 .pr-ds-badge--err { background: var(--pr-err-soft); color: var(--pr-err); border-color: #EDC0C4; }
 .pr-ds-badge--info { background: var(--pr-info-soft); color: var(--pr-info); border-color: #C6D3E6; }
-.pr-ds-badge--brand { background: var(--pr-primary-soft); color: var(--pr-primary-strong); border-color: #F1C7D7; }
+.pr-ds-badge--brand { background: var(--pr-primary-soft); color: var(--pr-primary-strong); border-color: #D5CDFB; }
 
 /* Notices */
 .pr-ds-notice { display: flex; gap: 10px; padding: 10px 12px; border-radius: var(--pr-r-md); border: 1px solid var(--pr-border); background: var(--pr-surface); font-size: var(--pr-fs-sm); margin: 0 0 var(--pr-sp-3); }
@@ -111,7 +111,7 @@
 /* Empty & loading */
 .pr-ds-empty { text-align: center; padding: var(--pr-sp-6) var(--pr-sp-4); color: var(--pr-muted); border: 1px dashed var(--pr-border-strong); border-radius: var(--pr-r-lg); background: var(--pr-surface); }
 .pr-ds-empty strong { display: block; color: var(--pr-ink); font-size: var(--pr-fs-lg); margin-bottom: 4px; }
-.pr-ds-skeleton { background: linear-gradient(90deg, var(--pr-track) 0%, #F3EFE8 50%, var(--pr-track) 100%); background-size: 200% 100%; animation: pr-ds-shimmer 1.2s linear infinite; border-radius: var(--pr-r-sm); min-height: 14px; }
+.pr-ds-skeleton { background: linear-gradient(90deg, var(--pr-track) 0%, #EFEDFA 50%, var(--pr-track) 100%); background-size: 200% 100%; animation: pr-ds-shimmer 1.2s linear infinite; border-radius: var(--pr-r-sm); min-height: 14px; }
 .pr-ds-spinner { width: 16px; height: 16px; border: 2px solid var(--pr-track); border-top-color: var(--pr-primary); border-radius: 50%; animation: pr-ds-spin .8s linear infinite; display: inline-block; vertical-align: middle; }
 @keyframes pr-ds-shimmer { to { background-position: -200% 0; } }
 @keyframes pr-ds-spin { to { transform: rotate(360deg); } }

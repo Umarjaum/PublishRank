@@ -12,8 +12,8 @@
 	border: 1px solid #dcdcde; border-radius: 8px; background: #fff; overflow: hidden;
 }
 .pr-bc-card:hover { border-color: #949494; }
-.pr-bc-card:focus-visible { outline: 2px solid var(--pr-primary,#9B1245); outline-offset: 1px; }
-.pr-bc-card.is-active { border-color: var(--pr-primary,#9B1245); box-shadow: 0 0 0 1px var(--pr-primary,#9B1245); }
+.pr-bc-card:focus-visible { outline: 2px solid var(--pr-primary,#5B3DF5); outline-offset: 1px; }
+.pr-bc-card.is-active { border-color: var(--pr-primary,#5B3DF5); box-shadow: 0 0 0 1px var(--pr-primary,#5B3DF5); }
 .pr-bc-card__view { display: block; font-size: 8px; pointer-events: none; overflow: hidden; min-height: 4em; }
 .pr-bc-card__view .publishrank-breadcrumbs__list { flex-wrap: nowrap; }
 .pr-bc-card__view .publishrank-breadcrumbs li { flex: 0 0 auto; }
@@ -25,3 +25,55 @@
 .pr-bc-offset { display: flex; align-items: center; gap: 10px; }
 .pr-bc-offset input[type="range"] { flex: 1; min-width: 120px; }
 .pr-bc-offset input[type="number"] { width: 78px; }
+
+/* 3.0: phone preview. Same rules as the max-width:600px block of breadcrumbs.css, scoped to the preview frame. */
+/* Phones: nothing is cut off. Four behaviours: wrap (default), scroll, collapse, back. */
+.pr-bc-stage--mobile .publishrank-breadcrumbs { font-size: .86em; line-height: 1.45; margin-left: 0; width: 100%; flex-basis: 100%; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs.publishrank-breadcrumbs--size-large { font-size: .95em; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs .publishrank-breadcrumbs__list { align-items: flex-start; row-gap: .35em; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--bar, .pr-bc-stage--mobile .publishrank-breadcrumbs--minimal, .pr-bc-stage--mobile .publishrank-breadcrumbs--pills { padding: .55em .7em; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--arrows li > a,
+.pr-bc-stage--mobile .publishrank-breadcrumbs--arrows li > span:not(.publishrank-breadcrumb-separator) { padding: .5em .95em .5em 1.3em; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--glass .publishrank-breadcrumbs__list { border-radius: 1.1em; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--pills li > a, .pr-bc-stage--mobile .publishrank-breadcrumbs--pills li > span:not(.publishrank-breadcrumb-separator), .pr-bc-stage--mobile .publishrank-breadcrumbs--chips li > a, .pr-bc-stage--mobile .publishrank-breadcrumbs--chips li > span:not(.publishrank-breadcrumb-separator) { border-radius: 1.1em; }
+
+/* wrap: every crumb stays readable; long titles break onto new lines */
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps .publishrank-breadcrumbs__list { flex-direction: column; align-items: stretch; gap: .7em; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps li { flex-direction: row; align-items: flex-start; gap: .7em; min-width: 0; text-align: start; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps li::before { flex: 0 0 auto; width: 2em; height: 2em; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps li > a,
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps li > span:not(.publishrank-breadcrumb-separator) { padding-top: .25em; max-width: none; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps li:not(:last-child)::after { top: 2em; left: calc(1em - .75px); width: 1.5px; height: calc(100% - 2em + .7em); }
+
+/* scroll: one swipeable row that opens on the current page, with soft edge fades */
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-scroll .publishrank-breadcrumbs__list { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-scroll .publishrank-breadcrumbs__list::-webkit-scrollbar { display: none; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-scroll li { flex: 0 0 auto; max-width: none; scroll-snap-align: start; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-scroll a, .pr-bc-stage--mobile .publishrank-breadcrumbs--m-scroll [aria-current="page"] { white-space: nowrap; overflow-wrap: normal; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-scroll.can-left .publishrank-breadcrumbs__list { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2em); mask-image: linear-gradient(90deg, transparent 0, #000 2em); }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-scroll.can-right .publishrank-breadcrumbs__list { -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 2em); mask-image: linear-gradient(270deg, transparent 0, #000 2em); }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-scroll.can-left.can-right .publishrank-breadcrumbs__list { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2em, #000 calc(100% - 2em), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 2em, #000 calc(100% - 2em), transparent 100%); }
+
+/* collapse: Home › … › Parent › Current; the … opens the full path */
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-collapse .publishrank-breadcrumbs__more { display: inline-flex; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-collapse .is-middle { display: none; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-collapse .publishrank-breadcrumbs__list:has(.publishrank-breadcrumbs__toggle:checked) .is-middle { display: inline-flex; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-collapse .publishrank-breadcrumbs__list:has(.publishrank-breadcrumbs__toggle:checked) .publishrank-breadcrumbs__more { display: none; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-collapse.publishrank-breadcrumbs--steps .publishrank-breadcrumbs__more::before { content: "\2026"; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-collapse.publishrank-breadcrumbs--steps .publishrank-breadcrumbs__dots { position: absolute; inset: 0; z-index: 2; opacity: 0; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-collapse.publishrank-breadcrumbs--steps li { min-width: 4.2em; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-collapse.publishrank-breadcrumbs--steps [aria-current="page"] { max-width: 12em; }
+
+/* back: a single "‹ Parent" link, the pattern Google uses in its own mobile results */
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-back li { display: none; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-back li.is-parent { display: inline-flex; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-back li.is-parent .publishrank-breadcrumb-separator { display: none; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-back li.is-parent::before, .pr-bc-stage--mobile .publishrank-breadcrumbs--m-back li.is-parent::after { display: none; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--m-back:not(.publishrank-breadcrumbs--icons) li.is-parent > a::before { content: "\2039"; margin-inline-end: .45em; font-size: 1.25em; line-height: 1; }
+
+.pr-bc-stage { transition: max-width .25s ease; }
+.pr-bc-stage--mobile { max-width: 390px; padding: 22px 16px; border-radius: 28px; border: 8px solid #1b1c26; box-shadow: 0 18px 40px rgba(25, 27, 37, .22); overflow: hidden; }
+.pr-bc-stage--mobile .publishrank-breadcrumbs--offset { transform: none; }
+.pr-bc-devices { display: inline-flex; margin: 0 0 10px; padding: 3px; border-radius: 999px; background: rgba(91, 61, 245, .08); border: 1px solid rgba(91, 61, 245, .16); }
+.pr-bc-devices button { appearance: none; border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 12px; cursor: pointer; color: inherit; }
+.pr-bc-devices button[aria-pressed="true"] { background: #fff; box-shadow: 0 2px 8px rgba(25, 27, 37, .12); color: var(--pr-primary, #5b3df5); }

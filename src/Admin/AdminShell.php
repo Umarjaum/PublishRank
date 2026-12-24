@@ -106,6 +106,7 @@ final class AdminShell {
 			'operations' => array(
 				'label' => __( 'Measure & maintain', 'publishrank' ),
 				'items' => array(
+					'publishrank-action-centre'      => array( 'icon' => 'fa-list-check', 'new' => true, 'label' => __( 'Action Centre', 'publishrank' ), 'desc' => __( 'What needs attention, with the evidence and the workflow that fixes it: search queries, weak snippets, declining articles, topic clusters, site audit and issues.', 'publishrank' ) ),
 					'publishrank-insights'           => array( 'icon' => 'fa-lightbulb', 'label' => __( 'Insights', 'publishrank' ), 'desc' => __( 'Editorial and site-level signals that suggest next steps.', 'publishrank' ) ),
 					'publishrank-seo-redirects'      => array( 'icon' => 'fa-arrow-right-arrow-left', 'label' => __( 'Redirects', 'publishrank' ), 'desc' => __( 'Send visitors from old addresses to the right page.', 'publishrank' ) ),
 					'publishrank-seo-404'            => array( 'icon' => 'fa-triangle-exclamation', 'label' => __( '404 monitor', 'publishrank' ), 'desc' => __( 'See which broken links people hit and fix them with a redirect.', 'publishrank' ) ),
@@ -291,13 +292,14 @@ final class AdminShell {
 				$all[ $slug ] = $item;
 			}
 		}
-		$primary = array( 'publishrank-seo-dashboard', 'publishrank-seo-score', 'publishrank-sitemap-health', 'uj-newsroom', 'publishrank-analytics', 'publishrank' );
+		// Same sequence as the WordPress sidebar: overview, what to do, write, check, get found, measure, configure.
+		$primary = array( 'publishrank-seo-dashboard', 'publishrank-action-centre', 'uj-newsroom', 'publishrank-seo-score', 'publishrank-sitemap-health', 'publishrank-analytics', 'publishrank' );
 		$render_link = static function ( $slug, $item ) use ( $current, $locked ) {
 			$is = $slug === $current;
 			if ( $locked && ! $is ) {
 				return '<li><span class="pr-nav-locked" aria-disabled="true"><i class="fa-solid ' . esc_attr( $item['icon'] ) . '" aria-hidden="true"></i><span>' . esc_html( $item['label'] ) . '</span><i class="fa-solid fa-lock pr-nav-locked__lock" aria-hidden="true"></i></span></li>';
 			}
-			return '<li><a href="' . esc_url( Branding::page_url( $slug ) ) . '"' . ( $is ? ' class="is-current" aria-current="page"' : '' ) . '><i class="fa-solid ' . esc_attr( $item['icon'] ) . '" aria-hidden="true"></i><span>' . esc_html( $item['label'] ) . '</span></a></li>';
+			return '<li><a href="' . esc_url( Branding::page_url( $slug ) ) . '"' . ( $is ? ' class="is-current" aria-current="page"' : '' ) . '><i class="fa-solid ' . esc_attr( $item['icon'] ) . '" aria-hidden="true"></i><span>' . esc_html( $item['label'] ) . '</span>' . ( ! empty( $item['new'] ) ? '<em class="pr-nav-new">' . esc_html__( 'New', 'publishrank' ) . '</em>' : '' ) . '</a></li>';
 		};
 		$visible = static function ( $slug ) use ( $registered ) {
 			return ! $registered || ( isset( $registered[ $slug ] ) && current_user_can( $registered[ $slug ] ) );

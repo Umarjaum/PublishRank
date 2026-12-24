@@ -3,7 +3,7 @@
  * AI Visibility, Schema Library, Feeds, Site Navigation, Newsroom Desk and the Notice Center.
  * Tokens come from palette.css; every component has a fallback value so it also renders without it.
  */
-.prx{--x-primary:var(--pr-primary,#9B1245);--x-primary-strong:var(--pr-primary-strong,#650A24);--x-primary-soft:var(--pr-primary-soft,#FCEBF2);--x-ink:var(--pr-ink,#252833);--x-text:var(--pr-text,#292B34);--x-muted:var(--pr-muted,#62636C);--x-surface:var(--pr-surface,#FFFEFC);--x-canvas:var(--pr-canvas,#F5F2EC);--x-border:var(--pr-border,#DFD9CF);--x-border-strong:var(--pr-border-strong,#C8BEB1);--x-ok:#1E6B4F;--x-ok-soft:#E3F2EA;--x-warn:#8A5A00;--x-warn-soft:#FBF0DA;--x-bad:#A1232B;--x-bad-soft:#FBE7E8;--x-info:#1F4E79;--x-info-soft:#E6EEF7;--x-radius:14px;--x-radius-sm:9px;--x-shadow:0 1px 2px rgba(25,27,37,.05),0 8px 24px rgba(25,27,37,.06);--x-focus:0 0 0 3px var(--pr-focus,rgba(155,18,69,.28));color:var(--x-text);font-size:13px;line-height:1.5;box-sizing:border-box}
+.prx{--x-primary:var(--pr-primary,#5B3DF5);--x-primary-strong:var(--pr-primary-strong,#3A22C4);--x-primary-soft:var(--pr-primary-soft,#EEEBFF);--x-ink:var(--pr-ink,#1B1830);--x-text:var(--pr-text,#1E1B33);--x-muted:var(--pr-muted,#5F5B7A);--x-surface:var(--pr-surface,#FFFFFF);--x-canvas:var(--pr-canvas,#F4F3FB);--x-border:var(--pr-border,#E2DFF2);--x-border-strong:var(--pr-border-strong,#C9C4E6);--x-ok:#1E6B4F;--x-ok-soft:#E3F2EA;--x-warn:#8A5A00;--x-warn-soft:#FBF0DA;--x-bad:#A1232B;--x-bad-soft:#FBE7E8;--x-info:#1F4E79;--x-info-soft:#E6EEF7;--x-radius:14px;--x-radius-sm:9px;--x-shadow:0 1px 2px rgba(25,27,37,.05),0 8px 24px rgba(25,27,37,.06);--x-focus:0 0 0 3px var(--pr-focus,rgba(91, 61, 245,.28));color:var(--x-text);font-size:13px;line-height:1.5;box-sizing:border-box}
 .prx *,.prx *::before,.prx *::after{box-sizing:inherit}
 .prx h2,.prx h3{color:var(--x-ink);margin:0}
 .prx a{color:var(--x-primary)}
@@ -132,32 +132,32 @@
 
 /* Toasts */
 .prx-toasts{position:fixed;right:20px;bottom:20px;z-index:100100;display:flex;flex-direction:column;gap:8px;max-width:min(420px,calc(100vw - 40px))}
-.prx-toast{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:12px;background:var(--pr-ink-deep,#191B25);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:13px;animation:prx-in .2s ease-out}
+.prx-toast{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:12px;background:var(--pr-ink-deep,#110E24);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:13px;animation:prx-in .2s ease-out}
 .prx-toast--ok{border-inline-start:4px solid #4fbf8b}.prx-toast--bad{border-inline-start:4px solid #ff7b84}.prx-toast--warn{border-inline-start:4px solid #f3b648}
 .prx-toast button{appearance:none;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:999px;padding:4px 10px;font-weight:650;cursor:pointer}
 .prx-toast button:hover{background:rgba(255,255,255,.22)}
 @keyframes prx-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* Dialog */
-.prx-dialog{border:0;border-radius:16px;padding:0;max-width:min(520px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(0,0,0,.3);color:var(--pr-text,#292B34)}
+.prx-dialog{border:0;border-radius:16px;padding:0;max-width:min(520px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(0,0,0,.3);color:var(--pr-text,#1E1B33)}
 .prx-dialog::backdrop{background:rgba(25,27,37,.45)}
 .prx-dialog__body{padding:20px 22px}
 .prx-dialog__body h3{margin:0 0 6px;font-size:16px}
-.prx-dialog__foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 22px;background:var(--pr-canvas,#F5F2EC);border-radius:0 0 16px 16px}
+.prx-dialog__foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 22px;background:var(--pr-canvas,#F4F3FB);border-radius:0 0 16px 16px}
 
 /* Charts */
 .prx-chart{width:100%;height:160px;display:block}
 .prx-chart .bar{fill:var(--x-primary);opacity:.85}
 .prx-chart .bar:hover{opacity:1}
-.prx-chart .bar2{fill:var(--pr-teal,#3D7264);opacity:.8}
+.prx-chart .bar2{fill:var(--pr-teal,#0B8577);opacity:.8}
 .prx-chart .axis{stroke:var(--x-border);stroke-width:1}
 .prx-chart text{font-size:10px;fill:var(--x-muted)}
-.prx-meter{height:8px;background:var(--pr-track,#E9E3DA);border-radius:999px;overflow:hidden}
+.prx-meter{height:8px;background:var(--pr-track,#E6E3F5);border-radius:999px;overflow:hidden}
 .prx-meter>span{display:block;height:100%;background:var(--x-primary);border-radius:inherit}
 .prx-meter--ok>span{background:var(--x-ok)}.prx-meter--warn>span{background:#c58a14}.prx-meter--bad>span{background:var(--x-bad)}
 .prx-hbars{display:flex;flex-direction:column;gap:8px}
 .prx-hbar{display:grid;grid-template-columns:minmax(90px,180px) 1fr auto;gap:10px;align-items:center;font-size:12.5px}
-.prx-hbar__track{height:10px;background:var(--pr-track,#E9E3DA);border-radius:999px;overflow:hidden}
+.prx-hbar__track{height:10px;background:var(--pr-track,#E6E3F5);border-radius:999px;overflow:hidden}
 .prx-hbar__track span{display:block;height:100%;background:var(--x-primary);border-radius:inherit}
 
 /* Callouts */

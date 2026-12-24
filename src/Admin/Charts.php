@@ -20,8 +20,8 @@ final class Charts {
 
 	/** Hex values (mirrors the CSS variables) for SVG drawn on the server. */
 	const HEX = array(
-		'plum'  => '#9B1245',
-		'teal'  => '#3D7264',
+		'plum'  => '#5B3DF5',
+		'teal'  => '#0B8577',
 		'brass' => '#B08A45',
 		'slate' => '#4B5666',
 		'coral' => '#C4574F',

@@ -1,0 +1,100 @@
+/*
+ * PublishRank 3.0 — navigation alignment: the PublishRank item in the WordPress sidebar, its submenu,
+ * the "More tools" group and the toolbar drop-down. Loaded after admin-menu.css on every admin screen.
+ */
+/* ---------- Sidebar: top-level item ---------- */
+#adminmenu #toplevel_page_publishrank-seo-dashboard > a.wp-has-current-submenu,
+#adminmenu #toplevel_page_publishrank-seo-dashboard > a.current,
+#adminmenu #toplevel_page_publishrank-seo-dashboard.wp-has-current-submenu > a {
+  background: linear-gradient(120deg, #5B3DF5 0%, #7C4DFF 55%, #D6336C 130%) !important; color: #fff !important;
+}
+#adminmenu #toplevel_page_publishrank-seo-dashboard > a .wp-menu-name { font-weight: 600; letter-spacing: .005em; }
+#adminmenu #toplevel_page_publishrank-seo-dashboard > a.wp-has-current-submenu::after { border-right-color: var(--pr-canvas, #F4F3FB); }
+
+/* ---------- Sidebar: submenu on one grid — icon column 20px, label column, same inset for every row ---------- */
+#adminmenu #toplevel_page_publishrank-seo-dashboard.wp-has-current-submenu > .wp-submenu,
+#adminmenu #toplevel_page_publishrank-seo-dashboard.wp-menu-open > .wp-submenu { box-sizing: border-box; width: 100%; padding: 8px 6px 10px; }
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li { margin: 0 0 1px; }
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li > a {
+  display: grid !important; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center !important; column-gap: 10px !important;
+  box-sizing: border-box; min-height: 34px !important; padding: 6px 8px !important; border-radius: 9px; line-height: 1.3 !important;
+  font-size: 13px; transition: background-color .16s ease, color .16s ease;
+}
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li > a:hover,
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li > a:focus { background: rgba(255, 255, 255, .09); box-shadow: none; }
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li.current > a,
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li > a.current {
+  position: relative; background: rgba(124, 77, 255, .24); color: #fff; font-weight: 600; border: 0 !important; margin: 0 !important;
+}
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li.current > a::before,
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li > a.current::before {
+  content: ""; position: absolute; left: -6px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #9F85FF, #FF6FA3);
+}
+#adminmenu #toplevel_page_publishrank-seo-dashboard .pr-submenu-icon { width: 20px; height: 20px; flex: none; }
+#adminmenu #toplevel_page_publishrank-seo-dashboard .pr-submenu-item-label,
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li > a { min-width: 0; overflow-wrap: anywhere; }
+#adminmenu #toplevel_page_publishrank-seo-dashboard .pr-menu-new { margin: 0; justify-self: end; background: linear-gradient(120deg, #5B3DF5, #D6336C); }
+/* The screen you are on is always listed, even when it lives in a folded group: you never lose your place. */
+#adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li.pr-submenu-hidden.current,
+.js #adminmenu #toplevel_page_publishrank-seo-dashboard .wp-submenu > li.pr-submenu-more.current { display: block !important; }
+
+/* "More tools": a full-width row with the label on the item grid and the chevron in the last column */
+#adminmenu #toplevel_page_publishrank-seo-dashboard .pr-submenu-group-toggle {
+  display: grid; grid-template-columns: minmax(0, 1fr) 16px; align-items: center; column-gap: 8px; white-space: nowrap;
+  box-sizing: border-box; width: 100%; min-height: 36px; margin: 8px 0 2px; padding: 8px; border: 0; border-top: 1px solid rgba(240, 246, 252, .14);
+  border-radius: 0 0 9px 9px; letter-spacing: .09em; opacity: .8;
+}
+#adminmenu #toplevel_page_publishrank-seo-dashboard .pr-submenu-group-toggle__label { text-align: left; }
+#adminmenu #toplevel_page_publishrank-seo-dashboard .pr-submenu-group-toggle__chevron { justify-self: end; line-height: 1; }
+#adminmenu #toplevel_page_publishrank-seo-dashboard .pr-submenu-group-toggle:hover { background: rgba(255, 255, 255, .06); }
+
+/* Folded sidebar and the fly-out on hover keep the same grid */
+.folded #adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu,
+#adminmenu #toplevel_page_publishrank-seo-dashboard.opensub > .wp-submenu { padding: 8px; border-radius: 0 12px 12px 0; min-width: 220px; }
+
+@media (max-width: 782px) {
+  #adminmenu #toplevel_page_publishrank-seo-dashboard > .wp-submenu > li > a { min-height: 44px !important; padding: 10px 12px !important; font-size: 15px; }
+  #adminmenu #toplevel_page_publishrank-seo-dashboard .pr-submenu-group-toggle { min-height: 44px; }
+}
+
+/* ---------- Toolbar: PublishRank drop-down ---------- */
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar > .ab-sub-wrapper {
+  min-width: 248px; margin-top: 0; padding: 8px; border-radius: 0 0 16px 16px;
+  background: rgba(22, 18, 44, .88) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .10); border-top: 0;
+  box-shadow: 0 22px 48px rgba(10, 6, 40, .45);
+}
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu { padding: 0 !important; background: transparent !important; }
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li { margin: 0 0 2px; }
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li > .ab-item {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: center; column-gap: 10px;
+  box-sizing: border-box; height: auto; min-height: 36px; min-width: 0; padding: 6px 12px; border-radius: 10px; line-height: 1.3;
+  color: #E9E6FF; white-space: normal; transition: background-color .16s ease, color .16s ease;
+}
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li > .ab-item::before {
+  content: "\f111"; font: 400 16px/1 dashicons; text-align: center; color: #B7A8FF; position: static; padding: 0; margin: 0; float: none; width: 20px; height: auto;
+}
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li#wp-admin-bar-publishrank-toolbar-dashboard > .ab-item::before { content: "\f226"; }
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li#wp-admin-bar-publishrank-toolbar-newsroom > .ab-item::before { content: "\f497"; }
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li#wp-admin-bar-publishrank-toolbar-titles > .ab-item::before { content: "\f215"; }
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li#wp-admin-bar-publishrank-toolbar-settings > .ab-item::before { content: "\f108"; }
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li#wp-admin-bar-publishrank-toolbar-setup > .ab-item::before { content: "\f118"; }
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li#wp-admin-bar-publishrank-toolbar-help > .ab-item::before { content: "\f330"; }
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li:hover > .ab-item,
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li > .ab-item:focus {
+  background: linear-gradient(120deg, rgba(124, 77, 255, .55), rgba(214, 51, 108, .40)) !important; color: #fff !important;
+}
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li:hover > .ab-item::before { color: #fff; }
+#wpadminbar #wp-admin-bar-publishrank-toolbar-help { margin-top: 6px !important; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, .10); }
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar > .ab-item { display: flex; align-items: center; gap: 6px; }
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar:hover > .ab-item,
+#wpadminbar #wp-admin-bar-publishrank-seo-toolbar.hover > .ab-item { background: rgba(124, 77, 255, .30) !important; color: #fff !important; }
+@media (max-width: 782px) {
+  #wpadminbar #wp-admin-bar-publishrank-seo-toolbar > .ab-sub-wrapper { min-width: 0; width: min(92vw, 320px); }
+  #wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-submenu > li > .ab-item { min-height: 44px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #adminmenu #toplevel_page_publishrank-seo-dashboard a, #wpadminbar #wp-admin-bar-publishrank-seo-toolbar .ab-item { transition: none !important; }
+}

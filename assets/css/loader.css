@@ -5,7 +5,7 @@
  */
 .pr-loader{position:fixed;top:var(--wp-admin--admin-bar--height,32px);left:0;right:0;z-index:100050;height:3px;overflow:hidden;pointer-events:none;opacity:1;transition:opacity .3s ease .15s}
 .pr-loader[hidden]{display:none!important}
-.pr-loader__bar{position:absolute;inset:0;background:linear-gradient(90deg,#650A24,#9B1245 60%,#E0628F);box-shadow:0 0 10px rgba(155,18,69,.45);transform:scaleX(0);transform-origin:left center;will-change:transform}
+.pr-loader__bar{position:absolute;inset:0;background:linear-gradient(90deg,#3A22C4,#5B3DF5 60%,#E0628F);box-shadow:0 0 10px rgba(91, 61, 245,.45);transform:scaleX(0);transform-origin:left center;will-change:transform}
 body.rtl .pr-loader__bar{transform-origin:right center}
 /* Loading: ease towards 90% and wait there; finishing snaps to 100% and fades out. */
 .pr-loader:not(.is-done) .pr-loader__bar{animation:pr-loader-grow 6s cubic-bezier(.08,.7,.2,1) forwards}

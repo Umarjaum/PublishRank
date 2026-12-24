@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishRank 2.25.1\n"
+"Project-Id-Version: PublishRank 3.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/publishrank\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29113,3 +29113,2681 @@ msgstr ""
 #: assets/js/sources-editor.js:174
 msgid "Classifications are your newsroom's own labels, not a verification."
 msgstr ""
+
+#: src/Intelligence/Clusters.php
+msgid "Give the cluster a name."
+msgstr ""
+
+#: src/Intelligence/Clusters.php
+msgid "The maximum number of clusters is reached."
+msgstr ""
+
+#: src/Intelligence/Clusters.php
+msgid "Chosen by you."
+msgstr ""
+
+#: src/Intelligence/Clusters.php
+msgid "Marked as cornerstone content."
+msgstr ""
+
+#: src/Intelligence/Clusters.php
+msgid "Receives the most links from the other articles in the cluster (%d)."
+msgstr ""
+
+#: src/Intelligence/Clusters.php
+msgid "The longest article; no article in the cluster links to another yet."
+msgstr ""
+
+#: src/Intelligence/Clusters.php
+msgid "Cluster link map: solid lines are existing links, dashed lines are missing links to or from the pillar page."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "No subheadings in a long article"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The article has %d words and no H2/H3 headings, so readers and search engines get no outline of what it covers."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Break the text into sections with descriptive H2 headings."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "H1 heading inside the article body"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Themes print the post title as the page’s H1. An extra H1 in the body gives the page two main headings."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Change it to an H2."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Heading levels are skipped"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "A heading jumps more than one level down, which breaks the outline used by screen readers and by search engines to understand sub-topics."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Use the next level down (H2 → H3 → H4) without skipping."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "“%1$s” — %2$d words"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "“%1$s” is followed by only %2$d words"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Vague headings"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "These headings would fit any article: they do not tell the reader, or a search engine, what the section is about."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Name the subject of the section in the heading."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Headings with no text under them"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "A heading is immediately followed by another heading or by the end of the article."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Write the section or remove the heading."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Thin sections"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "These sections have fewer than %d words, which is rarely enough to cover what the heading promises."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Expand the section, or merge it into a neighbouring one."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Question headings with a very short answer"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "A heading asks a question but the text below it is too short to answer it properly."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Answer the question directly in the first sentence, then add the supporting detail."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Planned sub-topics that the article does not cover"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "These secondary or related keyphrases are saved for this article but their words do not all appear in the text or the headings."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Add a section for each one, or remove the term if it is no longer part of the plan."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Words in the title that never appear in the text"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The headline promises these subjects, but the body text does not use the words (compared by word stem)."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Cover them in the text or adjust the headline so it matches the article."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "No heading mentions the focus keyphrase"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "None of the %1$d headings contains a word from “%2$s”."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Use the subject naturally in at least one subheading."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Sections that may not belong in this article"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "These sections share no key words with the headline, the focus keyphrase or the most used words of the article. This is an inference from vocabulary only — review before changing anything."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Check whether the section serves this article, or belongs in its own piece."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Paragraphs %1$d and %2$d are %3$d%% alike: “%4$s”"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Repeated paragraphs"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Two paragraphs use almost the same words (word-set similarity of 80% or more)."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Keep the stronger version and delete or rewrite the other."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "%1$d× “%2$s”"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Sentences used more than once"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The same sentence appears word for word in more than one place."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Say it once."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "“%1$s” — %2$d times (%3$s%% of the content words)"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "A word is repeated very often"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "One word makes up more than 4.5% of the content words. Heavy repetition reads as padding and can look like keyword stuffing."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Use pronouns, synonyms or restructure sentences."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Abbreviations that are never spelled out"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "These abbreviations are used but the text never gives the full name next to them, e.g. “Full Name (ABC)”. Readers arriving from search may not know them."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Spell out the full name the first time it appears."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "“%1$s” and “%2$s” (different capitalisation)"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "“%1$s” and “%2$s” (differ by %3$d characters)"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "A name may be written in two different ways"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Two capitalised names in the article are almost identical. This is often a typo in a person, place or organisation name — but they may be two different names, so check before changing."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Check the correct spelling against your source and use it everywhere."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Names in the headline that the text never mentions"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The headline names these people, places or organisations, but the same name does not appear in the article body."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Mention them in the text, or correct the headline."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The most mentioned name is not in the headline"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "“%1$s” is mentioned %2$d times in the text but is not in the headline."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "If the article is about them, consider naming them in the headline."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "“%1$s” — phrase: “%2$s”"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "“%1$s” — figure: “%2$s”"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Statements attributed to unnamed sources"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The sentence relies on an unnamed authority (“studies show”, “experts say”). PublishRank cannot check whether the statement is true: it needs editorial verification and a named source."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Name the study, person or organisation and link to it — or remove the statement."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Absolute claims to verify"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Superlatives and absolutes (“worst ever”, “never before”, “guaranteed”) are factual claims that are easy to get wrong. Flagged for editorial verification only."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Confirm against a source and attribute it, or soften the wording."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Figures with no source in the sentence"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The sentence contains a number, percentage or amount but no attribution word (“said”, “according to”, “reported”…) and the paragraph has no link."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Say where the figure comes from and link to it."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Old years described as current"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "A year at least two years before %d appears next to words such as “currently”, “latest” or “as of”."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Check whether the information is still correct and update the year or the wording."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "“%1$s” in: %2$s"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Relative dates in an article not updated for over a year"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The article was last modified %d months ago but still says things like “this year” or “recently”, which now point to the wrong time."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Replace relative dates with the actual date, or review and update the article."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "It has %d words: too short to say what the article is about."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "It has %d words: readers on phones see a wall of text before the first break."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "It opens with filler (“%s”) instead of the news or the answer."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "It does not introduce the focus keyphrase “%s”."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "It shares almost no words with the headline, so it does not confirm what the headline promised."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The article starts with a heading: there is no introduction before it."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The opening paragraph can be stronger"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The first paragraph is what search snippets, social cards and impatient readers see first."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Lead with the most important fact in 20–60 words, using the main subject by name."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "image %d"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "%1$s — alt text “%2$s” is a file name or a placeholder"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "%1$s — alt text “%2$s” is too short to describe the image"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "%1$s — alt text is %2$d characters; screen readers read all of it"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "%s — the caption and the alt text are identical, so screen-reader users hear it twice"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Alt text is what screen readers announce and what image search indexes. If an image is purely decorative, an empty alt is correct — that is an editorial decision."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Describe what the image shows in one sentence, or confirm it is decorative."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Alt text that does not describe the image"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The alt text exists but does not help a reader who cannot see the image."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Describe the content of the image, not the file."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Images without a caption"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "News images normally carry a caption and a credit. Captions are among the most-read text on a page."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Add a caption that says who or what is shown, where and when, plus the credit."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Saved as a secondary or related keyphrase, but no heading covers it."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Timeline"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The text mentions %d dates or days; a timeline section makes the order of events easy to scan."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Key figures"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The text contains %d figures spread across paragraphs; grouping them helps readers and featured snippets."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Reactions"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "The text contains %d quotations; a reactions section keeps them together."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "What happens next"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "No section looks ahead. Readers who finish an article usually want to know what follows."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Several people or organisations are named but no section gives context for readers new to the story."
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "What exactly happened / what is “%s”?"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Who is involved, and what is each one’s role?"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "When and where did it happen?"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Why does it matter to your readers?"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "What is the source for each figure and statement?"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "What happens next?"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Spelling of every name, title and place checked against the source"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Every figure and quotation checked against the source"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "All links open the intended page"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Image rights, captions and credits confirmed"
+msgstr ""
+
+#: src/Intelligence/ContentInsights.php
+msgid "Legally sensitive statements reviewed"
+msgstr ""
+
+#: src/Intelligence/Crawler.php
+msgid "Once a month"
+msgstr ""
+
+#: src/Intelligence/Crawler.php
+msgid "The site audit table is missing. Deactivate and reactivate PublishRank to create it."
+msgstr ""
+
+#: src/Intelligence/Crawler.php
+msgid "A site audit is already running."
+msgstr ""
+
+#: src/Intelligence/Crawler.php
+msgid "No site audit is running."
+msgstr ""
+
+#: src/Intelligence/Crawler.php
+msgid "Block is not valid JSON."
+msgstr ""
+
+#: src/Intelligence/Crawler.php
+msgid "Block has no @type or @graph."
+msgstr ""
+
+#: src/Intelligence/Crawler.php
+msgid "No crawled page links here. Pages beyond the crawl limits were not checked."
+msgstr ""
+
+#: src/Intelligence/Diagnostics.php
+msgid "You do not have permission to edit this image."
+msgstr ""
+
+#: src/Intelligence/Diagnostics.php
+msgid "This image already has alt text. It was not changed."
+msgstr ""
+
+#: src/Intelligence/Diagnostics.php
+msgid "Enter the alt text to save."
+msgstr ""
+
+#: src/Intelligence/Diagnostics.php
+msgid "You do not have permission to change redirects."
+msgstr ""
+
+#: src/Intelligence/Diagnostics.php
+msgid "This redirect cannot be changed automatically here. Edit the rule on the Redirects screen."
+msgstr ""
+
+#: src/Intelligence/Diagnostics.php
+msgid "The redirect rule no longer exists."
+msgstr ""
+
+#: src/Intelligence/Diagnostics.php
+msgid "The rule already points at its final address."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Page returns an error"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The URL answered with a 4xx or 5xx status, so visitors and search engines cannot load it."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Restore the page, or redirect the address to the closest relevant page."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Broken internal link"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "A link on your own site points to an address that returns an error."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Edit the linking page and correct or remove the link."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Redirect chain"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The address redirects more than once before reaching a page. Every hop slows visitors and crawlers."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Point the first redirect, and the links to it, straight at the final address."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Redirect loop"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The redirects lead back to an address already visited, so the page can never load."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Remove or correct one of the redirects in the loop."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Redirect rule points to another redirect"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "A PublishRank redirect rule sends visitors to an address that another rule redirects again."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Change the first rule so it targets the final address."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Redirect rules form a loop"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Two or more PublishRank redirect rules send visitors round in a circle."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Delete or correct one of the rules."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Internal link goes through a redirect"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "A link on your site points to an address that redirects. It works, but costs a hop."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Update the link to the final address."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Canonical points to a different address"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The page tells search engines that another address is the main version. That is correct for duplicates and wrong for unique pages."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Confirm that the canonical target is intended; if not, clear the canonical override."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Canonical target is not reachable"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The canonical address returns an error or redirects."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Set the canonical to a working, final address."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Noindex page is listed as a published URL"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The page is published and discoverable but tells search engines not to index it."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Remove the noindex if the page should be found; otherwise keep it out of sitemaps and internal navigation."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Missing title"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The page has no title element."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Give the page a title."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Duplicate title"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Several pages use exactly the same title, so search results cannot tell them apart."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Give each page its own title."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The page has no meta description, so search engines pick their own snippet."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Write a description, or enable automatic descriptions."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Duplicate meta description"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Several pages share the same meta description."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Write a description specific to each page."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "No H1 heading"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The page has no main heading."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Make sure the theme prints the title as an H1."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "More than one H1 heading"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The page has several main headings."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Keep one H1 and turn the others into H2."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The heading outline jumps a level (for example H2 to H4)."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Use heading levels in order."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Images on the page have no alt attribute or an empty one. Empty is correct only for decorative images."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Describe each meaningful image; confirm decorative ones."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Invalid structured data"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "A JSON-LD block on the page is not valid JSON or has no @type."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Fix or remove the block. Valid JSON-LD does not by itself guarantee a rich result."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Published page with no internal links to it"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The page is published, but no crawled page links to it. Within the crawl limits this means visitors and crawlers can only find it through the sitemap."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Link to it from a related article or a section page."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Page could not be checked"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The audit could not read this address (time-out, login required or access denied). This is not confirmed to be an error for visitors."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Open the address in a private browser window to check it."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Paginated archive page is indexable"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Page 2 and later of an archive can be indexed. That is usually fine; it becomes a problem only if these pages outrank your articles."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "No action needed unless paginated pages appear in search results instead of articles."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Media Library image without alt text"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The image has no alt text in the Media Library, so every new use of it starts without one."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Review the suggested alt text and approve or edit it. Existing alt text is never overwritten."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Very large image file"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The original file is larger than 500 KB, which slows pages that use it at full size."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Compress it in the Image Optimizer; the original is kept."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Image file name says nothing about the image"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The file name is a camera or screenshot default (IMG_1234, DSC…). File names are a minor image-search signal."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Use descriptive file names for future uploads. Renaming existing files is optional and must go through the Media Link Manager."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Search performance is declining"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Compared with the previous equivalent period the page lost clicks, impressions or position beyond your thresholds."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Open the page in Content Decay for the affected queries and recovery steps."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Several pages may compete for one search"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "More than one page receives a meaningful share of impressions for the same query and none holds a top position."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Review the pages. Differentiate them or link the weaker to the stronger. Overlap alone is not a reason to merge."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Search snippet earns few clicks"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "The page is shown often at a good position but clicked much less than pages at that position usually are."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Open Click Rescue to review the title and description."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Topic cluster link missing"
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "An article in a topic cluster does not link to its pillar page, or the pillar does not link to it."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Add the link where it helps the reader."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Detected again."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "No longer detected."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Unknown status."
+msgstr ""
+
+#: src/Intelligence/Issues.php
+msgid "Issue not found."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "You do not have permission to analyse this post."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Post not found."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Deep content analysis"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Analyze current text"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Coverage, names, claims to verify, dates, images, a brief and an editorial checklist. Runs on your server on the text now in the editor. It flags what needs checking; it never writes facts, figures, sources or quotes for you."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Analyzing the current text…"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "The analysis could not be completed. Your text was not changed. Try again; if it keeps failing, save the draft first."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Your role may not analyse this post."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Write some text first, then analyze."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "%1$d to fix first · %2$d to review · %3$d minor"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Nothing to flag in the current text."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Coverage and structure"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Names and consistency"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Claims, dates and writing"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Fix first"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Minor"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Why this was flagged"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Found in your text"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "What to do"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Names found in the text"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Detected from capitalisation. Check the spelling of each one against your source."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Name detection relies on capital letters, so it is switched off for this script. All other checks ran."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Article brief"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Subject"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Current outline"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "No subheadings yet."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Questions the article should answer"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Suggested supporting headings"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Copy brief"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Copied."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Editorial checklist"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "%1$d of %2$d done"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Save the draft once to keep the ticks."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Related articles on your site"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "No published article shares enough words with this text."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Already linked"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Not linked yet"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Shares:"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "words"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Show real searches and alternatives"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "No Search Console queries are stored for this page yet."
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Top searches for this page"
+msgstr ""
+
+#: src/Intelligence/Module.php
+msgid "Open Click Rescue"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "PublishRank Action Centre"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Action Centre"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Checked %1$d of %2$d addresses…"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Audit finished. Loading results…"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "The audit step failed. It will continue in the background; reload to see progress."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Nothing matches your search."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Action queue"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Query Intelligence"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Click Rescue"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Content Decay"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Topic Clusters"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Site Audit"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Issues"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "What needs attention, the evidence for it, and the workflow that fixes it."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Action Centre sections"
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Search Console data updated: %d rows stored."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Checks finished: %1$d new issues, %2$d no longer detected."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Nothing was changed. Select at least one issue."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "You can reopen it from the Resolved or Ignored filter."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "No automatic fix is available for this issue."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Redirect now points straight to %2$s (was %1$s). Undo it from Redirects → History."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Alt text saved to the Media Library."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Change applied. The previous value is saved in the history below and can be restored."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "The previous value was restored."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Cluster saved."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Cluster deleted. The articles themselves were not changed."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "The site audit was stopped."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Site audit started. Keep this page open to watch the progress, or come back later: it continues in the background."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "Unknown export."
+msgstr ""
+
+#: src/Intelligence/Page.php
+msgid "%d issue updated."
+msgid_plural "%d issues updated."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Intelligence/Search.php
+msgid "The Search Intelligence table is missing. Deactivate and reactivate PublishRank to create it."
+msgstr ""
+
+#: src/Intelligence/Search.php
+msgid "Connect Google Search Console and choose a property first."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "The title does not contain the words of these top searches: %s. Searchers scan titles for their own words."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "Most impressions come from searches that want something current (“today”, “latest”, “live”), but the title does not signal that the page is up to date. Only add such a word if the page really is current."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "Most impressions come from comparison searches (“best”, “review”, “vs”), but the title does not present the page as a comparison or review."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "Most impressions come from searches about prices or buying, but the title does not mention price, cost or how to get it."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "The top search is a question (“%s”) but neither the title nor the description is phrased as its answer."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "The title is about %d px wide; Google usually cuts titles near 600 px, so its end is probably not shown."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "The description has %d characters: too short to give a reason to click."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "The description has %d characters; the end is likely cut off in results."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "No description is written for this page: the one shown is generated automatically from the text."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "The page is shown for searches whose words do not appear in the article at all: %s. A new snippet will not help those searchers; consider whether another page should answer them."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "From the local headline engine, using the top search “%s” as the subject."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "From the local headline engine, based on the article headline."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "Puts the exact words people search (“%s”) first, where they are read first and never cut off, followed by your own headline."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "The headline alone, without the site name, fits the visible width."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "Built from the opening sentences of the article by the local description engine, trimmed to fit the visible length."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "A variant from the local description engine using different sentences of the article."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "Unknown field."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "You do not have permission to change the SEO fields of this post."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "The revision table is missing, so the change was not applied (it could not be rolled back)."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "That is already the saved value."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "The revision could not be stored, so the change was not applied."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "Revision not found."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "This change was already rolled back."
+msgstr ""
+
+#: src/Intelligence/Snippets.php
+msgid "The field was edited again after this change. Rolling back would overwrite the newer value; confirm to do it anyway."
+msgstr ""
+
+#: src/Intelligence/Store.php
+msgid "This task is already running. Try again in a minute."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Search Console is not connected"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "This screen uses the searches Google reports for your own property. Connect Search Console, then press “Update search data”. Nothing here is estimated: without a connection there is nothing to show."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Search data updated %1$s (%2$s rows)."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Last update failed %1$s: %2$s Earlier data is still shown."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Search data has not been fetched yet."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Update search data"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Start here"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "The Action Centre fills up from three sources. Run them once; after that they refresh on their own."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Check your site"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "A bounded audit of your own pages: broken links, redirect chains, missing titles, duplicate descriptions, pages nothing links to."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Open Site Audit"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Run the quick checks"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Redirect rules, Media Library images and topic clusters are checked from your database in a few seconds."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Run checks now"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Add your search data"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "With Search Console connected you also get search opportunities, weak snippets and declining articles."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Open Query Intelligence"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Needs attention now"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Confirmed errors"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Should be reviewed"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Resolved"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Fixed or no longer detected"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%d ignored"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Do these first"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Open issues, most serious first. Each one shows what was found and where to fix it."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Nothing checked yet"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Nothing is waiting for you"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Run the steps above to fill this list."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Every detected issue is resolved or ignored. New ones appear here after the next audit or data update."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "See all %d open issues"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Search opportunities"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Weak snippets, competing pages and declining articles, from your Search Console data."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Content health"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Missing or duplicate titles and descriptions, heading problems."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Review content issues"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Technical issues"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Errors, redirect chains and loops, canonical and indexing conflicts, invalid structured data."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Review technical issues"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Media issues"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Images without alt text, very large files, camera-default file names."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Review media issues"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Publishing and links"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Pages nothing links to and missing links inside topic clusters."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Open Topic Clusters"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Completed and progress"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Issues resolved per week for the last 8 weeks, %d in total."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%d issues resolved in the last 8 weeks."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "See what was fixed"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Answered with status %1$d; linked from %2$d crawled pages."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Links to %1$s, which answers with status %2$d."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%1$d redirects before reaching %2$s."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "The redirects return to an address already visited."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Canonical: %s"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "“%1$s” is also used on %2$d other pages."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%1$d images without alt text: %2$s"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "File: %s"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%1$s is %2$s (%3$s)."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Search performance fell against the previous period."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Search “%1$s” shows %2$d of your pages."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%1$s impressions at position %2$s, CTR %3$s."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "In cluster “%1$s”: no link to “%2$s”."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Status %d."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "See the decline"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Compare the pages"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Open the cluster"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Review image"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Edit the page"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "See details"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No search data stored yet"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Press “Update search data” above. The first update fetches the current period and the two periods before it, so comparisons work straight away."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Google Search (web)"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Google Discover"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "clicks · %s impressions"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Google returned no data for this property."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Search queries"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%1$s compared with %2$s. Clicks, impressions and position are exactly what Google reported."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "no earlier period"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Query contains"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Page address contains"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Intent"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Any"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Branded"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Non-branded"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Compare with"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Previous equivalent period"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Impressions but no clicks"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No queries match"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Change or reset the filters."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Search query"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "CTR"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Recommended action"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Topic: %s"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Export these queries as CSV"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Pages shown for “%s”"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Several pages for the same search"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Appearing with two pages is often good. “Review” means no page holds a top position and the impressions are split. PublishRank never recommends merging pages because of overlap alone."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No overlapping pages found"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No query with enough impressions shows two of your pages with a meaningful share each."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Verdict"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Pages (impressions · position)"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Why"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Normal"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Visibility by country"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Visibility by device"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No data for this period."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Impressions change"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Informational"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "News / current"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Navigational"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Comparison"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Transactional"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Snippets that earn fewer clicks than their position suggests"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Pages with at least 100 impressions, an average position of 15 or better and a click rate well under what pages at that position usually get."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No weak snippets found"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Either every page performs normally for its position, or there is not enough search data yet."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Rescue this snippet"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Not a post or page"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "All weak snippets"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "This post no longer exists."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "How it appears now"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "What we found"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No Search Console queries are stored for this page, so the snippet is checked for length only and alternatives are based on the article itself."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Title and description fit the visible length and contain the words of the top searches. A low click rate may then come from the results page itself (ads, answer boxes, stronger competitors)."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "The %d searches this page is shown for"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Words in title"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "In article"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No — unexpected query"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Alternative titles"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Alternative descriptions"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Built by the local suggestion engine from your own headline and text. Review each one: only apply what is accurate. No ranking or click improvement is guaranteed."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "The local engine could not derive a different, reliable alternative from this article. Write your own below."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Why:"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "About %d px wide (Google cuts near 600 px)."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%d characters."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Use this title"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Use this description"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Apply this change? The current value is saved and can be restored from the history."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Or write your own title"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Or write your own description"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Leave empty and apply to go back to the automatic value."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Apply my version"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "You can view suggestions, but your role may not change the SEO fields of this post. Ask an administrator for the “Edit SEO fields on posts” permission."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Simulation. Search engines choose the final title and snippet and may rewrite or cut them differently."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Change history for this page"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Recent snippet changes"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Every applied change with the value it replaced. “After” appears once a full comparison period has passed since the change."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No changes applied yet."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Before → after"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "(automatic)"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Before: CTR %1$s%%, position %2$s"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "After: CTR %1$s%%, position %2$s"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "After: waiting for a full period of data."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No search data was stored when this was applied."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Rolled back"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Restore previous"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "This field was edited again after this change. Restoring will overwrite the newer value. Continue?"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Restore the previous value?"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "All declining pages"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "This page is not declining"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "With the latest data it no longer crosses your thresholds."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Pages losing search performance"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Equal %1$d-day periods are compared. A page is listed only if it had at least %2$d impressions before and lost %3$d%% or more of its clicks or impressions, or %4$d or more positions. Smaller changes are treated as normal fluctuation."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Change thresholds"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Not enough history yet"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Decline needs two equal periods of data. Press “Update search data” to fetch them."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No page is declining beyond your thresholds"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Checked every page that had enough impressions in the earlier period."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "History and recovery"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Clicks down"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Impressions down"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Position worse"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "CTR down"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Fewer queries"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Several periods in a row"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Edit the article"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Period ending"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Queries"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Change against the previous period:"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "position"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Possible reasons"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "The article was last updated %d months ago; newer coverage may now be preferred."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "These are possible explanations drawn from the numbers, not confirmed causes."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Recovery steps"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Review its snippet in Click Rescue"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Queries affected"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No single query lost more than half of its impressions; the decline is spread across queries."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Impressions before"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Impressions now"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Articles due for a review"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Published articles not updated for %d months or more (oldest first). The date-related findings come from the article text."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No article is older than your review threshold."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Last updated"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Date findings"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "None found in the text"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "All clusters"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Cluster not found"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "It may have been deleted."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Your topic clusters"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "A cluster is a pillar page plus the articles that support it. PublishRank reports on how they link to each other; it never merges, rewrites or links articles by itself."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No clusters yet"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Create one below, or save one of the suggested groups."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Cluster"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Pillar page"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Missing pillar links"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Overlapping subjects"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No supporting content yet"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Create a cluster"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Suggested groups"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Published articles that share words in their titles, tags and focus keyphrases and are not in a cluster yet. A suggestion does nothing until you save it."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No group of three or more related, unclustered articles was found among the latest 300 published articles."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%1$d articles share: %2$s"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Save as cluster"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Cluster name"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Articles in this cluster"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Type to filter the list…"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Lists the articles already in this cluster and the latest published articles that are in no cluster. Up to 60 per cluster."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Let PublishRank identify it"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Without a choice the pillar is the cornerstone article, otherwise the one the others link to most."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Create cluster"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Pillar: %1$s — %2$s"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No pillar identified yet."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "This page has no supporting content"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Add related articles to the cluster below to see how they link together."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%1$d in · %2$d out"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Solid arrows: links that exist inside the cluster. Dashed lines: articles that do not link to the pillar. Grey: articles with no cluster links at all."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Missing cluster connections"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Suggested links. Add them only where they help the reader; nothing is inserted automatically."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Every article links to the pillar and the pillar links to every article."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "supporting article does not link to the pillar"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "pillar does not link to this article"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Overlapping subjects and gaps"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Articles with very similar titles"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%d%% of title words shared. Review whether they cover the same ground; do not merge on title overlap alone."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No two articles in this cluster have near-identical titles."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Potential content gaps"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Gaps are measured from Search Console queries. No search data is stored yet, so none are shown."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Every query with 30 or more impressions is reflected in an article title of this cluster."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "%s impressions, but no article in the cluster has these words in its title."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Edit cluster"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Delete this cluster"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Delete this cluster? The articles are not changed."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Site audit"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Checks up to %1$d addresses on your own site, following links up to %2$d levels from the homepage. It reads pages as an anonymous visitor, never leaves your domain and skips the excluded paths."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Limits and exclusions"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Site audit progress"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Stop the audit"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Stop the running audit? Results so far are discarded."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Start a full audit"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Re-check problems and changed pages only"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Your role can view audit results but cannot start an audit."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No audit has finished yet"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Start a full audit above. Results appear here and its issues are added to the Issues tab."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Addresses checked"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Loaded normally"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "4xx responses"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Could not be checked"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Time-outs, login or server errors"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Audit history"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Compare runs to see whether the site is getting cleaner."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Finished"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Addresses"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Issues found"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Against the run before"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Re-check"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Full"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "issues"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Addresses in the latest audit"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Export as CSV"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Errors and unreachable"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Address"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Found through"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Indexable"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Published content list"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Start page"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Problem in the last audit"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Issue Resolution Centre"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Every problem found by the site audit, the quick checks and your search data, listed once. Open an issue for the evidence, the explanation and what to do."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "All open"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "All areas"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Technical"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Media"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Address contains"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No checks have run yet"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No issues match this filter"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Run a site audit or the quick checks from the Action queue tab."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Choose another filter above."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Go to the Action queue"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Confirmed"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Select: %s"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Affected address"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Recommended correction"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Automatic fix"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Point the rule at the final address"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Change this redirect rule so it points straight to the final address? You can undo it from Redirects → History."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Suggested from the caption or title you already wrote — edit before approving:"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No caption or descriptive title exists to suggest from. Write the alt text:"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Approve and save"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "None for this type of issue: it needs an editorial or technical decision."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Review status"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "first seen %1$s, last seen %2$s"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Mark resolved"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "With selected:"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Linked from:"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Also on:"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Pages:"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "You can see these settings, but only users with the “Manage general settings” permission can change them."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Search settings"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Search these settings…"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Search data"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Brand names"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "One per line. Searches containing one of these (or your site name) count as branded."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Length of each comparison period"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Periods of the same length are compared with each other."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "28 days"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Rows to fetch per period"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "500–25,000. More rows cover more long-tail queries and take longer to fetch."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Content decay thresholds"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Minimum impressions in the earlier period"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Pages below this are not judged: small numbers change by chance."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Decline that counts (percent)"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Loss of clicks, impressions, CTR or queries needed to list a page."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Positions lost that count"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Review articles not updated for (months)"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Site audit limits"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Maximum addresses per audit"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "10–2,000."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Link depth from the homepage"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "0 checks only the known published pages and the homepage."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Never check addresses containing"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "One piece of text per line."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Automatic re-check"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Scheduled runs re-check problem addresses and changed pages only."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Every week"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "Every month"
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "No setting matches your search."
+msgstr ""
+
+#: src/Intelligence/Views.php
+msgid "open issue"
+msgid_plural "open issues"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Intelligence/Views.php
+msgid "%d redirect"
+msgid_plural "%d redirects"
+msgstr[0] ""
+msgstr[1] ""

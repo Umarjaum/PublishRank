@@ -1,24 +1,24 @@
 /* PublishRank analytics & charts — brand palette: plum, evergreen, brass, slate, coral on warm paper. */
 :root {
-	--prc-plum: #9B1245;
-	--prc-plum-deep: #650A24;
-	--prc-teal: #3D7264;
+	--prc-plum: #5B3DF5;
+	--prc-plum-deep: #3A22C4;
+	--prc-teal: #0B8577;
 	--prc-brass: #B08A45;
 	--prc-slate: #4B5666;
 	--prc-coral: #C4574F;
 	--prc-sage: #7FA393;
-	--prc-ink: #252833;
+	--prc-ink: #1B1830;
 	--prc-rose: #D88AA6;
 	--prc-track: #EDE7DE;
-	--prc-paper: #F5F2EC;
-	--prc-surface: #FFFEFC;
+	--prc-paper: #F4F3FB;
+	--prc-surface: #FFFFFF;
 	--prc-line: #E4DDD2;
-	--prc-text: #292B34;
+	--prc-text: #1E1B33;
 	--prc-muted: #6A6B73;
 	--prc-up: #2F7A5B;
 	--prc-down: #B23A3A;
 	--prc-radius: 14px;
-	--prc-shadow: 0 1px 2px rgba(37, 40, 51, .05), 0 6px 18px -8px rgba(101, 10, 36, .12);
+	--prc-shadow: 0 1px 2px rgba(37, 40, 51, .05), 0 6px 18px -8px rgba(58, 34, 196, .12);
 }
 
 .prc-screen { color: var(--prc-text); }
@@ -29,12 +29,12 @@
 .prc-range { display: flex; align-items: center; gap: 10px; background: var(--prc-surface); border: 1px solid var(--prc-line); border-radius: 999px; padding: 4px 6px 4px 14px; box-shadow: var(--prc-shadow); }
 .prc-range label { color: var(--prc-plum); }
 .prc-range select { border: 0; background: transparent; font-weight: 600; color: var(--prc-text); min-height: 30px; box-shadow: none; padding-right: 26px; }
-.prc-range select:focus { box-shadow: 0 0 0 2px rgba(155, 18, 69, .25); border-radius: 8px; }
+.prc-range select:focus { box-shadow: 0 0 0 2px rgba(91, 61, 245, .25); border-radius: 8px; }
 .prc-range__dates { color: var(--prc-muted); font-size: 12px; padding-right: 10px; }
 .prc-toolbar__right { display: flex; gap: 10px; align-items: center; }
 .prc-btn.button { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; border-color: var(--prc-line); background: var(--prc-surface); color: var(--prc-text); padding: 2px 14px; min-height: 34px; }
-.prc-btn.button:hover, .prc-btn.button:focus { border-color: var(--prc-plum); color: var(--prc-plum); background: #FCEBF2; }
-.prc-live { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; background: #E8F1EC; color: var(--prc-teal); font-size: 13px; }
+.prc-btn.button:hover, .prc-btn.button:focus { border-color: var(--prc-plum); color: var(--prc-plum); background: #EEEBFF; }
+.prc-live { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; background: #E0F7F3; color: var(--prc-teal); font-size: 13px; }
 .prc-live__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--prc-teal); box-shadow: 0 0 0 0 rgba(61, 114, 100, .5); animation: prc-pulse 1.8s infinite; }
 @keyframes prc-pulse { 70% { box-shadow: 0 0 0 8px rgba(61, 114, 100, 0); } 100% { box-shadow: 0 0 0 0 rgba(61, 114, 100, 0); } }
 @media (prefers-reduced-motion: reduce) { .prc-live__dot { animation: none; } }
@@ -133,7 +133,7 @@
 .prc-columns { display: flex; gap: 8px; align-items: flex-end; height: 220px; padding-top: 18px; }
 .prc-columns__col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
 .prc-columns__bar { width: 100%; max-width: 38px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, var(--prc-plum), var(--prc-plum-deep)); }
-.prc-columns__col:last-child .prc-columns__bar { background: linear-gradient(180deg, var(--prc-teal), #275748); }
+.prc-columns__col:last-child .prc-columns__bar { background: linear-gradient(180deg, var(--prc-teal), #086B60); }
 .prc-columns__val { font-size: 11px; font-weight: 700; color: var(--prc-ink); }
 .prc-columns__lbl { font-size: 11px; color: var(--prc-muted); }
 
@@ -183,7 +183,7 @@
 .prc-gauge__value { font-size: 26px; font-weight: 700; fill: var(--prc-ink); }
 
 /* Callouts, forms */
-.prc-callout { display: flex; gap: 14px; align-items: center; background: #FCEBF2; border: 1px solid #F1C9D8; border-radius: var(--prc-radius); padding: 14px 18px; margin-bottom: 16px; }
+.prc-callout { display: flex; gap: 14px; align-items: center; background: #EEEBFF; border: 1px solid #F1C9D8; border-radius: var(--prc-radius); padding: 14px 18px; margin-bottom: 16px; }
 .prc-callout > i { font-size: 22px; color: var(--prc-plum); }
 .prc-callout div { flex: 1; } .prc-callout p { margin: 2px 0 0; color: var(--prc-muted); }
 .prc-stat-line { display: flex; justify-content: space-between; border-top: 1px solid var(--prc-line); padding-top: 12px; margin: 12px 0 0; }

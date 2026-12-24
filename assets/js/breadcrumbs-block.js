@@ -13,9 +13,12 @@
 	var siteColors = defaults.colors || {};
 	var DIRECTIONAL = /[→➜➝➞➡➤⇒⇢⇨⟶›»≫❯❱⟩⟫〉>]/;
 	/* Separators of the reference design: Minimal uses a double angle, Pills a single angle. */
-	var LOOK_SEPARATORS = { minimal: '»', pills: '›' };
+	var LOOK_SEPARATORS = { minimal: '»', pills: '›', glass: '›', gradient: '›', outline: '›' };
 	var QUICK_SEPARATORS = [ '→', '›', '»', '/', '|', '·', '—' ];
 	var LOOKS = cfg.looks && cfg.looks.length ? cfg.looks : [
+		{ value: 'glass', label: 'Glass', short: 'Glass' },
+		{ value: 'gradient', label: 'Gradient', short: 'Gradient' },
+		{ value: 'outline', label: 'Outline', short: 'Outline' },
 		{ value: 'arrows', label: 'Arrows', short: 'Arrows' },
 		{ value: 'minimal', label: 'Minimal', short: 'Minimal' },
 		{ value: 'steps', label: 'Steps', short: 'Steps' },
@@ -50,6 +53,10 @@
 				if ( value ) { vars[ '--pr-bc-' + c.key ] = value; }
 			} );
 		}
+		var mobile = overrideLook ? 'wrap' : ( attrs.mobile || defaults.mobile || 'wrap' );
+		var hideCurrent = ! overrideLook && ( typeof attrs.hideCurrent === 'boolean' ? attrs.hideCurrent : !! defaults.hideCurrent );
+		var max = overrideLook ? 0 : ( typeof attrs.truncate === 'number' ? attrs.truncate : ( defaults.truncate || 0 ) );
+		if ( max ) { vars[ '--pr-bc-max' ] = max + 'ch'; }
 		var last = items.length - 1;
 		var sepClass = 'publishrank-breadcrumb-separator' + ( DIRECTIONAL.test( sep ) ? ' publishrank-breadcrumb-separator--directional' : '' );
 		var lis = items.map( function ( name, i ) {
@@ -62,12 +69,12 @@
 			}
 			return el( 'li', {
 				key: i,
-				className: 'publishrank-breadcrumbs__item ' + ( isLast ? 'is-current' : 'is-done' ),
+				className: 'publishrank-breadcrumbs__item ' + ( isLast ? 'is-current' : 'is-done' ) + ( i === last - 1 ? ' is-parent' : '' ),
 				'data-step': String( i + 1 )
 			}, kids );
 		} );
 		return el( 'nav', {
-			className: 'publishrank-breadcrumbs publishrank-breadcrumbs--' + look + ' publishrank-breadcrumbs--size-' + size + ' publishrank-breadcrumbs--align-' + align + ( offset ? ' publishrank-breadcrumbs--offset' : '' ) + ( icons ? ' publishrank-breadcrumbs--icons' : '' ),
+			className: 'publishrank-breadcrumbs publishrank-breadcrumbs--' + look + ' publishrank-breadcrumbs--size-' + size + ' publishrank-breadcrumbs--align-' + align + ( offset ? ' publishrank-breadcrumbs--offset' : '' ) + ( icons ? ' publishrank-breadcrumbs--icons' : '' ) + ' publishrank-breadcrumbs--m-' + mobile + ( hideCurrent ? ' publishrank-breadcrumbs--hide-current' : '' ) + ( max ? ' publishrank-breadcrumbs--truncate' : '' ),
 			style: vars,
 			'aria-label': __( 'Breadcrumbs', 'publishrank' )
 		}, el( 'ol', { className: 'publishrank-breadcrumbs__list' }, lis ) );
@@ -176,11 +183,11 @@
 		var setAttributes = props.setAttributes;
 		var blockProps = be.useBlockProps( { className: 'publishrank-bc-editor' } );
 		var items = usePreviewItems();
-		var hasOverride = !! ( attrs.look || attrs.size || attrs.position || typeof attrs.offsetX === 'number' || typeof attrs.icons === 'boolean' || attrs.separator || attrs.colorText || attrs.colorLink || attrs.colorBg || attrs.colorAccent );
+		var hasOverride = !! ( attrs.look || attrs.size || attrs.position || typeof attrs.offsetX === 'number' || typeof attrs.icons === 'boolean' || attrs.mobile || typeof attrs.hideCurrent === 'boolean' || typeof attrs.truncate === 'number' || attrs.separator || attrs.colorText || attrs.colorLink || attrs.colorBg || attrs.colorAccent );
 		var sepValue = typeof attrs.separator === 'string' ? attrs.separator : '';
 
 		function reset() {
-			setAttributes( { look: undefined, size: undefined, position: undefined, offsetX: undefined, icons: undefined, separator: undefined, colorText: undefined, colorLink: undefined, colorBg: undefined, colorAccent: undefined } );
+			setAttributes( { look: undefined, size: undefined, position: undefined, offsetX: undefined, icons: undefined, mobile: undefined, hideCurrent: undefined, truncate: undefined, separator: undefined, colorText: undefined, colorLink: undefined, colorBg: undefined, colorAccent: undefined } );
 		}
 
 		var quick = QUICK_SEPARATORS.map( function ( s ) {
@@ -248,6 +255,26 @@
 					maxLength: 10,
 					onChange: function ( value ) { setAttributes( { separator: value ? value : undefined } ); }
 				} ) ),
+			el( cmp.PanelBody, { title: __( 'Phones and long titles', 'publishrank' ), initialOpen: false },
+				el( cmp.SelectControl, {
+					label: __( 'On phones', 'publishrank' ),
+					help: __( 'Screens up to 600px wide. The full trail always stays in the page and in the structured data.', 'publishrank' ),
+					value: attrs.mobile || '',
+					options: [ { value: '', label: __( 'Site default', 'publishrank' ) } ].concat( Object.keys( cfg.mobileModes || {} ).map( function ( k ) { return { value: k, label: cfg.mobileModes[ k ] }; } ) ),
+					onChange: function ( value ) { setAttributes( { mobile: value || undefined } ); }
+				} ),
+				el( cmp.ToggleControl, {
+					label: __( 'Hide the current page in the visible trail', 'publishrank' ),
+					checked: typeof attrs.hideCurrent === 'boolean' ? attrs.hideCurrent : !! defaults.hideCurrent,
+					onChange: function ( value ) { setAttributes( { hideCurrent: !! value } ); }
+				} ),
+				el( cmp.RangeControl, {
+					label: __( 'Shorten the current page (characters)', 'publishrank' ),
+					help: __( 'Wide screens only. 0 shows the full title.', 'publishrank' ),
+					value: typeof attrs.truncate === 'number' ? attrs.truncate : ( defaults.truncate || 0 ),
+					min: 0, max: 120, step: 1, allowReset: true, resetFallbackValue: 0, withInputField: true,
+					onChange: function ( value ) { setAttributes( { truncate: typeof value === 'number' ? value : undefined } ); }
+				} ) ),
 			el( cmp.PanelBody, { title: __( 'Reset', 'publishrank' ), initialOpen: false },
 				el( cmp.Button, { variant: 'secondary', disabled: ! hasOverride, onClick: reset }, __( 'Back to site defaults', 'publishrank' ) ) )
 		);
@@ -279,6 +306,9 @@
 			separator: { type: 'string' },
 			offsetX: { type: 'number' },
 			icons: { type: 'boolean' },
+			mobile: { type: 'string' },
+			hideCurrent: { type: 'boolean' },
+			truncate: { type: 'number' },
 			colorText: { type: 'string' },
 			colorLink: { type: 'string' },
 			colorBg: { type: 'string' },

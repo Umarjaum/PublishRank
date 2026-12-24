@@ -1,0 +1,77 @@
+/* PublishRank content blocks (3.0): Table of contents and Key takeaways. Theme-neutral: inherits fonts and text colour. */
+.publishrank-toc, .publishrank-takeaways {
+	--prcb-accent: #5b3df5;
+	--prcb-bg: color-mix(in srgb, currentColor 4%, transparent);
+	--prcb-border: color-mix(in srgb, currentColor 14%, transparent);
+	--prcb-radius: 16px;
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 1.75rem 0;
+	padding: 1.15rem 1.35rem;
+	border: 1px solid var(--prcb-border);
+	border-radius: var(--prcb-radius);
+	background: var(--prcb-bg);
+	color: inherit;
+	line-height: 1.55;
+}
+.publishrank-toc *, .publishrank-takeaways * { box-sizing: border-box; }
+.publishrank-toc__title, .publishrank-takeaways__title { margin: 0 0 .7rem; font-size: .78em; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--prcb-accent); }
+
+/* Table of contents */
+.publishrank-toc__list { margin: 0; padding: 0; list-style: none; counter-reset: prtoc; }
+.publishrank-toc__list li { margin: 0; padding: 0; counter-increment: prtoc; }
+.publishrank-toc__list .publishrank-toc__list { margin: 0 0 .15rem 1.1rem; padding-inline-start: .9rem; border-inline-start: 1px solid var(--prcb-border); font-size: .95em; }
+.publishrank-toc__list a { display: block; padding: .32rem .6rem; border-radius: 10px; color: inherit; text-decoration: none; overflow-wrap: anywhere; transition: background-color .2s ease, color .2s ease; }
+.publishrank-toc__list a:hover, .publishrank-toc__list a:focus-visible { background: color-mix(in srgb, var(--prcb-accent) 10%, transparent); color: var(--prcb-accent); }
+.publishrank-toc__list a:focus-visible { outline: 2px solid var(--prcb-accent); outline-offset: 1px; }
+.publishrank-toc__list a[aria-current] { background: color-mix(in srgb, var(--prcb-accent) 12%, transparent); color: var(--prcb-accent); font-weight: 600; }
+.publishrank-toc--numbered .publishrank-toc__list a::before { content: counters(prtoc, ".") " "; margin-inline-end: .5em; font-variant-numeric: tabular-nums; color: var(--prcb-accent); opacity: .75; }
+.publishrank-toc summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; list-style: none; }
+.publishrank-toc summary::-webkit-details-marker { display: none; }
+.publishrank-toc summary .publishrank-toc__title { margin: 0; }
+.publishrank-toc details[open] > summary { margin-bottom: .7rem; }
+.publishrank-toc summary:focus-visible { outline: 2px solid var(--prcb-accent); outline-offset: 4px; border-radius: 6px; }
+.publishrank-toc__chevron { flex: 0 0 auto; width: .55rem; height: .55rem; border-right: 2px solid var(--prcb-accent); border-bottom: 2px solid var(--prcb-accent); transform: rotate(45deg); transition: transform .25s ease; }
+.publishrank-toc details[open] .publishrank-toc__chevron { transform: rotate(-135deg); }
+/* Headings reached from the list stop below a sticky header instead of hiding under it. */
+h2:target, h3:target, h4:target { scroll-margin-top: var(--pr-toc-offset, 96px); }
+
+/* Key takeaways */
+.publishrank-takeaways__list { margin: 0; padding: 0; list-style: none; display: grid; gap: .55rem; counter-reset: prtk; }
+.publishrank-takeaways__list li { position: relative; margin: 0; padding-inline-start: 1.9rem; counter-increment: prtk; }
+.publishrank-takeaways__list li::before { content: ""; position: absolute; inset-inline-start: 0; top: .2em; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: color-mix(in srgb, var(--prcb-accent) 14%, transparent); }
+.publishrank-takeaways--check .publishrank-takeaways__list li::after { content: ""; position: absolute; inset-inline-start: .42rem; top: calc(.2em + .3rem); width: .32rem; height: .55rem; border-right: 2px solid var(--prcb-accent); border-bottom: 2px solid var(--prcb-accent); transform: rotate(45deg); }
+.publishrank-takeaways--dot .publishrank-takeaways__list li::before { top: .5em; inset-inline-start: .35rem; width: .5rem; height: .5rem; background: var(--prcb-accent); }
+.publishrank-takeaways--number .publishrank-takeaways__list li::before { content: counter(prtk); display: grid; place-items: center; top: .1em; width: 1.4rem; height: 1.4rem; font-size: .75em; font-weight: 700; color: var(--prcb-accent); }
+.publishrank-takeaways__list a { color: var(--prcb-accent); text-underline-offset: 3px; }
+
+/* Presets */
+.publishrank-toc.is-style-plain, .publishrank-takeaways.is-style-plain { padding: 0; border: 0; background: transparent; border-radius: 0; }
+.publishrank-toc.is-style-glass, .publishrank-takeaways.is-style-glass {
+	border: 1px solid color-mix(in srgb, #ffffff 55%, transparent);
+	background: color-mix(in srgb, #ffffff 55%, transparent);
+	-webkit-backdrop-filter: blur(18px) saturate(170%);
+	backdrop-filter: blur(18px) saturate(170%);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 0 0 1px rgba(15, 23, 42, .06), 0 12px 34px rgba(15, 23, 42, .10);
+}
+.publishrank-toc.is-style-aurora, .publishrank-takeaways.is-style-aurora {
+	border: 1.5px solid transparent;
+	background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(120deg, var(--prcb-accent), #db2777, #06b6d4) border-box;
+	box-shadow: 0 14px 36px color-mix(in srgb, var(--prcb-accent) 14%, transparent);
+	color: #1b1c26;
+}
+
+/* Editor */
+.publishrank-takeaways--editor .publishrank-takeaways__row { display: flex; align-items: flex-start; gap: .4rem; }
+.publishrank-takeaways--editor .publishrank-takeaways__row > .rich-text, .publishrank-takeaways--editor .publishrank-takeaways__row > [contenteditable] { flex: 1 1 auto; min-width: 0; }
+.publishrank-cb-note { display: block; margin-top: .6rem; opacity: .65; font-size: 12px; }
+
+@media (max-width: 600px) {
+	.publishrank-toc, .publishrank-takeaways { padding: 1rem 1.05rem; --prcb-radius: 14px; }
+	.publishrank-toc__list a { padding: .45rem .5rem; } /* comfortable tap targets */
+	.publishrank-toc__list .publishrank-toc__list { margin-inline-start: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.publishrank-toc *, .publishrank-takeaways * { transition: none !important; }
+}
+@media print { .publishrank-toc { display: none; } }

@@ -19,7 +19,7 @@
 
 .pr-ss-props { display: grid; gap: 10px; }
 .pr-ss-prop { border: 1px solid var(--pr-border); border-radius: var(--pr-r-md); padding: 10px 12px; background: #fff; }
-.pr-ss-prop--nested { background: #FFFDF9; }
+.pr-ss-prop--nested { background: #FAF9FF; }
 .pr-ss-prop__head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pr-ss-prop__name { font-family: var(--pr-mono); font-size: 13px; color: var(--pr-primary-strong); }
 .pr-ss-prop__ranges { font-size: 11px; color: var(--pr-muted); font-family: var(--pr-mono); }
@@ -52,7 +52,7 @@
 .pr-ss-issue--notice { border-left-color: var(--pr-info); }
 .pr-ss-elig { padding: 10px 12px; border: 1px solid var(--pr-border); border-radius: var(--pr-r-md); background: #fff; margin-bottom: 8px; }
 
-.pr-ss-graphwrap { overflow-x: auto; border: 1px solid var(--pr-border); border-radius: var(--pr-r-md); background: #FFFDF9; padding: 8px; }
+.pr-ss-graphwrap { overflow-x: auto; border: 1px solid var(--pr-border); border-radius: var(--pr-r-md); background: #FAF9FF; padding: 8px; }
 .pr-ss-graph { min-width: 760px; font-family: var(--pr-font); }
 .pr-ss-graph__node rect { fill: #fff; stroke: var(--pr-border-strong); stroke-width: 1.2; }
 .pr-ss-graph__node.is-template rect { fill: var(--pr-primary-soft); stroke: var(--pr-primary); stroke-width: 2; }
@@ -64,7 +64,7 @@
 .pr-ss-post__table td { vertical-align: top; }
 .pr-ss-post__ov { display: grid; grid-template-columns: 140px 1fr; gap: 6px; align-items: center; margin-bottom: 4px; }
 .pr-ss-post__ov span { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
-.pr-ss-chip { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #FCEBF2; color: #650A24; font-size: 11px; }
+.pr-ss-chip { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #EEEBFF; color: #3A22C4; font-size: 11px; }
 
 /* 2.26.1 guided workflow */
 .pr-ss-guide { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--pr-border); border-radius: var(--pr-r-md); background: var(--pr-surface, #fff); }

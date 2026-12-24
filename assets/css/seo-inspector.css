@@ -1,9 +1,9 @@
 .prsi{display:flex;flex-direction:column;gap:16px;max-width:1200px}
 .prsi-tabs{display:flex;gap:4px;border-bottom:1px solid #dcdcde}
 .wrap .prsi .prsi-tab{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:3px solid transparent;text-decoration:none;color:#3c434a;font-weight:500}
-.wrap .prsi .prsi-tab.is-current{border-bottom-color:#9B1245;color:#9B1245;font-weight:600}
-.prsi-tab:focus-visible{outline:2px solid #9B1245;outline-offset:-2px;box-shadow:none}
-.prsi-form{padding:16px;border:1px solid #e2ddd5;border-radius:12px;background:#fff}
+.wrap .prsi .prsi-tab.is-current{border-bottom-color:#5B3DF5;color:#5B3DF5;font-weight:600}
+.prsi-tab:focus-visible{outline:2px solid #5B3DF5;outline-offset:-2px;box-shadow:none}
+.prsi-form{padding:16px;border:1px solid #E2DFF2;border-radius:12px;background:#fff}
 .prsi-form label{display:block;font-weight:600;margin-bottom:6px}
 .prsi-form__row{display:flex;gap:8px;flex-wrap:wrap}
 .prsi-form__row input{flex:1 1 320px;max-width:none}
@@ -29,7 +29,7 @@
 .prsi-kpis{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .prsi-nodes{margin-bottom:12px}
 .prsi-id{word-break:break-all;font-size:12px;color:#50575e}
-.prsi-json{margin-top:8px;border:1px solid #e2ddd5;border-radius:8px;padding:8px 12px;background:#fff}
+.prsi-json{margin-top:8px;border:1px solid #E2DFF2;border-radius:8px;padding:8px 12px;background:#fff}
 .prsi-json summary{cursor:pointer;font-weight:600}
 .prsi-json pre{max-height:420px;overflow:auto;background:#1d2327;color:#f0f0f1;padding:12px;border-radius:6px;font-size:12px}
 @media (max-width:782px){.prsi-grid{grid-template-columns:1fr}}
