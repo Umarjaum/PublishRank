@@ -100,7 +100,8 @@ final class DashboardPage {
 		$groups = array(
 			array(
 				'label' => '',
-				'items' => array( Branding::MENU_SLUG, 'publishrank-modules', 'publishrank-onboarding', 'publishrank-analytics' ),
+				// Visible sidebar order follows the working day: overview, what to do, write, measure, then configure and help.
+				'items' => array( Branding::MENU_SLUG, 'publishrank-action-centre', 'uj-newsroom', 'publishrank-analytics', 'publishrank-modules', 'publishrank', 'publishrank-onboarding', 'publishrank-documentation' ),
 			),
 			array(
 				'label' => __( 'Content & publishing', 'publishrank' ),
@@ -129,7 +130,7 @@ final class DashboardPage {
 			),
 		);
 
-		$essential = apply_filters( 'publishrank_seo_sidebar_essential_pages', array( Branding::MENU_SLUG, 'publishrank-modules', 'publishrank-onboarding', 'publishrank-analytics', 'uj-newsroom', 'publishrank', 'publishrank-documentation' ) );
+		$essential = apply_filters( 'publishrank_seo_sidebar_essential_pages', array( Branding::MENU_SLUG, 'publishrank-action-centre', 'publishrank-modules', 'publishrank-onboarding', 'publishrank-analytics', 'uj-newsroom', 'publishrank', 'publishrank-documentation' ) );
 		$ordered   = array();
 		foreach ( $groups as $group ) {
 			$items = array();
@@ -388,6 +389,7 @@ final class DashboardPage {
 								'description' => __( 'Monitor performance, resolve broken links, and review site safeguards.', 'publishrank' ),
 								'cards'       => array(
 									array( 'slug' => 'publishrank-analytics', 'icon' => 'fa-chart-line', 'tone' => 'sage', 'kicker' => __( 'Performance', 'publishrank' ), 'title' => __( 'Publisher analytics', 'publishrank' ), 'description' => __( 'Review local publishing trends and connected search performance.', 'publishrank' ), 'button' => __( 'View analytics', 'publishrank' ) ),
+									array( 'slug' => 'publishrank-action-centre', 'icon' => 'fa-list-check', 'tone' => 'sage', 'new' => true, 'kicker' => __( 'What to do next', 'publishrank' ), 'title' => __( 'Action Centre', 'publishrank' ), 'description' => __( 'A prioritised list of what needs attention, with the evidence and the workflow that fixes it.', 'publishrank' ), 'button' => __( 'Open Action Centre', 'publishrank' ) ),
 									array( 'slug' => 'publishrank-insights', 'icon' => 'fa-lightbulb', 'tone' => 'brass', 'kicker' => __( 'Content insights', 'publishrank' ), 'title' => __( 'Insights', 'publishrank' ), 'description' => __( 'Explore editorial and site-level signals that can guide next steps.', 'publishrank' ), 'button' => __( 'View insights', 'publishrank' ) ),
 									array( 'slug' => 'publishrank-seo-redirects', 'icon' => 'fa-arrow-right-arrow-left', 'tone' => 'ink', 'kicker' => __( 'Link maintenance', 'publishrank' ), 'title' => __( 'Redirects', 'publishrank' ), 'description' => __( 'Create and review permanent or temporary redirects for changed URLs.', 'publishrank' ), 'button' => __( 'Manage redirects', 'publishrank' ) ),
 									array( 'slug' => 'publishrank-seo-404', 'icon' => 'fa-triangle-exclamation', 'tone' => 'rose', 'kicker' => __( 'Broken links', 'publishrank' ), 'title' => __( '404 monitor', 'publishrank' ), 'description' => __( 'Review not-found requests and decide which URLs need redirects.', 'publishrank' ), 'button' => __( 'Review 404s', 'publishrank' ) ),

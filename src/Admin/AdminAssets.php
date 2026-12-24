@@ -56,6 +56,8 @@ final class AdminAssets {
 			wp_enqueue_script( 'publishrank-seo-menu', Branding::asset_url( 'js/admin-menu.js' ), array(), Branding::version() . '.' . ( file_exists( $menu_script ) ? (string) filemtime( $menu_script ) : '0' ), true );
 		}
 		wp_enqueue_style( 'publishrank-seo-menu', Branding::asset_url( 'css/admin-menu.css' ), array(), Branding::version() . '.' . (int) @filemtime( PUBLISHRANK_SEO_PATH . 'assets/css/admin-menu.css' ) );
+		// 3.0: sidebar, "More tools" and toolbar drop-down on one alignment grid.
+		wp_enqueue_style( 'publishrank-nav-2027', Branding::asset_url( 'css/nav-2027.css' ), array( 'publishrank-seo-menu' ), Branding::version() . '.' . (int) @filemtime( PUBLISHRANK_SEO_PATH . 'assets/css/nav-2027.css' ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 	}
 
 	public function enqueue() {
@@ -76,6 +78,8 @@ final class AdminAssets {
 			wp_enqueue_style( 'publishrank-seo-loader', Branding::asset_url( 'css/loader.css' ), array(), Branding::version() . '.' . (int) @filemtime( PUBLISHRANK_SEO_PATH . 'assets/css/loader.css' ) );
 			wp_enqueue_style( 'publishrank-responsive', Branding::asset_url( 'css/responsive.css' ), array( 'publishrank-seo-website' ), Branding::version() . '.' . (int) @filemtime( PUBLISHRANK_SEO_PATH . 'assets/css/responsive.css' ) );
 			if ( Branding::is_plugin_screen() ) {
+				// 3.0 "Aurora" skin: last, so it restyles every screen without touching their own stylesheets.
+				wp_enqueue_style( 'publishrank-theme-2027', Branding::asset_url( 'css/theme-2027.css' ), array( 'publishrank-responsive', 'publishrank-design-system' ), Branding::version() . '.' . (int) @filemtime( PUBLISHRANK_SEO_PATH . 'assets/css/theme-2027.css' ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 				wp_enqueue_script( 'publishrank-seo-loader', Branding::asset_url( 'js/loader.js' ), array(), Branding::version() . '.' . (int) @filemtime( PUBLISHRANK_SEO_PATH . 'assets/js/loader.js' ), true );
 			}
 			wp_enqueue_media();
@@ -140,6 +144,7 @@ final class AdminAssets {
 			'publishrank-seo-robots'         => 'fa-solid fa-shield-halved',
 			'publishrank-seo-sitemap-health' => 'fa-solid fa-sitemap',
 			'publishrank-seo-insights'       => 'fa-solid fa-chart-simple',
+			'publishrank-action-centre'      => 'fa-solid fa-list-check',
 			'publishrank-analytics'          => 'fa-solid fa-chart-line',
 			'publishrank-search-console'     => 'fa-solid fa-magnifying-glass',
 			'publishrank-baidu'              => 'fa-solid fa-globe',

@@ -88,7 +88,12 @@ final class BreadcrumbsPage {
 				update_option( 'publishrank_breadcrumb_home_label', sanitize_text_field( (string) $post['publishrank_breadcrumb_home_label'] ) );
 			}
 			$style = isset( $post['publishrank_breadcrumb_style'] ) ? sanitize_key( $post['publishrank_breadcrumb_style'] ) : 'plain';
-			update_option( 'publishrank_breadcrumb_style', in_array( $style, array( 'plain', 'chips', 'bar', 'underline', 'arrows', 'minimal', 'steps', 'pills' ), true ) ? $style : 'plain' );
+			update_option( 'publishrank_breadcrumb_style', isset( BreadcrumbEngine::looks()[ $style ] ) ? $style : 'plain' );
+			$mobile = isset( $post['publishrank_breadcrumb_mobile'] ) ? sanitize_key( $post['publishrank_breadcrumb_mobile'] ) : 'wrap';
+			update_option( 'publishrank_breadcrumb_mobile', isset( BreadcrumbEngine::mobile_modes()[ $mobile ] ) ? $mobile : 'wrap' );
+			update_option( 'publishrank_breadcrumb_hide_current', isset( $post['publishrank_breadcrumb_hide_current'] ) && '1' === (string) $post['publishrank_breadcrumb_hide_current'] ? 1 : 0 );
+			$truncate = isset( $post['publishrank_breadcrumb_truncate'] ) && is_numeric( $post['publishrank_breadcrumb_truncate'] ) ? (int) $post['publishrank_breadcrumb_truncate'] : 0;
+			update_option( 'publishrank_breadcrumb_truncate', max( 0, min( 120, $truncate ) ) );
 			$align = isset( $post['publishrank_breadcrumb_align'] ) ? sanitize_key( $post['publishrank_breadcrumb_align'] ) : 'left';
 			update_option( 'publishrank_breadcrumb_align', in_array( $align, array( 'left', 'center', 'right' ), true ) ? $align : 'left' );
 			$size = isset( $post['publishrank_breadcrumb_size'] ) ? sanitize_key( $post['publishrank_breadcrumb_size'] ) : 'medium';
@@ -258,7 +263,7 @@ final class BreadcrumbsPage {
 			}
 			echo '<tr><th scope="row">' . esc_html__( 'Appearance', 'publishrank' ) . '</th><td><div id="pr-bc-designer" data-config="' . esc_attr( (string) wp_json_encode( array( 'items' => $names, 'looks' => $looks ) ) ) . '">';
 			echo '<p style="margin-top:0"><strong>' . esc_html__( 'Choose a look', 'publishrank' ) . '</strong></p><div class="pr-bc-gallery" id="pr-bc-gallery"></div>';
-			echo '<p><strong>' . esc_html__( 'Live preview', 'publishrank' ) . '</strong></p><div class="pr-bc-stage"><div id="pr-bc-live" aria-live="polite"></div></div>';
+			echo '<p><strong>' . esc_html__( 'Live preview', 'publishrank' ) . '</strong></p><div class="pr-bc-devices" role="group" aria-label="' . esc_attr__( 'Preview size', 'publishrank' ) . '"><button type="button" data-pr-bc-device="desktop" aria-pressed="true">' . esc_html__( 'Desktop', 'publishrank' ) . '</button><button type="button" data-pr-bc-device="mobile" aria-pressed="false">' . esc_html__( 'Phone', 'publishrank' ) . '</button></div><div class="pr-bc-stage" id="pr-bc-stage"><div id="pr-bc-live" aria-live="polite"></div></div>';
 			echo '<p class="description pr-bc-stage-note">' . esc_html( $preview['description'] ) . ' ' . esc_html__( 'The preview uses the same markup and stylesheet as your site and changes as you change any option below.', 'publishrank' ) . '</p>';
 			echo '<div class="pr-bc-grid">';
 			echo '<div><label for="pr-bc-style">' . esc_html__( 'Look', 'publishrank' ) . '</label><select id="pr-bc-style" name="publishrank_breadcrumb_style">';
@@ -278,6 +283,16 @@ final class BreadcrumbsPage {
 			echo '</select></div>';
 			echo '<div><label for="pr-bc-offset">' . esc_html__( 'Horizontal position (px)', 'publishrank' ) . '</label><div class="pr-bc-offset"><input type="range" id="pr-bc-offset-range" min="-400" max="400" step="1" value="' . esc_attr( (string) $offset ) . '" aria-label="' . esc_attr__( 'Horizontal position in pixels', 'publishrank' ) . '" /><input type="number" id="pr-bc-offset" name="publishrank_breadcrumb_offset" min="-600" max="600" step="1" value="' . esc_attr( (string) $offset ) . '" /> px</div><p class="description">' . esc_html__( 'Moves the trail from left to right on top of the Position above. Negative values move it left. Ignored on small phones.', 'publishrank' ) . '</p></div>';
 			echo '<div><label for="pr-bc-offset-y">' . esc_html__( 'Vertical position (px)', 'publishrank' ) . '</label><div class="pr-bc-offset"><input type="range" id="pr-bc-offset-y-range" min="0" max="600" step="1" value="' . esc_attr( (string) $offset_y ) . '" aria-label="' . esc_attr__( 'Vertical position in pixels', 'publishrank' ) . '" /><input type="number" id="pr-bc-offset-y" name="publishrank_breadcrumb_offset_y" min="0" max="600" step="1" value="' . esc_attr( (string) $offset_y ) . '" /> px</div><p class="description">' . esc_html__( 'Moves the trail from top to bottom. Values are positive pixels and 0 keeps the normal flow position. Ignored on small phones.', 'publishrank' ) . '</p></div>';
+			echo '<div><label for="pr-bc-mobile">' . esc_html__( 'On phones', 'publishrank' ) . '</label><select id="pr-bc-mobile" name="publishrank_breadcrumb_mobile">';
+			foreach ( BreadcrumbEngine::mobile_modes() as $value => $label ) {
+				echo '<option value="' . esc_attr( $value ) . '"' . selected( BreadcrumbEngine::mobile_mode(), $value, false ) . '>' . esc_html( $label ) . '</option>';
+			}
+			echo '</select><p class="description">' . esc_html__( 'Applies to screens up to 600px wide. Every option keeps the full trail in the page and in the structured data, so search engines see the same path. Use the Phone preview above to compare.', 'publishrank' ) . '</p></div>';
+			$truncate = max( 0, min( 120, (int) get_option( 'publishrank_breadcrumb_truncate', 0 ) ) );
+			echo '<div><label for="pr-bc-truncate">' . esc_html__( 'Shorten the current page (characters)', 'publishrank' ) . '</label><input type="number" id="pr-bc-truncate" name="publishrank_breadcrumb_truncate" min="0" max="120" step="1" value="' . esc_attr( (string) $truncate ) . '" class="small-text" /><p class="description">' . esc_html__( 'Wide screens only. 0 shows the full title. A shortened title ends with … and keeps the full text for screen readers and structured data.', 'publishrank' ) . '</p></div>';
+			echo '<div><label>' . esc_html__( 'Current page', 'publishrank' ) . '</label>';
+			$this->checkbox( 'publishrank_breadcrumb_hide_current', (bool) get_option( 'publishrank_breadcrumb_hide_current', 0 ), __( 'Hide the current page in the visible trail', 'publishrank' ) );
+			echo '<p class="description">' . esc_html__( 'Common on news sites where the headline sits right below. The BreadcrumbList data still ends with the page.', 'publishrank' ) . '</p></div>';
 			echo '<div><label>' . esc_html__( 'Icons', 'publishrank' ) . '</label>';
 			$this->checkbox( 'publishrank_breadcrumb_icons', (bool) get_option( 'publishrank_breadcrumb_icons', 0 ), __( 'Show icons (home, folder, page)', 'publishrank' ) );
 			echo '</div>';

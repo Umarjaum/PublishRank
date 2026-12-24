@@ -9,7 +9,7 @@
 		var v = getComputedStyle(document.documentElement).getPropertyValue('--prc-' + name);
 		return (v && v.trim()) || fallback;
 	}
-	var TONE = { plum: '#9B1245', teal: '#3D7264', brass: '#B08A45', slate: '#4B5666', coral: '#C4574F', sage: '#7FA393', ink: '#252833', rose: '#D88AA6' };
+	var TONE = { plum: '#5B3DF5', teal: '#0B8577', brass: '#B08A45', slate: '#4B5666', coral: '#C4574F', sage: '#7FA393', ink: '#1B1830', rose: '#D88AA6' };
 	function color(t) { return css(t, TONE[t] || TONE.plum); }
 	function el(tag, attrs, parent) {
 		var n = document.createElementNS(NS, tag);

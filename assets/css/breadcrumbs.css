@@ -44,11 +44,11 @@
 }
 .publishrank-breadcrumbs [aria-current="page"] {
 	opacity: .75;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-	max-width: 100%;
+	min-width: 0;
+	overflow-wrap: anywhere; /* 3.0: long titles wrap instead of being cut off. */
 }
+.publishrank-breadcrumbs a { overflow-wrap: anywhere; }
+.publishrank-breadcrumbs a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
 .publishrank-breadcrumb-separator {
 	display: inline-block;
 	opacity: .6;
@@ -60,11 +60,6 @@
 [dir="rtl"] .publishrank-breadcrumb-separator--directional,
 .rtl .publishrank-breadcrumb-separator--directional {
 	transform: scaleX(-1);
-}
-@media (max-width: 600px) {
-	.publishrank-breadcrumbs [aria-current="page"] {
-		max-width: 14em;
-	}
 }
 @media print {
 	.publishrank-breadcrumbs {
@@ -194,83 +189,136 @@
 .publishrank-breadcrumbs--pills li > a:hover { color: var(--pr-bc-accent); }
 .publishrank-breadcrumbs--pills [aria-current="page"] { opacity: 1; background: var(--pr-bc-accent) !important; color: #fff !important; font-weight: 600; }
 
+/* ===== 3.0 looks: glass, gradient, outline ===== */
+.publishrank-breadcrumbs--glass, .publishrank-breadcrumbs--gradient, .publishrank-breadcrumbs--outline {
+	--pr-bc-accent: var(--pr-bc-link, #5b3df5);
+}
+.publishrank-breadcrumbs--glass .publishrank-breadcrumbs__list {
+	display: inline-flex; max-width: 100%; box-sizing: border-box; padding: .4em .5em; border-radius: 1.5em; row-gap: .15em;
+	background: color-mix(in srgb, var(--pr-bc-bg, #ffffff) 58%, transparent);
+	-webkit-backdrop-filter: blur(16px) saturate(170%);
+	backdrop-filter: blur(16px) saturate(170%);
+	border: 1px solid color-mix(in srgb, var(--pr-bc-bg, #ffffff) 72%, transparent);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 0 0 1px rgba(15, 23, 42, .06), 0 10px 30px rgba(15, 23, 42, .10);
+}
+.publishrank-breadcrumbs--glass li > a,
+.publishrank-breadcrumbs--glass li > span:not(.publishrank-breadcrumb-separator) {
+	padding: .3em .8em; border-radius: 1em; text-decoration: none; color: var(--pr-bc-text, inherit);
+	transition: background-color .2s ease, color .2s ease;
+}
+.publishrank-breadcrumbs--glass li > a:hover,
+.publishrank-breadcrumbs--glass li > a:focus-visible { background: color-mix(in srgb, var(--pr-bc-accent) 12%, transparent); color: var(--pr-bc-accent); }
+.publishrank-breadcrumbs--glass [aria-current="page"] { opacity: 1; background: color-mix(in srgb, var(--pr-bc-accent) 14%, transparent); color: var(--pr-bc-accent); font-weight: 600; }
+.publishrank-breadcrumbs--glass .publishrank-breadcrumb-separator { margin-inline: .1em; opacity: .45; }
+
+.publishrank-breadcrumbs--gradient .publishrank-breadcrumbs__list { row-gap: .4em; }
+.publishrank-breadcrumbs--gradient li > a,
+.publishrank-breadcrumbs--gradient li > span:not(.publishrank-breadcrumb-separator) {
+	padding: .32em .9em; border-radius: 1.1em; text-decoration: none; color: var(--pr-bc-text, inherit);
+	background: color-mix(in srgb, var(--pr-bc-accent) 8%, var(--pr-bc-bg, transparent));
+	border: 1px solid color-mix(in srgb, var(--pr-bc-accent) 20%, transparent);
+	transition: border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.publishrank-breadcrumbs--gradient li > a:hover,
+.publishrank-breadcrumbs--gradient li > a:focus-visible { border-color: var(--pr-bc-accent); color: var(--pr-bc-accent); transform: translateY(-1px); }
+.publishrank-breadcrumbs--gradient [aria-current="page"] {
+	opacity: 1; color: #fff !important; border-color: transparent !important; font-weight: 600;
+	background: linear-gradient(120deg, var(--pr-bc-accent), color-mix(in srgb, var(--pr-bc-accent) 55%, #db2777)) !important;
+	box-shadow: 0 6px 18px color-mix(in srgb, var(--pr-bc-accent) 32%, transparent);
+}
+.publishrank-breadcrumbs--gradient .publishrank-breadcrumb-separator { margin-inline: .35em; opacity: .5; }
+
+.publishrank-breadcrumbs--outline .publishrank-breadcrumbs__list { row-gap: .4em; }
+.publishrank-breadcrumbs--outline li > a,
+.publishrank-breadcrumbs--outline li > span:not(.publishrank-breadcrumb-separator) {
+	padding: .28em .85em; border-radius: .6em; text-decoration: none; color: var(--pr-bc-text, inherit);
+	background: var(--pr-bc-bg, transparent); border: 1.5px solid color-mix(in srgb, currentColor 24%, transparent);
+	transition: border-color .2s ease, color .2s ease;
+}
+.publishrank-breadcrumbs--outline li > a:hover,
+.publishrank-breadcrumbs--outline li > a:focus-visible { border-color: var(--pr-bc-accent); color: var(--pr-bc-accent); }
+.publishrank-breadcrumbs--outline [aria-current="page"] { opacity: 1; border-color: var(--pr-bc-accent) !important; color: var(--pr-bc-accent); font-weight: 600; }
+.publishrank-breadcrumbs--outline .publishrank-breadcrumb-separator { margin-inline: .35em; opacity: .5; }
+
+@media (prefers-reduced-motion: reduce) {
+	.publishrank-breadcrumbs a, .publishrank-breadcrumbs span { transition: none !important; }
+	.publishrank-breadcrumbs--gradient li > a:hover { transform: none; }
+}
+@media (forced-colors: active) {
+	.publishrank-breadcrumbs [aria-current="page"] { border: 1px solid CanvasText; }
+}
+
+/* ===== 3.0 options ===== */
+/* Hide the current page in the visible trail only: screen readers and the BreadcrumbList data still have it. */
+.publishrank-breadcrumbs--hide-current .is-current { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.publishrank-breadcrumbs--hide-current .is-parent .publishrank-breadcrumb-separator { display: none; }
+.publishrank-breadcrumbs--hide-current.publishrank-breadcrumbs--steps .is-parent::after { display: none; }
+/* "Show full path" control: only used by the Collapse behaviour on small screens. */
+.publishrank-breadcrumbs .publishrank-breadcrumbs__more { display: none; }
+.publishrank-breadcrumbs .publishrank-breadcrumbs__more { align-items: center; }
+.publishrank-breadcrumbs__more .publishrank-breadcrumb-separator { line-height: 1; }
+.publishrank-breadcrumbs__dots { position: relative; display: inline-flex; align-items: center; padding: .1em .65em; border-radius: 999px; background: rgba(127, 127, 127, .16); cursor: pointer; font-weight: 700; letter-spacing: .08em; line-height: 1.4; }
+.publishrank-breadcrumbs__toggle { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.publishrank-breadcrumbs__dots:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+/* Shorten the current page on wide screens (optional). The full title stays in the title attribute and the structured data. */
+@media (min-width: 601px) {
+	.publishrank-breadcrumbs--truncate [aria-current="page"] { display: inline-block; max-width: var(--pr-bc-max, 40ch); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+}
+
 /* ===== Responsive ===== */
-/* Keep the trail inside narrow theme containers even when a label is one long unbroken token. */
 .publishrank-breadcrumbs,
 .publishrank-breadcrumbs__list,
 .publishrank-breadcrumbs li { min-width: 0; }
-.publishrank-breadcrumbs { overflow: hidden; }
-
+.publishrank-breadcrumbs li { max-width: 100%; }
 @media (max-width: 1024px) {
-	.publishrank-breadcrumbs { font-size: .86em; }
 	.publishrank-breadcrumbs--arrows li > a,
-	.publishrank-breadcrumbs--arrows li > span:not(.publishrank-breadcrumb-separator) {
-		padding: .58em 1.15em .58em 1.55em;
-	}
+	.publishrank-breadcrumbs--arrows li > span:not(.publishrank-breadcrumb-separator) { padding: .58em 1.15em .58em 1.55em; }
 	.publishrank-breadcrumbs--steps li { min-width: 5em; }
 }
-
-@media (max-width: 782px) {
-	.publishrank-breadcrumbs {
-		font-size: .82em;
-		line-height: 1.4;
-	}
-	.publishrank-breadcrumbs .publishrank-breadcrumbs__list {
-		align-items: flex-start;
-	}
-	.publishrank-breadcrumbs li {
-		max-width: 100%;
-	}
-	.publishrank-breadcrumbs a {
-		overflow-wrap: anywhere;
-	}
-	.publishrank-breadcrumbs--bar,
-	.publishrank-breadcrumbs--minimal,
-	.publishrank-breadcrumbs--pills {
-		padding: .55em .75em;
-	}
+@media (max-width: 600px) {
+	/* Phones: nothing is cut off. Four behaviours: wrap (default), scroll, collapse, back. */
+	.publishrank-breadcrumbs { font-size: .86em; line-height: 1.45; margin-left: 0; width: 100%; flex-basis: 100%; }
+	.publishrank-breadcrumbs.publishrank-breadcrumbs--size-large { font-size: .95em; }
+	.publishrank-breadcrumbs .publishrank-breadcrumbs__list { align-items: flex-start; row-gap: .35em; }
+	.publishrank-breadcrumbs--bar, .publishrank-breadcrumbs--minimal, .publishrank-breadcrumbs--pills { padding: .55em .7em; }
 	.publishrank-breadcrumbs--arrows li > a,
-	.publishrank-breadcrumbs--arrows li > span:not(.publishrank-breadcrumb-separator) {
-		padding: .5em .9em .5em 1.25em;
-	}
-	.publishrank-breadcrumbs--steps li { min-width: 4.5em; }
-}
+	.publishrank-breadcrumbs--arrows li > span:not(.publishrank-breadcrumb-separator) { padding: .5em .95em .5em 1.3em; }
+	.publishrank-breadcrumbs--glass .publishrank-breadcrumbs__list { border-radius: 1.1em; }
+	.publishrank-breadcrumbs--pills li > a, .publishrank-breadcrumbs--pills li > span:not(.publishrank-breadcrumb-separator), .publishrank-breadcrumbs--chips li > a, .publishrank-breadcrumbs--chips li > span:not(.publishrank-breadcrumb-separator) { border-radius: 1.1em; }
 
-@media (max-width: 430px) {
-	/* Ribbon and progress-step looks remain one usable row and scroll within the trail, never the page. */
-	.publishrank-breadcrumbs {
-		font-size: .8em;
-		margin-left: 5px;
-		width: calc(100% - 5px);
-	}
-	.publishrank-breadcrumbs--arrows .publishrank-breadcrumbs__list,
-	.publishrank-breadcrumbs--steps .publishrank-breadcrumbs__list {
-		flex-wrap: nowrap;
-		max-width: 100%;
-		overflow-x: auto;
-		overflow-y: hidden;
-		-webkit-overflow-scrolling: touch;
-		scrollbar-width: thin;
-		justify-content: flex-start;
-		padding-bottom: .25em;
-	}
-	.publishrank-breadcrumbs--arrows li,
-	.publishrank-breadcrumbs--steps li { flex: 0 0 auto; }
-	.publishrank-breadcrumbs--arrows .publishrank-breadcrumbs__list::-webkit-scrollbar { height: 3px; }
-	.publishrank-breadcrumbs--steps .publishrank-breadcrumbs__list::-webkit-scrollbar { height: 3px; }
-	.publishrank-breadcrumbs--arrows .publishrank-breadcrumbs__list::-webkit-scrollbar-thumb,
-	.publishrank-breadcrumbs--steps .publishrank-breadcrumbs__list::-webkit-scrollbar-thumb {
-		background: currentColor;
-		opacity: .35;
-	}
-	.publishrank-breadcrumbs--arrows li > a,
-	.publishrank-breadcrumbs--arrows li > span:not(.publishrank-breadcrumb-separator) {
-		padding: .45em .75em .45em 1em;
-	}
-	.publishrank-breadcrumbs--minimal,
-	.publishrank-breadcrumbs--pills,
-	.publishrank-breadcrumbs--bar { padding: .5em .6em; }
-	.publishrank-breadcrumbs [aria-current="page"] { max-width: min(14em, 58vw); }
+	/* wrap: every crumb stays readable; long titles break onto new lines */
+	.publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps .publishrank-breadcrumbs__list { flex-direction: column; align-items: stretch; gap: .7em; }
+	.publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps li { flex-direction: row; align-items: flex-start; gap: .7em; min-width: 0; text-align: start; }
+	.publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps li::before { flex: 0 0 auto; width: 2em; height: 2em; }
+	.publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps li > a,
+	.publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps li > span:not(.publishrank-breadcrumb-separator) { padding-top: .25em; max-width: none; }
+	.publishrank-breadcrumbs--m-wrap.publishrank-breadcrumbs--steps li:not(:last-child)::after { top: 2em; left: calc(1em - .75px); width: 1.5px; height: calc(100% - 2em + .7em); }
+
+	/* scroll: one swipeable row that opens on the current page, with soft edge fades */
+	.publishrank-breadcrumbs--m-scroll .publishrank-breadcrumbs__list { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+	.publishrank-breadcrumbs--m-scroll .publishrank-breadcrumbs__list::-webkit-scrollbar { display: none; }
+	.publishrank-breadcrumbs--m-scroll li { flex: 0 0 auto; max-width: none; scroll-snap-align: start; }
+	.publishrank-breadcrumbs--m-scroll a, .publishrank-breadcrumbs--m-scroll [aria-current="page"] { white-space: nowrap; overflow-wrap: normal; }
+	.publishrank-breadcrumbs--m-scroll.can-left .publishrank-breadcrumbs__list { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2em); mask-image: linear-gradient(90deg, transparent 0, #000 2em); }
+	.publishrank-breadcrumbs--m-scroll.can-right .publishrank-breadcrumbs__list { -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 2em); mask-image: linear-gradient(270deg, transparent 0, #000 2em); }
+	.publishrank-breadcrumbs--m-scroll.can-left.can-right .publishrank-breadcrumbs__list { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2em, #000 calc(100% - 2em), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 2em, #000 calc(100% - 2em), transparent 100%); }
+
+	/* collapse: Home › … › Parent › Current; the … opens the full path */
+	.publishrank-breadcrumbs--m-collapse .publishrank-breadcrumbs__more { display: inline-flex; }
+	.publishrank-breadcrumbs--m-collapse .is-middle { display: none; }
+	.publishrank-breadcrumbs--m-collapse .publishrank-breadcrumbs__list:has(.publishrank-breadcrumbs__toggle:checked) .is-middle { display: inline-flex; }
+	.publishrank-breadcrumbs--m-collapse .publishrank-breadcrumbs__list:has(.publishrank-breadcrumbs__toggle:checked) .publishrank-breadcrumbs__more { display: none; }
+	.publishrank-breadcrumbs--m-collapse.publishrank-breadcrumbs--steps .publishrank-breadcrumbs__more::before { content: "\2026"; }
+	.publishrank-breadcrumbs--m-collapse.publishrank-breadcrumbs--steps .publishrank-breadcrumbs__dots { position: absolute; inset: 0; z-index: 2; opacity: 0; }
+	.publishrank-breadcrumbs--m-collapse.publishrank-breadcrumbs--steps li { min-width: 4.2em; }
+	.publishrank-breadcrumbs--m-collapse.publishrank-breadcrumbs--steps [aria-current="page"] { max-width: 12em; }
+
+	/* back: a single "‹ Parent" link, the pattern Google uses in its own mobile results */
+	.publishrank-breadcrumbs--m-back li { display: none; }
+	.publishrank-breadcrumbs--m-back li.is-parent { display: inline-flex; }
+	.publishrank-breadcrumbs--m-back li.is-parent .publishrank-breadcrumb-separator { display: none; }
+	.publishrank-breadcrumbs--m-back li.is-parent::before, .publishrank-breadcrumbs--m-back li.is-parent::after { display: none; }
+	.publishrank-breadcrumbs--m-back:not(.publishrank-breadcrumbs--icons) li.is-parent > a::before { content: "\2039"; margin-inline-end: .45em; font-size: 1.25em; line-height: 1; }
 }
 
 /* Horizontal offset in pixels (block "Position" slider): negative moves left, positive moves right. Ignored on small screens so it never causes sideways scrolling. */

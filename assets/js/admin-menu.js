@@ -5,7 +5,8 @@
 	function pageSlug(link) {
 		try {
 			var url = new URL(link.href, window.location.origin);
-			return url.searchParams.get('page') || '';
+			// Screens that are post-type lists (FAQ Collections, Source Directory) have no "page" value.
+			return url.searchParams.get('page') || url.searchParams.get('post_type') || '';
 		} catch (error) {
 			return '';
 		}
@@ -38,6 +39,7 @@
 		'publishrank-crawl-optimization': ['dashicons-performance'],
 		'publishrank-llms-txt': ['dashicons-database-view'],
 		'publishrank-analytics': ['dashicons-chart-line'],
+		'publishrank-action-centre': ['dashicons-list-view'],
 		'publishrank-insights': ['dashicons-lightbulb'],
 		'publishrank-seo-redirects': ['dashicons-randomize'],
 		'publishrank-seo-404': ['dashicons-warning'],
@@ -46,6 +48,24 @@
 		'publishrank-seo-diagnostics': ['dashicons-heart'],
 		'publishrank': ['dashicons-admin-settings'],
 		'publishrank-onboarding': ['dashicons-welcome-learn-more'],
+		'publishrank-modules': ['dashicons-admin-plugins'],
+		'publishrank-access-shield': ['dashicons-shield-alt'],
+		'publishrank-ai-visibility': ['dashicons-visibility'],
+		'publishrank-publishing-desk': ['dashicons-clipboard'],
+		'publishrank-whats-new': ['dashicons-megaphone'],
+		'publishrank-schema-studio': ['dashicons-editor-table'],
+		'publishrank-media-links': ['dashicons-admin-media'],
+		'publishrank-seo-portability': ['dashicons-migrate'],
+		'publishrank-theme-seo': ['dashicons-admin-appearance'],
+		'publishrank-seo-inspector': ['dashicons-search'],
+		'publishrank-roles': ['dashicons-groups'],
+		'publishrank_faq': ['dashicons-editor-help'],
+		'publishrank_source': ['dashicons-id-alt'],
+		'uj-newsroom-board': ['dashicons-columns'],
+		'uj-newsroom-calendar': ['dashicons-calendar-alt'],
+		'uj-newsroom-activity': ['dashicons-backup'],
+		'uj-newsroom-settings': ['dashicons-admin-generic'],
+		'uj-newsroom-roles': ['dashicons-groups'],
 		'publishrank-documentation': ['dashicons-book']
 	};
 

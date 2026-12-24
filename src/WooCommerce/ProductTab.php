@@ -28,14 +28,14 @@ final class ProductTab {
 			return;
 		}
 		echo '<style id="publishrank-woo-tab">'
-			. '#woocommerce-product-data ul.wc-tabs li.publishrank_seo_options a::before{content:"\\f185";font-family:dashicons;color:#9B1245}'
+			. '#woocommerce-product-data ul.wc-tabs li.publishrank_seo_options a::before{content:"\\f185";font-family:dashicons;color:#5B3DF5}'
 			. '.pr-woo-panel__score{padding:12px 12px 14px!important;background:#FBF7F2;border-top:1px solid #E4DDD2}'
 			. '.pr-woo-panel__score p{margin:0 0 8px!important;padding:0!important}'
-			. '.pr-woo-score{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;color:#fff;background:#9B1245}'
-			. '.pr-woo-score--ok{background:#B08A45}.pr-woo-score--good{background:#3D7264}'
+			. '.pr-woo-score{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;color:#fff;background:#5B3DF5}'
+			. '.pr-woo-score--ok{background:#B08A45}.pr-woo-score--good{background:#0B8577}'
 			. '.pr-woo-missing{margin:0 0 0 12px!important;padding:0 0 0 14px!important;list-style:disc;columns:2;column-gap:28px;color:#4B5666}'
 			. '.pr-woo-missing li{margin:0 0 4px}'
-			. '.pr-woo-gtin{display:inline-block;padding-top:6px}.pr-woo-ok{color:#3D7264;font-weight:600}.pr-woo-bad{color:#B23A3A;font-weight:600}'
+			. '.pr-woo-gtin{display:inline-block;padding-top:6px}.pr-woo-ok{color:#0B8577;font-weight:600}.pr-woo-bad{color:#B23A3A;font-weight:600}'
 			. '</style>';
 	}
 

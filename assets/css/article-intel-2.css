@@ -1,0 +1,49 @@
+/* PublishRank Article Intelligence 2.0 panel. Explicit text colours on explicit backgrounds (AA contrast). */
+.pr-ai2{margin:18px 0 0;padding:14px;border:1px solid #D9D5F0;border-radius:12px;background:#FBFAFF;color:#1F1B3A}
+.pr-ai2__head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.pr-ai2__head h2{margin:0!important;padding:0!important;font-size:14px!important;font-weight:700;color:#1F1B3A}
+.pr-ai2 .description{margin:0 0 8px;font-size:12px;line-height:1.5;color:#4A4664}
+.pr-ai2__status{min-height:0;font-size:12.5px;color:#2A2060}
+.pr-ai2__status:not(:empty){margin:6px 0;padding:6px 10px;border-radius:8px;background:#ECE8FF}
+.pr-ai2__status.is-bad{background:#FDE8E7;color:#9B1C12}
+.pr-ai2[aria-busy=true] .pr-ai2__body{opacity:.55}
+.pr-ai2__summary{margin:8px 0;font-size:13px;font-weight:700;color:#1F1B3A}
+.pr-ai2__count{font-weight:400;color:#4A4664}
+.pr-ai2__section{margin:6px 0;border:1px solid #E3E0F2;border-radius:10px;background:#fff}
+.pr-ai2__section>summary{padding:9px 12px;cursor:pointer;font-size:13px;font-weight:700;color:#1F1B3A}
+.pr-ai2__section>summary:focus-visible,.pr-ai2__finding>summary:focus-visible{outline:2px solid #3A22C4;outline-offset:2px}
+.pr-ai2__section>.pr-ai2__inner{padding:2px 12px 12px}
+.pr-ai2__finding{margin:6px 0 0;border-left:3px solid #8A8FA3;border-radius:0 8px 8px 0;background:#F7F6FC}
+.pr-ai2__finding.is-high{border-left-color:#B42318}
+.pr-ai2__finding.is-medium{border-left-color:#B45309}
+.pr-ai2__finding.is-low,.pr-ai2__finding.is-info{border-left-color:#2563A8}
+.pr-ai2__finding>summary{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;cursor:pointer;font-size:13px;color:#1F1B3A}
+.pr-ai2__finding>.pr-ai2__inner{padding:0 10px 10px}
+.pr-ai2__title{font-weight:600}
+.pr-ai2__sev{padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.pr-ai2__sev.is-high{background:#FDE8E7;color:#9B1C12}
+.pr-ai2__sev.is-medium{background:#FDF0D9;color:#8A4B08}
+.pr-ai2__sev.is-low,.pr-ai2__sev.is-info{background:#E4EEF9;color:#1D4F86}
+.pr-ai2__inner h4{margin:10px 0 3px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4A4664}
+.pr-ai2__inner p{margin:0 0 6px;font-size:13px;line-height:1.5;color:#2B2840}
+.pr-ai2__evidence,.pr-ai2__outline,.pr-ai2__checklist,.pr-ai2__related,.pr-ai2__chips{margin:0 0 8px;padding:0;list-style:none}
+.pr-ai2__evidence li{position:relative;margin:0 0 4px;padding-left:14px;font-size:13px;line-height:1.45;color:#2B2840;overflow-wrap:anywhere}
+.pr-ai2__evidence li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:#6B6690}
+.pr-ai2__outline li{font-size:13px;color:#2B2840;padding:2px 0}
+.pr-ai2__outline li span,.pr-ai2__chips li span{font-size:11.5px;color:#5A5670}
+.pr-ai2__outline li.is-h3{padding-left:14px}
+.pr-ai2__outline li.is-h4,.pr-ai2__outline li.is-h5,.pr-ai2__outline li.is-h6{padding-left:28px}
+.pr-ai2__chips{display:flex;flex-wrap:wrap;gap:6px}
+.pr-ai2__chips li{padding:3px 9px;border:1px solid #D5D2E6;border-radius:999px;background:#fff;font-size:12.5px;color:#1F1B3A}
+.pr-ai2__chips li.is-title{border-color:#3A22C4;background:#EEEAFF}
+.pr-ai2__progress{font-weight:600;color:#1F1B3A}
+.pr-ai2__checklist li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:13px;line-height:1.45;color:#2B2840}
+.pr-ai2__checklist input{margin-top:2px;flex:0 0 auto}
+.pr-ai2__checklist input:checked+label{color:#5A5670;text-decoration:line-through}
+.pr-ai2__related li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:6px 0;border-bottom:1px solid #F0EEF8;font-size:13px}
+.pr-ai2__related a{font-weight:600;color:#2A1FA0}
+.pr-ai2__shared{flex-basis:100%;font-size:12px;color:#5A5670}
+.pr-ai2__tag{padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700}
+.pr-ai2__tag.is-ok{background:#E3F6EC;color:#11663B}
+.pr-ai2__tag.is-todo{background:#FDF0D9;color:#8A4B08}
+.pr-ai2__note{padding:6px 10px;border-radius:8px;background:#F3F1FB}

@@ -170,11 +170,15 @@ final class FAQModule {
 					'questionWeight'=> array( 'type' => 'string', 'default' => '' ),
 					'showSearch'    => array( 'type' => 'boolean', 'default' => false ),
 					'showControls'  => array( 'type' => 'boolean', 'default' => false ),
+					'columns'       => array( 'type' => 'integer', 'default' => 1 ),
+					'numbered'      => array( 'type' => 'boolean', 'default' => false ),
+					'showLinks'     => array( 'type' => 'boolean', 'default' => false ),
+					'animate'       => array( 'type' => 'boolean', 'default' => true ),
 					'schema'        => array( 'type' => 'boolean', 'default' => true ),
 				),
 			)
 		);
-		foreach ( array( 'boxed' => __( 'Boxed', 'publishrank' ), 'minimal' => __( 'Minimal', 'publishrank' ), 'bold' => __( 'Bold', 'publishrank' ) ) as $name => $label ) {
+		foreach ( array( 'glass' => __( 'Glass', 'publishrank' ), 'aurora' => __( 'Aurora', 'publishrank' ), 'boxed' => __( 'Boxed', 'publishrank' ), 'minimal' => __( 'Minimal', 'publishrank' ), 'bold' => __( 'Bold', 'publishrank' ) ) as $name => $label ) {
 			register_block_style( self::BLOCK, array( 'name' => $name, 'label' => $label ) );
 		}
 	}
@@ -351,7 +355,7 @@ final class FAQModule {
 		return self::markup( $items, $attrs, $wrapper );
 	}
 
-	/** Shortcode: [publishrank_faq title="" open="first|all|none" limit="20" collection="123" layout="accordion|list" search="1" controls="1" schema="1"]. */
+	/** Shortcode: [publishrank_faq title="" open="first|all|none" limit="20" collection="123" layout="accordion|list" search="1" controls="1" schema="1" columns="1|2" numbered="1" links="1" style="glass|aurora|boxed|minimal|bold"]. */
 	public function shortcode( $atts = array() ) {
 		if ( ! OutputSettings::faq() ) {
 			return '';
@@ -366,6 +370,10 @@ final class FAQModule {
 				'search'     => '0',
 				'controls'   => '0',
 				'schema'     => '1',
+				'columns'    => 1,
+				'numbered'   => '0',
+				'links'      => '0',
+				'style'      => '',
 			),
 			$atts,
 			'publishrank_faq'
@@ -389,6 +397,10 @@ final class FAQModule {
 				'layout'       => (string) $atts['layout'],
 				'showSearch'   => in_array( (string) $atts['search'], array( '1', 'yes', 'true' ), true ),
 				'showControls' => in_array( (string) $atts['controls'], array( '1', 'yes', 'true' ), true ),
+				'columns'      => absint( $atts['columns'] ),
+				'numbered'     => in_array( (string) $atts['numbered'], array( '1', 'yes', 'true' ), true ),
+				'showLinks'    => in_array( (string) $atts['links'], array( '1', 'yes', 'true' ), true ),
+				'preset'       => sanitize_key( (string) $atts['style'] ),
 			)
 		);
 	}
@@ -409,7 +421,11 @@ final class FAQModule {
 		$icon   = isset( $a['icon'] ) && in_array( $a['icon'], array( 'chevron', 'plus', 'caret', 'none' ), true ) ? $a['icon'] : 'chevron';
 		$sep    = isset( $a['separator'] ) && in_array( $a['separator'], array( 'card', 'line', 'dashed', 'none' ), true ) ? $a['separator'] : 'card';
 		$pos    = isset( $a['iconPosition'] ) && 'start' === $a['iconPosition'] ? 'start' : 'end';
-		return 'publishrank-faq publishrank-faq--' . $layout . ' publishrank-faq--icon-' . $icon . ' publishrank-faq--icon-' . $pos . ' publishrank-faq--sep-' . $sep;
+		$extra  = ( isset( $a['columns'] ) && 2 === (int) $a['columns'] ? ' publishrank-faq--cols-2' : '' )
+			. ( ! empty( $a['numbered'] ) ? ' publishrank-faq--numbered' : '' )
+			. ( ! isset( $a['animate'] ) || ! empty( $a['animate'] ) ? ' publishrank-faq--animate' : '' )
+			. ( ! empty( $a['preset'] ) && in_array( $a['preset'], array( 'glass', 'aurora', 'boxed', 'minimal', 'bold' ), true ) ? ' is-style-' . $a['preset'] : '' );
+		return 'publishrank-faq publishrank-faq--' . $layout . ' publishrank-faq--icon-' . $icon . ' publishrank-faq--icon-' . $pos . ' publishrank-faq--sep-' . $sep . $extra;
 	}
 
 	private static function style_vars( array $a ) {
@@ -459,6 +475,9 @@ final class FAQModule {
 				$html .= '<button type="button" class="publishrank-faq__toggle" data-faq-expand>' . esc_html__( 'Expand all', 'publishrank' ) . '</button><button type="button" class="publishrank-faq__toggle" data-faq-collapse>' . esc_html__( 'Collapse all', 'publishrank' ) . '</button>';
 			}
 			$html .= '<p class="publishrank-faq__status screen-reader-text" aria-live="polite" data-faq-status></p></div>';
+			if ( ! empty( $a['showSearch'] ) ) {
+				$html .= '<p class="publishrank-faq__empty" data-faq-empty hidden>' . esc_html__( 'No questions match your search.', 'publishrank' ) . '</p>';
+			}
 		}
 		$html .= '<div class="publishrank-faq__items">';
 		foreach ( $items as $i => $item ) {
@@ -467,6 +486,10 @@ final class FAQModule {
 			$answer = wp_kses( $answer, self::allowed_answer_html() );
 			$qhtml  = '' !== $qlevel ? '<' . $qlevel . ' class="publishrank-faq__q">' . $q . '</' . $qlevel . '>' : '<span class="publishrank-faq__q">' . $q . '</span>';
 			$anchor = esc_attr( $item['id'] );
+			if ( ! empty( $a['showLinks'] ) && '' !== $anchor ) {
+				/* translators: %s: the question. */
+				$answer .= '<p class="publishrank-faq__link"><a href="#' . $anchor . '" data-faq-link data-copied="' . esc_attr__( 'Link copied', 'publishrank' ) . '" aria-label="' . esc_attr( sprintf( __( 'Link to this question: %s', 'publishrank' ), $item['q'] ) ) . '">' . esc_html__( 'Copy link', 'publishrank' ) . '</a></p>';
+			}
 			if ( 'list' === $layout ) {
 				$html .= '<div class="publishrank-faq__item" id="' . $anchor . '">' . ( '' !== $qlevel ? $qhtml : '<h3 class="publishrank-faq__q">' . $q . '</h3>' ) . '<div class="publishrank-faq__answer">' . $answer . '</div></div>';
 				continue;

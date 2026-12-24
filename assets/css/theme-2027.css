@@ -1,0 +1,259 @@
+/*
+ * PublishRank 3.0 — "Aurora" skin for the 2027 release.
+ * Loaded after every other PublishRank admin stylesheet. It only restyles: colour, glass surfaces, cards,
+ * buttons, focus rings and spacing. No markup, option or front-end output depends on it.
+ */
+:root {
+  --pr-aurora-1: #5B3DF5;
+  --pr-aurora-2: #D6336C;
+  --pr-aurora-3: #06B6D4;
+  --pr-grad: linear-gradient(120deg, #5B3DF5 0%, #7C4DFF 45%, #D6336C 100%);
+  --pr-grad-soft: linear-gradient(120deg, rgba(91, 61, 245, .12), rgba(214, 51, 108, .10) 55%, rgba(6, 182, 212, .12));
+  --pr-glass: rgba(255, 255, 255, .66);
+  --pr-glass-strong: rgba(255, 255, 255, .82);
+  --pr-glass-border: rgba(255, 255, 255, .78);
+  --pr-glass-ring: 0 0 0 1px rgba(27, 24, 48, .06);
+  --pr-glass-shadow: 0 12px 34px rgba(31, 20, 112, .09);
+  --pr-glass-blur: blur(18px) saturate(165%);
+  --pr-r-sm: 10px; --pr-r-md: 14px; --pr-r-lg: 20px;
+  --pr-shadow-1: 0 1px 2px rgba(31, 20, 112, .06);
+  --pr-shadow-2: 0 10px 28px rgba(31, 20, 112, .10);
+}
+
+/* ---------- Canvas: a soft aurora behind every PublishRank screen ---------- */
+body[class*="publishrank"] #wpbody-content,
+body[class*="uj-newsroom"] #wpbody-content {
+  background:
+    radial-gradient(900px 520px at 4% -4%, rgba(124, 77, 255, .20), transparent 62%),
+    radial-gradient(760px 480px at 100% 0%, rgba(214, 51, 108, .13), transparent 60%),
+    radial-gradient(900px 620px at 55% 105%, rgba(6, 182, 212, .13), transparent 62%),
+    var(--pr-canvas, #F4F3FB);
+  background-repeat: no-repeat;
+  min-height: calc(100vh - 32px);
+}
+body[class*="publishrank"] #wpcontent, body[class*="uj-newsroom"] #wpcontent { background: var(--pr-canvas, #F4F3FB); }
+body[class*="publishrank"] #wpfooter { background: transparent; }
+
+/* ---------- Glass surfaces ---------- */
+body[class*="publishrank"] .wrap :is(.rhs-card, .rhs-table-wrap, .rhs-header, .pr-ds-card, .prx-card, .pr-livebar, .prn-tray, .pr-modules-layout, .pr-modules-dash, .pr-strip, .pr-action-card, .pr-module, .pr-step, .pr-ss-card, .pr-an-card),
+body[class*="uj-newsroom"] .wrap :is(.rhs-card, .rhs-table-wrap, .rhs-header, .pr-ds-card, .prx-card) {
+  border: 1px solid var(--pr-glass-border) !important;
+  background: var(--pr-glass) !important;
+  -webkit-backdrop-filter: var(--pr-glass-blur);
+  backdrop-filter: var(--pr-glass-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), var(--pr-glass-ring), var(--pr-glass-shadow) !important;
+}
+body[class*="publishrank"] .wrap :is(.rhs-card, .rhs-table-wrap, .rhs-header, .pr-ds-card, .prx-card, .pr-modules-layout, .pr-modules-dash, .prn-tray) { border-radius: var(--pr-r-lg) !important; }
+body[class*="publishrank"] .wrap :is(.pr-action-card, .pr-module, .pr-step, .pr-livebar, .pr-strip) { border-radius: 16px !important; }
+/* Nested cards sit on a clearer plate so text contrast never depends on the backdrop. */
+body[class*="publishrank"] .wrap :is(.rhs-card, .pr-modules-layout, .pr-modules-dash, .pr-ds-card) :is(.rhs-card, .pr-ds-card, .pr-module, .pr-action-card) {
+  background: var(--pr-glass-strong) !important;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: var(--pr-glass-ring), 0 4px 14px rgba(31, 20, 112, .06) !important;
+}
+body[class*="publishrank"] .wrap :is(.pr-action-card, .pr-module, .pr-step) { transition: transform .22s cubic-bezier(.2, .7, .2, 1), box-shadow .22s ease, border-color .22s ease; }
+body[class*="publishrank"] .wrap :is(.pr-action-card, .pr-module, .pr-step):hover {
+  transform: translateY(-2px);
+  border-color: rgba(91, 61, 245, .35) !important;
+  box-shadow: var(--pr-glass-ring), 0 16px 36px rgba(91, 61, 245, .16) !important;
+}
+body[class*="publishrank"] .wrap .rhs-card::before { background: var(--pr-grad) !important; opacity: .9; }
+
+/* ---------- Page header ---------- */
+body[class*="publishrank"] .wrap .rhs-header { border-left: 1px solid var(--pr-glass-border) !important; position: relative; overflow: hidden; }
+body[class*="publishrank"] .wrap .rhs-header::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--pr-grad); }
+body[class*="publishrank"] .wrap :is(.rhs-header__logo, .rhs-header__icon) {
+  border: 0 !important; border-radius: 16px !important; background: var(--pr-grad) !important;
+  box-shadow: 0 10px 24px rgba(91, 61, 245, .34), inset 0 1px 0 rgba(255, 255, 255, .35) !important;
+}
+body[class*="publishrank"] .wrap .rhs-header__title { letter-spacing: -.02em; }
+body[class*="publishrank"] .wrap .rhs-header__badge {
+  border: 0 !important; background: var(--pr-grad) !important; color: #fff !important;
+  box-shadow: 0 8px 20px rgba(91, 61, 245, .30); font-weight: 700;
+}
+
+/* ---------- Hero ---------- */
+body[class*="publishrank"] .wrap .pr-hero {
+  border: 1px solid var(--pr-glass-border) !important; border-radius: 26px !important;
+  background:
+    radial-gradient(520px 320px at 92% 8%, rgba(214, 51, 108, .22), transparent 62%),
+    radial-gradient(520px 340px at 70% 100%, rgba(6, 182, 212, .20), transparent 60%),
+    radial-gradient(620px 360px at 0% 0%, rgba(124, 77, 255, .18), transparent 62%),
+    var(--pr-glass) !important;
+  -webkit-backdrop-filter: var(--pr-glass-blur); backdrop-filter: var(--pr-glass-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), var(--pr-glass-ring), 0 24px 60px rgba(31, 20, 112, .12) !important;
+}
+body[class*="publishrank"] .wrap .pr-hero h2 span {
+  background: var(--pr-grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent !important; -webkit-text-fill-color: transparent;
+}
+body[class*="publishrank"] .wrap .pr-hero__badge { background: var(--pr-grad) !important; border-radius: 999px !important; box-shadow: 0 10px 24px rgba(91, 61, 245, .35); }
+body[class*="publishrank"] .wrap .pr-mock { border-radius: 18px; box-shadow: 0 30px 70px rgba(31, 20, 112, .22); }
+body[class*="publishrank"] .wrap .pr-strip i { background: var(--pr-grad); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+
+/* ---------- Buttons ---------- */
+body[class*="publishrank"] .wrap :is(.button-primary, .pr-ds-btn--primary, .prx-btn--primary, a.pr-btn--primary, .pr-action-card__button),
+body[class*="publishrank"] .wrap a.pr-btn--primary:visited {
+  border: 0 !important; border-radius: 999px !important;
+  background: var(--pr-grad) !important; background-size: 160% 100% !important; background-position: 0 0 !important;
+  color: #fff !important; -webkit-text-fill-color: currentColor; text-shadow: none !important;
+  box-shadow: 0 8px 20px rgba(91, 61, 245, .30), inset 0 1px 0 rgba(255, 255, 255, .28) !important;
+  transition: background-position .35s ease, transform .2s ease, box-shadow .2s ease !important;
+}
+body[class*="publishrank"] .wrap :is(.button-primary, .pr-ds-btn--primary, .prx-btn--primary, a.pr-btn--primary, .pr-action-card__button):hover,
+body[class*="publishrank"] .wrap :is(.button-primary, .pr-ds-btn--primary, .prx-btn--primary, a.pr-btn--primary, .pr-action-card__button):focus {
+  background: var(--pr-grad) !important; background-size: 160% 100% !important; background-position: 100% 0 !important;
+  color: #fff !important; transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(91, 61, 245, .40), inset 0 1px 0 rgba(255, 255, 255, .28) !important;
+}
+body[class*="publishrank"] .wrap .button-primary { min-height: 38px; padding: 0 20px !important; font-weight: 650; }
+body[class*="publishrank"] .wrap :is(.button:not(.button-primary):not(.wp-color-result):not(.button-link), .pr-ds-btn:not(.pr-ds-btn--primary):not(.pr-ds-btn--ghost), .prx-btn:not(.prx-btn--primary), a.pr-btn:not(.pr-btn--primary)) {
+  border: 1px solid rgba(91, 61, 245, .22) !important; border-radius: 999px !important;
+  background: rgba(255, 255, 255, .72) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--pr-primary-strong, #3A22C4) !important; -webkit-text-fill-color: currentColor; box-shadow: 0 2px 8px rgba(31, 20, 112, .06) !important;
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease !important;
+}
+body[class*="publishrank"] .wrap :is(.button:not(.button-primary):not(.wp-color-result):not(.button-link), .pr-ds-btn:not(.pr-ds-btn--primary):not(.pr-ds-btn--ghost), .prx-btn:not(.prx-btn--primary), a.pr-btn:not(.pr-btn--primary)):hover {
+  border-color: var(--pr-primary, #5B3DF5) !important; background: #fff !important; transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(91, 61, 245, .16) !important;
+}
+body[class*="publishrank"] .wrap :is(.button, .pr-ds-btn, .prx-btn, .pr-btn):focus-visible,
+body[class*="publishrank"] .wrap :is(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--pr-primary, #5B3DF5) !important; outline-offset: 2px; box-shadow: 0 0 0 5px rgba(91, 61, 245, .18) !important;
+}
+body[class*="publishrank"] .wrap .button[disabled], body[class*="publishrank"] .wrap .button.disabled { opacity: .55; transform: none !important; }
+
+/* ---------- Fields ---------- */
+body[class*="publishrank"] .wrap :is(input[type="text"], input[type="url"], input[type="email"], input[type="number"], input[type="search"], input[type="password"], select, textarea) {
+  border: 1px solid rgba(91, 61, 245, .20); border-radius: 12px;
+  background-color: rgba(255, 255, 255, .86); min-height: 40px;
+  box-shadow: inset 0 1px 2px rgba(31, 20, 112, .04);
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+body[class*="publishrank"] .wrap :is(input[type="text"], input[type="url"], input[type="email"], input[type="number"], input[type="search"], input[type="password"], select, textarea):focus {
+  border-color: var(--pr-primary, #5B3DF5); background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(91, 61, 245, .16); outline: none;
+}
+body[class*="publishrank"] .wrap input[type="checkbox"] { border-radius: 6px; border-color: rgba(91, 61, 245, .45); }
+body[class*="publishrank"] .wrap input[type="checkbox"]:checked { background: var(--pr-primary, #5B3DF5); border-color: var(--pr-primary, #5B3DF5); }
+body[class*="publishrank"] .wrap input[type="checkbox"]:checked::before { filter: brightness(0) invert(1); }
+body[class*="publishrank"] .wrap input[type="range"] { accent-color: var(--pr-primary, #5B3DF5); }
+
+/* Settings tables: labels never break letter by letter. */
+body[class*="publishrank"] .wrap .form-table th { width: 200px; min-width: 170px; overflow-wrap: normal; word-break: normal; hyphens: none; }
+body[class*="publishrank"] .wrap .form-table tr:hover { background: transparent; }
+body[class*="publishrank"] .wrap .form-table tr + tr :is(th, td) { border-top: 1px solid rgba(91, 61, 245, .10); }
+body[class*="publishrank"] .wrap .form-table { table-layout: fixed; width: 100%; }
+body[class*="publishrank"] .wrap .form-table td { min-width: 0; overflow-wrap: anywhere; }
+body[class*="publishrank"] .wrap .form-table :is(select, input, textarea) { max-width: 100%; }
+body[class*="publishrank"] .wrap .form-table select { text-overflow: ellipsis; }
+@media (max-width: 1100px) {
+  body[class*="publishrank"] .wrap .pr-shell-content .form-table,
+  body[class*="publishrank"] .wrap .pr-shell-content .form-table :is(tbody, tr, th, td) { display: block; width: 100%; box-sizing: border-box; }
+  body[class*="publishrank"] .wrap .pr-shell-content .form-table th { padding: 16px 0 4px; }
+  body[class*="publishrank"] .wrap .pr-shell-content .form-table td { padding: 4px 0 16px; border-top: 0 !important; }
+}
+
+/* ---------- Switches, pills, badges ---------- */
+body[class*="publishrank"] .wrap .pr-switch input:checked + .pr-switch__track,
+body[class*="publishrank"] .wrap .pr-ds-switch input:checked + .pr-ds-switch__track { background: var(--pr-grad) !important; box-shadow: 0 4px 12px rgba(91, 61, 245, .30); }
+body[class*="publishrank"] .wrap :is(.rhs-pill, .pr-ds-badge, .pr-modules-count) { border-radius: 999px; font-weight: 650; }
+body[class*="publishrank"] .wrap :is(.pr-module__icon, .pr-action-card__icon, .pr-shell-intro__icon) {
+  border: 0 !important; border-radius: 14px !important; background: var(--pr-grad-soft) !important;
+  color: var(--pr-primary, #5B3DF5) !important; box-shadow: inset 0 0 0 1px rgba(91, 61, 245, .14);
+}
+body[class*="publishrank"] .wrap :is(.pr-dashboard-kicker, .pr-shell-kicker, .pr-hero__eyebrow, .pr-workflow__kicker, .rhs-label) { letter-spacing: .12em; }
+body[class*="publishrank"] .wrap .pr-step__no { background: var(--pr-grad) !important; color: #fff !important; border: 0 !important; }
+
+/* ---------- Tables ---------- */
+body[class*="publishrank"] .wrap :is(.widefat, .wp-list-table, .pr-ds-table) {
+  border: 1px solid var(--pr-glass-border); border-radius: 16px; overflow: hidden; border-collapse: separate; border-spacing: 0;
+  background: var(--pr-glass-strong); box-shadow: var(--pr-glass-ring), 0 8px 24px rgba(31, 20, 112, .06);
+}
+body[class*="publishrank"] .wrap :is(.widefat, .wp-list-table, .pr-ds-table) thead :is(th, td) { background: rgba(91, 61, 245, .06); border-bottom: 1px solid rgba(91, 61, 245, .12); font-weight: 700; }
+body[class*="publishrank"] .wrap :is(.widefat, .wp-list-table) tbody tr:hover > * { background: rgba(91, 61, 245, .04); }
+body[class*="publishrank"] .wrap .striped > tbody > :nth-child(odd) { background: rgba(91, 61, 245, .025); }
+
+/* ---------- Tabs ---------- */
+body[class*="publishrank"] .wrap .nav-tab-wrapper { border-bottom: 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; margin-bottom: 16px; border-radius: 999px; background: rgba(255, 255, 255, .6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--pr-glass-ring); width: fit-content; max-width: 100%; }
+body[class*="publishrank"] .wrap .nav-tab { margin: 0; border: 0; border-radius: 999px; background: transparent; color: var(--pr-muted, #5F5B7A); font-weight: 650; padding: 8px 16px; transition: background-color .2s ease, color .2s ease; }
+body[class*="publishrank"] .wrap .nav-tab:hover { background: rgba(91, 61, 245, .08); color: var(--pr-primary-strong, #3A22C4); }
+body[class*="publishrank"] .wrap .nav-tab-active, body[class*="publishrank"] .wrap .nav-tab-active:hover { background: var(--pr-grad); color: #fff; box-shadow: 0 6px 16px rgba(91, 61, 245, .28); }
+body[class*="publishrank"] .wrap .pr-ds-tab[aria-selected="true"] { border-bottom-color: transparent; background: linear-gradient(#fff, #fff) padding-box, var(--pr-grad) border-box; border: 0; box-shadow: inset 0 -3px 0 var(--pr-primary, #5B3DF5); }
+
+/* ---------- Notices ---------- */
+body[class*="publishrank"] .wrap :is(.notice, .pr-ds-notice):not(.prw-setup-notice) { border-radius: 14px; border: 1px solid rgba(27, 24, 48, .08); border-left-width: 4px; background: var(--pr-glass-strong); box-shadow: 0 6px 18px rgba(31, 20, 112, .06); }
+body[class*="publishrank"] .wrap .prn-count { background: var(--pr-grad) !important; color: #fff !important; }
+body[class*="publishrank"] .wrap :is(.prn-link, .prn-bar__tools button, .prn-bar__tools a) { color: var(--pr-primary-strong, #3A22C4) !important; }
+body[class*="publishrank"] .wrap .prn-item { border-radius: 14px; background: var(--pr-glass-strong); }
+body[class*="publishrank"] .pr-loader__bar { background: var(--pr-grad) !important; }
+
+/* ---------- Workspace navigation inside PublishRank screens ---------- */
+body[class*="publishrank"] .wrap .pr-modules-layout { overflow: visible; }
+body[class*="publishrank"] .wrap .pr-modules-nav { background: rgba(255, 255, 255, .45) !important; border-right: 1px solid rgba(91, 61, 245, .10) !important; border-radius: var(--pr-r-lg) 0 0 var(--pr-r-lg); padding: 18px 12px; }
+@media (min-width: 961px) {
+  body[class*="publishrank"] .wrap .pr-simple-nav { position: sticky; top: 46px; align-self: start; max-height: calc(100vh - 62px); overflow-y: auto; scrollbar-width: thin; }
+}
+body[class*="publishrank"] .wrap .pr-simple-nav__label,
+body[class*="publishrank"] .wrap .pr-simple-nav__group-label { margin: 0; padding: 10px 12px 6px; color: var(--pr-muted, #5F5B7A); font-size: 10.5px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+body[class*="publishrank"] .wrap .pr-simple-nav .pr-nav-main { gap: 2px; margin: 0; }
+body[class*="publishrank"] .wrap .pr-simple-nav li { margin: 0; }
+body[class*="publishrank"] .wrap .pr-simple-nav :is(.pr-nav-main > li > a, .pr-simple-nav__more li:not(.pr-simple-nav__group-label) > a, .pr-nav-locked, .pr-simple-nav__more > summary) {
+  position: relative; box-sizing: border-box; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; column-gap: 10px;
+  min-height: 38px; height: auto; padding: 8px 12px; border-radius: 12px; line-height: 1.3;
+  color: var(--pr-text, #1E1B33); font-size: 13.5px; text-decoration: none;
+  transition: background-color .18s ease, color .18s ease;
+}
+body[class*="publishrank"] .wrap .pr-simple-nav a > i:first-child,
+body[class*="publishrank"] .wrap .pr-simple-nav summary > i:first-child { width: 22px; text-align: center; font-size: 14px; color: var(--pr-primary, #5B3DF5); opacity: .85; }
+body[class*="publishrank"] .wrap .pr-simple-nav a > span { min-width: 0; overflow-wrap: anywhere; }
+body[class*="publishrank"] .wrap .pr-simple-nav a:hover,
+body[class*="publishrank"] .wrap .pr-simple-nav__more > summary:hover { background: rgba(91, 61, 245, .08) !important; color: var(--pr-primary-strong, #3A22C4); }
+body[class*="publishrank"] .wrap .pr-simple-nav a.is-current {
+  background: #fff !important; color: var(--pr-primary-strong, #3A22C4) !important; font-weight: 700;
+  box-shadow: var(--pr-glass-ring), 0 6px 16px rgba(91, 61, 245, .14);
+}
+body[class*="publishrank"] .wrap .pr-simple-nav a.is-current::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0; background: var(--pr-grad); }
+body[class*="publishrank"] .wrap .pr-simple-nav__more { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(91, 61, 245, .12); }
+body[class*="publishrank"] .wrap .pr-simple-nav__more > summary { font-weight: 650; color: var(--pr-muted, #5F5B7A); }
+body[class*="publishrank"] .wrap .pr-simple-nav__more ul { margin: 2px 0 0; display: grid; gap: 2px; }
+body[class*="publishrank"] .wrap .pr-simple-nav__chevron { margin: 0; justify-self: end; }
+body[class*="publishrank"] .wrap .pr-shell-intro { border-bottom: 1px solid rgba(91, 61, 245, .12); }
+body[class*="publishrank"] .wrap .pr-modules-title { letter-spacing: -.015em; }
+@media (max-width: 960px) {
+  body[class*="publishrank"] .wrap .pr-modules-nav { border-right: 0 !important; border-bottom: 1px solid rgba(91, 61, 245, .10) !important; border-radius: var(--pr-r-lg) var(--pr-r-lg) 0 0; padding: 10px; }
+  body[class*="publishrank"] .wrap .pr-simple-nav :is(.pr-nav-main > li > a, .pr-simple-nav__more li:not(.pr-simple-nav__group-label) > a) { display: inline-flex; gap: 8px; border: 1px solid rgba(91, 61, 245, .16); border-radius: 999px; background: rgba(255, 255, 255, .8); white-space: nowrap; }
+  body[class*="publishrank"] .wrap .pr-simple-nav a.is-current::before { display: none; }
+  body[class*="publishrank"] .wrap .pr-simple-nav a.is-current { border-color: var(--pr-primary, #5B3DF5); }
+  body[class*="publishrank"] .wrap .pr-simple-nav__more ul { display: flex; flex-wrap: wrap; gap: 6px; }
+}
+
+/* ---------- Breadcrumbs designer ---------- */
+body[class*="publishrank"] #pr-bc-designer { max-width: 100%; min-width: 0; }
+body[class*="publishrank"] .pr-bc-grid > div { min-width: 0; }
+body[class*="publishrank"] .pr-bc-grid :is(select, input[type="text"], input[type="number"]) { box-sizing: border-box; max-width: 100%; }
+body[class*="publishrank"] .pr-bc-grid select { width: 100%; }
+body[class*="publishrank"] .pr-bc-stage { border: 1px solid var(--pr-glass-border); border-radius: 18px; background: radial-gradient(420px 220px at 0% 0%, rgba(124, 77, 255, .28), transparent 60%), radial-gradient(420px 240px at 100% 0%, rgba(214, 51, 108, .22), transparent 60%), radial-gradient(520px 260px at 60% 120%, rgba(6, 182, 212, .28), transparent 62%), #F4F3FB; box-shadow: var(--pr-glass-ring), inset 0 1px 0 rgba(255, 255, 255, .7); }
+body[class*="publishrank"] .pr-bc-card { border: 1px solid rgba(91, 61, 245, .14); border-radius: 14px; background: var(--pr-glass-strong); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+body[class*="publishrank"] .pr-bc-card:hover { transform: translateY(-2px); border-color: rgba(91, 61, 245, .4); box-shadow: 0 12px 26px rgba(91, 61, 245, .14); }
+body[class*="publishrank"] .pr-bc-card.is-active { border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, var(--pr-grad) border-box; border: 2px solid transparent; box-shadow: 0 12px 28px rgba(91, 61, 245, .20); }
+body[class*="publishrank"] .publishrank-theme-bc-notice { border-left-color: #B45309 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  body[class*="publishrank"] .wrap * { transition: none !important; }
+  body[class*="publishrank"] .wrap :is(.pr-action-card, .pr-module, .pr-step, .button, .pr-btn, .pr-bc-card):hover { transform: none !important; }
+}
+/* Browsers without backdrop-filter and people who ask for less transparency get solid cards. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --pr-glass: rgba(255, 255, 255, .94); --pr-glass-strong: #fff; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --pr-glass: #fff; --pr-glass-strong: #fff; }
+}
+@media (forced-colors: active) {
+  body[class*="publishrank"] .wrap :is(.button-primary, .pr-btn--primary) { border: 1px solid ButtonText !important; }
+}
+
+/* 3.1.1: "New" label in the PublishRank navigation. */
+body[class*="publishrank"] .wrap .pr-simple-nav .pr-nav-new { flex: none; margin-left: auto; padding: 2px 8px; border-radius: 999px; background: #5B3DF5; color: #fff !important; -webkit-text-fill-color: #fff; font-size: 10px; font-style: normal; font-weight: 800; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; }

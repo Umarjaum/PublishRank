@@ -103,6 +103,7 @@ final class Plugin {
 		$this->loader->register( SchemaAggregator::class, false );
 		$this->loader->register( SchemaSuite::class, false );
 		$this->loader->register( \PublishRankSEO\Schema\FAQModule::class, false );
+		$this->loader->register( \PublishRankSEO\Blocks\ContentBlocks::class, false );
 		$this->loader->register( \PublishRankSEO\Newsroom\SourceDirectory::class, false );
 		$this->loader->register( SitemapController::class, true );
 		$this->loader->register( SitemapStylesheet::class, false );
@@ -137,6 +138,8 @@ final class Plugin {
 		$this->loader->register( InternalLinksModule::class, false );
 		$this->loader->register( PublisherLinkIntelligence::class, false );
 		$this->loader->register( ArticleIntelligence::class, false );
+		// 3.1: Action Centre, Query Intelligence, Click Rescue, Content Decay, Topic Clusters, Site Audit, Issue Centre.
+		$this->loader->register( \PublishRankSEO\Intelligence\Module::class, false );
 				$this->loader->register( BreadcrumbEngine::class, false );
 				$this->loader->register( TraceIntegrity::class, false );
 			$this->loader->register( SecurityHeaders::class, false );

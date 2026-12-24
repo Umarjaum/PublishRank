@@ -1,9 +1,9 @@
 /* PublishRank Features (formerly SEO Modules): toggle cards, inner navigation and dashboard section. */
 .pr-modules-wrap,
 .pr-modules-dash {
-	--prm-primary: var(--pr-primary, #9b1245);
-	--prm-primary-strong: var(--pr-primary-strong, #650a24);
-	--prm-primary-soft: var(--pr-primary-soft, #fcebf2);
+	--prm-primary: var(--pr-primary, #5B3DF5);
+	--prm-primary-strong: var(--pr-primary-strong, #3A22C4);
+	--prm-primary-soft: var(--pr-primary-soft, #EEEBFF);
 	--prm-surface: #fff;
 	--prm-canvas: #f7f7f9;
 	--prm-text: #1e2230;
@@ -12,7 +12,7 @@
 	--prm-track: #cfd2da;
 	--prm-radius: 14px;
 	--prm-shadow: 0 1px 2px rgba(20, 22, 34, .04), 0 6px 18px -10px rgba(20, 22, 34, .18);
-	--prm-shadow-hover: 0 2px 4px rgba(20, 22, 34, .05), 0 14px 30px -14px rgba(155, 18, 69, .35);
+	--prm-shadow-hover: 0 2px 4px rgba(20, 22, 34, .05), 0 14px 30px -14px rgba(91, 61, 245, .35);
 }
 
 /* ---------- layout ---------- */

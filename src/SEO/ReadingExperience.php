@@ -77,9 +77,14 @@ final class ReadingExperience {
 	}
 
 	/** [publishrank_toc] renders a nav list; renders nothing below the minimum heading count. */
-	public function toc_shortcode() {
+	public function toc_shortcode( $atts = array() ) {
 		if ( ! is_singular() ) {
 			return ''; }
+		// 3.0: any attribute (title, max_level, numbered, collapsible, style) switches to the new contents list,
+		// built from the final page. The bare shortcode keeps its 2.x markup so existing sites do not change.
+		if ( is_array( $atts ) && $atts && class_exists( '\\PublishRankSEO\\Blocks\\ContentBlocks' ) ) {
+			return \PublishRankSEO\Blocks\ContentBlocks::toc_shortcode( $atts );
+		}
 		$min      = max( 2, absint( apply_filters( 'publishrank_toc_min_headings', 3 ) ) );
 		$headings = self::headings( get_post_field( 'post_content', get_queried_object_id() ) );
 		if ( count( $headings ) < $min ) {

@@ -10,6 +10,7 @@ final class BreadcrumbEngine {
 	const ERROR_TRANSIENT = 'publishrank_breadcrumb_errors';
 	const PLACEMENTS      = array( 'auto', 'content', 'hook', 'manual', 'schema_only' );
 	const STYLE_HANDLE    = 'publishrank-breadcrumbs';
+	const VIEW_SCRIPT = 'publishrank-breadcrumbs-view';
 	const BLOCK_NAME      = 'publishrank/breadcrumbs';
 	const BLOCK_SCRIPT    = 'publishrank-breadcrumbs-block';
 	const BLOCK_EDITOR_CSS = 'publishrank-breadcrumbs-editor';
@@ -24,6 +25,9 @@ final class BreadcrumbEngine {
 	 */
 	public static function looks() {
 		return array(
+			'glass'     => array( __( 'Glass (frosted, blurred bar)', 'publishrank' ), __( 'Glass', 'publishrank' ) ),
+			'gradient'  => array( __( 'Gradient (glowing current page)', 'publishrank' ), __( 'Gradient', 'publishrank' ) ),
+			'outline'   => array( __( 'Outline (bordered crumbs)', 'publishrank' ), __( 'Outline', 'publishrank' ) ),
 			'arrows'    => array( __( 'Arrow ribbon (chevron steps)', 'publishrank' ), __( 'Arrows', 'publishrank' ) ),
 			'minimal'   => array( __( 'Minimal (lowercase, underlined current)', 'publishrank' ), __( 'Minimal', 'publishrank' ) ),
 			'steps'     => array( __( 'Progress steps (numbered circles)', 'publishrank' ), __( 'Steps', 'publishrank' ) ),
@@ -33,6 +37,27 @@ final class BreadcrumbEngine {
 			'bar'       => array( __( 'Soft background bar', 'publishrank' ), __( 'Bar', 'publishrank' ) ),
 			'underline' => array( __( 'Underline', 'publishrank' ), __( 'Underline', 'publishrank' ) ),
 		);
+	}
+
+	/**
+	 * How the trail behaves on phones (screens up to 600px): value => label.
+	 * Every behaviour keeps all crumbs in the HTML and in the BreadcrumbList data; only the presentation changes.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function mobile_modes() {
+		return array(
+			'wrap'     => __( 'Wrap onto new lines (show everything)', 'publishrank' ),
+			'scroll'   => __( 'One swipeable row that opens on the current page', 'publishrank' ),
+			'collapse' => __( 'Collapse the middle: Home › … › Section › Page', 'publishrank' ),
+			'back'     => __( 'Back link only: ‹ Section', 'publishrank' ),
+		);
+	}
+
+	/** Site-wide phone behaviour, validated. */
+	public static function mobile_mode() {
+		$mode = sanitize_key( (string) get_option( 'publishrank_breadcrumb_mobile', 'wrap' ) );
+		return isset( self::mobile_modes()[ $mode ] ) ? $mode : 'wrap';
 	}
 
 	/** Context keys (see context_key()) whose trail was already printed in this request, so one context never gets two trails. */
@@ -311,6 +336,9 @@ final class BreadcrumbEngine {
 					'offsetX'     => array( 'type' => 'number' ),
 					'offsetY'     => array( 'type' => 'number' ),
 					'icons'       => array( 'type' => 'boolean' ),
+					'mobile'      => array( 'type' => 'string' ),
+					'hideCurrent' => array( 'type' => 'boolean' ),
+					'truncate'    => array( 'type' => 'number' ),
 					'colorText'   => array( 'type' => 'string' ),
 					'colorLink'   => array( 'type' => 'string' ),
 					'colorBg'     => array( 'type' => 'string' ),
@@ -323,6 +351,10 @@ final class BreadcrumbEngine {
 
 	/** Registers the front-end stylesheet once; safe to call from several hooks. */
 	private function register_style_asset() {
+		if ( ! wp_script_is( self::VIEW_SCRIPT, 'registered' ) ) {
+			// Tiny deferred helper for the "scroll" phone behaviour: opens the row on the current page and toggles the edge fades.
+			wp_register_script( self::VIEW_SCRIPT, \PublishRankSEO\Core\Branding::asset_url( 'js/breadcrumbs.js' ), array(), \PublishRankSEO\Core\Branding::version() . '.' . (int) @filemtime( PUBLISHRANK_SEO_PATH . 'assets/js/breadcrumbs.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		}
 		if ( wp_style_is( self::STYLE_HANDLE, 'registered' ) ) {
 			return; }
 		wp_register_style( self::STYLE_HANDLE, \PublishRankSEO\Core\Branding::asset_url( 'css/breadcrumbs.css' ), array(), \PublishRankSEO\Core\Branding::version() . '.' . (int) @filemtime( PUBLISHRANK_SEO_PATH . 'assets/css/breadcrumbs.css' ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
@@ -366,7 +398,11 @@ final class BreadcrumbEngine {
 				'offset'    => max( -600, min( 600, (int) get_option( 'publishrank_breadcrumb_offset', 0 ) ) ),
 				'offsetY'   => max( 0, min( 600, (int) get_option( 'publishrank_breadcrumb_offset_y', 0 ) ) ),
 				'icons'     => (bool) get_option( 'publishrank_breadcrumb_icons', 0 ),
+				'mobile'      => self::mobile_mode(),
+				'hideCurrent' => (bool) get_option( 'publishrank_breadcrumb_hide_current', 0 ),
+				'truncate'    => max( 0, min( 120, (int) get_option( 'publishrank_breadcrumb_truncate', 0 ) ) ),
 			),
+			'mobileModes' => self::mobile_modes(),
 			'visible'     => (bool) \PublishRankSEO\Core\OutputSettings::visible_breadcrumbs(),
 			'settingsUrl' => admin_url( 'admin.php?page=publishrank-breadcrumbs' ),
 		);
@@ -527,6 +563,16 @@ final class BreadcrumbEngine {
 		}
 		if ( isset( $input['icons'] ) ) {
 			$args['icons'] = filter_var( $input['icons'], FILTER_VALIDATE_BOOLEAN ); // true, "1", "yes" and "true" turn the crumb icons on.
+		}
+		if ( isset( $input['mobile'] ) && is_string( $input['mobile'] ) && '' !== $input['mobile'] ) {
+			$args['mobile'] = sanitize_key( $input['mobile'] ); // wrap, scroll, collapse or back; validated in render().
+		}
+		$hide = isset( $input['hideCurrent'] ) ? $input['hideCurrent'] : ( isset( $input['hide_current'] ) ? $input['hide_current'] : null );
+		if ( null !== $hide ) {
+			$args['hideCurrent'] = filter_var( $hide, FILTER_VALIDATE_BOOLEAN );
+		}
+		if ( isset( $input['truncate'] ) && is_numeric( $input['truncate'] ) ) {
+			$args['truncate'] = max( 0, min( 120, (int) $input['truncate'] ) ); // Characters shown for the current page on wide screens; 0 = full title.
 		}
 		$colors = array();
 		foreach ( array( 'text' => 'colorText', 'link' => 'colorLink', 'bg' => 'colorBg', 'accent' => 'colorAccent' ) as $key => $block_key ) {
@@ -816,18 +862,43 @@ final class BreadcrumbEngine {
 			$vars .= '--pr-bc-x:' . $offset . 'px;'; }
 		if ( 0 !== $offset_y ) {
 			$vars .= '--pr-bc-y:' . $offset_y . 'px;'; }
-		$html = '<nav class="publishrank-breadcrumbs publishrank-breadcrumbs--' . esc_attr( $style ) . ( 0 !== $offset ? ' publishrank-breadcrumbs--offset' : '' ) . ( 0 !== $offset_y ? ' publishrank-breadcrumbs--offset-y' : '' ) . ( $icons ? ' publishrank-breadcrumbs--icons' : '' ) . ' publishrank-breadcrumbs--size-' . esc_attr( $size ) . ' publishrank-breadcrumbs--align-' . esc_attr( $align ) . '"' . ( '' !== $vars ? ' style="' . esc_attr( $vars ) . '"' : '' ) . ' aria-label="' . esc_attr__( 'Breadcrumbs', 'publishrank' ) . '"><ol class="publishrank-breadcrumbs__list">';
+		// 3.0: phone behaviour, optional hidden current page and optional shortening. None of them changes the trail or its JSON-LD.
+		$mobile = ! empty( $args['mobile'] ) ? sanitize_key( (string) $args['mobile'] ) : self::mobile_mode();
+		$mobile = isset( self::mobile_modes()[ $mobile ] ) ? $mobile : 'wrap';
+		$hide_current = array_key_exists( 'hideCurrent', $args ) ? (bool) $args['hideCurrent'] : (bool) get_option( 'publishrank_breadcrumb_hide_current', 0 );
+		$truncate = isset( $args['truncate'] ) && is_numeric( $args['truncate'] ) ? (int) $args['truncate'] : (int) get_option( 'publishrank_breadcrumb_truncate', 0 );
+		$truncate = max( 0, min( 120, $truncate ) );
+		if ( $truncate > 0 ) {
+			$vars .= '--pr-bc-max:' . $truncate . 'ch;'; }
 		$last = count( $items ) - 1;
+		// "Back link only" needs a linked parent; fall back to wrapping when the trail has none.
+		if ( 'back' === $mobile && ( $last < 1 || empty( $items[ $last - 1 ]['url'] ) ) ) {
+			$mobile = 'wrap'; }
+		$collapsible = 'collapse' === $mobile && count( $items ) >= 4;
+		if ( 'scroll' === $mobile && wp_script_is( self::VIEW_SCRIPT, 'registered' ) ) {
+			wp_enqueue_script( self::VIEW_SCRIPT ); }
+		$classes = 'publishrank-breadcrumbs publishrank-breadcrumbs--' . $style . ( 0 !== $offset ? ' publishrank-breadcrumbs--offset' : '' ) . ( 0 !== $offset_y ? ' publishrank-breadcrumbs--offset-y' : '' ) . ( $icons ? ' publishrank-breadcrumbs--icons' : '' ) . ' publishrank-breadcrumbs--size-' . $size . ' publishrank-breadcrumbs--align-' . $align . ' publishrank-breadcrumbs--m-' . $mobile . ( $hide_current ? ' publishrank-breadcrumbs--hide-current' : '' ) . ( $truncate > 0 ? ' publishrank-breadcrumbs--truncate' : '' );
+		$html = '<nav class="' . esc_attr( $classes ) . '"' . ( '' !== $vars ? ' style="' . esc_attr( $vars ) . '"' : '' ) . ' aria-label="' . esc_attr__( 'Breadcrumbs', 'publishrank' ) . '"><ol class="publishrank-breadcrumbs__list">';
+		$sep_html = '' !== $separator ? '<span class="' . esc_attr( $separator_class ) . '" aria-hidden="true">' . esc_html( $separator ) . '</span>' : '';
 		foreach ( $items as $index => $item ) {
 			$is_link = $index < $last && ! empty( $item['url'] );
-			$html   .= '<li class="publishrank-breadcrumbs__item' . ( $index === $last ? ' is-current' : ' is-done' ) . '" data-step="' . esc_attr( (string) ( $index + 1 ) ) . '">';
+			$state   = $index === $last ? ' is-current' : ' is-done';
+			if ( $index === $last - 1 ) {
+				$state .= ' is-parent'; }
+			if ( $collapsible && $index > 0 && $index < $last - 1 ) {
+				$state .= ' is-middle'; }
+			$html   .= '<li class="publishrank-breadcrumbs__item' . $state . '" data-step="' . esc_attr( (string) ( $index + 1 ) ) . '">';
 			if ( $is_link ) {
 				$html .= '<a href="' . esc_url( $item['url'] ) . '">' . esc_html( $item['name'] ) . '</a>';
 			} else {
-				$html .= '<span' . ( $index === $last ? ' aria-current="page"' : '' ) . '>' . esc_html( $item['name'] ) . '</span>'; }
-			if ( $index < $last && '' !== $separator ) {
-				$html .= '<span class="' . esc_attr( $separator_class ) . '" aria-hidden="true">' . esc_html( $separator ) . '</span>'; }
+				$html .= '<span' . ( $index === $last ? ' aria-current="page"' . ( $truncate > 0 ? ' title="' . esc_attr( $item['name'] ) . '"' : '' ) : '' ) . '>' . esc_html( $item['name'] ) . '</span>'; }
+			if ( $index < $last ) {
+				$html .= $sep_html; }
 			$html .= '</li>';
+			if ( $collapsible && 0 === $index ) {
+				// Shown only on phones by the stylesheet. A real checkbox, so it works without JavaScript and with a keyboard.
+				$html .= '<li class="publishrank-breadcrumbs__more"><label class="publishrank-breadcrumbs__dots"><input type="checkbox" class="publishrank-breadcrumbs__toggle" aria-label="' . esc_attr__( 'Show the full path', 'publishrank' ) . '" /><span aria-hidden="true">&hellip;</span></label>' . $sep_html . '</li>';
+			}
 		}
 		$html .= '</ol></nav>';
 		return (string) apply_filters( 'publishrank_breadcrumbs_html', $html, $items );

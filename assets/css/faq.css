@@ -86,3 +86,61 @@
 @media print {
 	.publishrank-faq__tools, .publishrank-faq__icon { display: none; }
 }
+
+/* ===== 3.0 ===== */
+.publishrank-faq__empty { margin: 0 0 1rem; padding: .8rem 1rem; border: 1px dashed var(--prfaq-border); border-radius: var(--prfaq-radius); opacity: .8; }
+.publishrank-faq__empty[hidden] { display: none; }
+.publishrank-faq__link { margin: .8em 0 0; font-size: .85em; }
+.publishrank-faq__link a { color: var(--prfaq-accent); text-underline-offset: 3px; }
+.publishrank-faq summary { transition: background-color .2s ease; }
+.publishrank-faq summary:hover { background: color-mix(in srgb, currentColor 4%, transparent); }
+.publishrank-faq__icon::before, .publishrank-faq__icon::after { transition: transform .25s ease, top .25s ease; }
+
+/* Numbered questions */
+.publishrank-faq--numbered .publishrank-faq__items { counter-reset: prfaq; }
+.publishrank-faq--numbered .publishrank-faq__item { counter-increment: prfaq; }
+.publishrank-faq--numbered .publishrank-faq__q::before { content: counter(prfaq, decimal-leading-zero); margin-inline-end: .7em; color: var(--prfaq-accent); font-variant-numeric: tabular-nums; opacity: .7; }
+
+/* Two columns on wide screens */
+@media (min-width: 782px) {
+	.publishrank-faq--cols-2 .publishrank-faq__items { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+
+/* Smooth open/close where the browser supports it; other browsers open instantly. */
+@supports (interpolate-size: allow-keywords) {
+	.publishrank-faq--animate { interpolate-size: allow-keywords; }
+	.publishrank-faq--animate details::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size .28s ease, opacity .28s ease, content-visibility .28s allow-discrete; }
+	.publishrank-faq--animate details[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+/* Preset: Glass — frosted cards that pick up whatever sits behind them. */
+.publishrank-faq.is-style-glass .publishrank-faq__item {
+	border: 1px solid color-mix(in srgb, #ffffff 55%, transparent);
+	background: color-mix(in srgb, var(--prfaq-bg, #ffffff) 55%, transparent);
+	-webkit-backdrop-filter: blur(18px) saturate(170%);
+	backdrop-filter: blur(18px) saturate(170%);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 1px rgba(15, 23, 42, .06), 0 10px 30px rgba(15, 23, 42, .08);
+	transition: box-shadow .25s ease, transform .25s ease;
+}
+.publishrank-faq.is-style-glass { --prfaq-bg: #ffffff; }
+.publishrank-faq.is-style-glass .publishrank-faq__item:hover,
+.publishrank-faq.is-style-glass .publishrank-faq__item[open] { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 0 0 1px rgba(15, 23, 42, .08), 0 16px 40px rgba(15, 23, 42, .12); }
+.publishrank-faq.is-style-glass .publishrank-faq__search input,
+.publishrank-faq.is-style-glass .publishrank-faq__toggle { border-radius: 999px; background: color-mix(in srgb, #ffffff 55%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+/* Preset: Aurora — a gradient edge and a glowing open question. */
+.publishrank-faq.is-style-aurora { --prfaq-accent: #5b3df5; --prfaq-bg: #ffffff; }
+.publishrank-faq.is-style-aurora .publishrank-faq__item {
+	border: 1.5px solid transparent;
+	background: linear-gradient(var(--prfaq-bg), var(--prfaq-bg)) padding-box, linear-gradient(120deg, color-mix(in srgb, var(--prfaq-accent) 35%, transparent), color-mix(in srgb, #db2777 30%, transparent), color-mix(in srgb, #06b6d4 35%, transparent)) border-box;
+	transition: box-shadow .25s ease;
+}
+.publishrank-faq.is-style-aurora .publishrank-faq__item[open] {
+	background: linear-gradient(var(--prfaq-bg), var(--prfaq-bg)) padding-box, linear-gradient(120deg, var(--prfaq-accent), #db2777, #06b6d4) border-box;
+	box-shadow: 0 14px 36px color-mix(in srgb, var(--prfaq-accent) 18%, transparent);
+}
+.publishrank-faq.is-style-aurora .publishrank-faq__item[open] .publishrank-faq__q { color: var(--prfaq-q, var(--prfaq-accent)); }
+
+@media (prefers-reduced-motion: reduce) {
+	.publishrank-faq *, .publishrank-faq *::before, .publishrank-faq *::after { transition: none !important; }
+}

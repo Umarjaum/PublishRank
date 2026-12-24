@@ -1969,6 +1969,9 @@ final class ArticleIntelligence {
 		echo '<div class="pr-intel__head"><h2 id="pr-intel-heading">' . esc_html__( 'SEO score and improvement plan', 'publishrank' ) . '</h2> <button type="button" class="button button-small" id="pr-intel-refresh" aria-controls="pr-intel-body">' . esc_html__( 'Re-analyze', 'publishrank' ) . '</button> <span class="description">' . esc_html__( 'Computed locally on your server. No external service is contacted.', 'publishrank' ) . '</span></div>';
 		echo '<span class="screen-reader-text" id="pr-intel-status" role="status" aria-live="polite" aria-atomic="true"></span>';
 		echo '<div class="pr-intel__body" id="pr-intel-body" aria-busy="false">' . self::render_report( $report, $previous ) . '</div></section>'; // phpcs:ignore WordPress.Security.EscapeOutput -- render_report escapes every dynamic value.
+		if ( class_exists( '\\PublishRankSEO\\Intelligence\\Module' ) ) {
+			echo \PublishRankSEO\Intelligence\Module::panel(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup with escaped strings.
+		}
 	}
 
 	/* ------------------------------------------------------------------ *

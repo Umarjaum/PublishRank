@@ -2,8 +2,8 @@
 /**
  * Plugin Name: PublishRank
  * Plugin URI: https://publishrankseo.vercel.app/
- * Description: WordPress SEO for businesses, stores and publishers: metadata, schema, sitemaps, Local SEO, WooCommerce SEO and redirects.
- * Version: 2.28.0
+ * Description: Advanced SEO, News SEO, XML sitemaps, schema, redirects and robots controls for WordPress publishers.
+ * Version: 3.1.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Muhammad Umar Jabbar
@@ -147,7 +147,7 @@ register_deactivation_hook(
 		if ( class_exists( '\\PublishRankSEO\\Monitor\\ScheduledAudit' ) ) {
 			\PublishRankSEO\Monitor\ScheduledAudit::clear_schedule();
 		}
-			foreach ( array( 'publishrank_websub_ping', 'uj_newsroom_purge_trash', 'publishrank_404_retention', 'publishrank_shield_daily', 'publishrank_ai_log_retention', 'publishrank_ai_refresh_ip_lists', 'publishrank_ai_rdns_batch', 'publishrank_ai_citation_batch', 'publishrank_ai_citation_schedule' ) as $publishrank_cron_hook ) {
+			foreach ( array( 'publishrank_websub_ping', 'uj_newsroom_purge_trash', 'publishrank_404_retention', 'publishrank_shield_daily', 'publishrank_ai_log_retention', 'publishrank_ai_refresh_ip_lists', 'publishrank_ai_rdns_batch', 'publishrank_ai_citation_batch', 'publishrank_ai_citation_schedule', 'publishrank_intel_gsc_sync', 'publishrank_intel_crawl_tick', 'publishrank_intel_crawl_scheduled' ) as $publishrank_cron_hook ) {
 				wp_clear_scheduled_hook( $publishrank_cron_hook );
 			}
 			wp_clear_scheduled_hook( 'publishrank_daily_analytics_snapshot' );

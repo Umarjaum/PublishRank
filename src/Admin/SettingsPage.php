@@ -740,7 +740,7 @@ final class SettingsPage {
 	/** @param mixed $value @return string */
 	public function sanitize_breadcrumb_style( $value ) {
 		$value = sanitize_key( $value );
-		return in_array( $value, array( 'plain', 'chips', 'bar', 'underline', 'arrows', 'minimal', 'steps', 'pills' ), true ) ? $value : 'plain';
+		return isset( \PublishRankSEO\SEO\BreadcrumbEngine::looks()[ $value ] ) ? $value : 'plain'; // One list for the settings screen, the block and the renderer.
 	}
 
 	/** @param mixed $value @return string */

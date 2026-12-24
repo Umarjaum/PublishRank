@@ -10,7 +10,7 @@ namespace PublishRankSEO\Core;
 defined( 'ABSPATH' ) || exit;
 
 final class Database {
-	const VERSION     = 8;
+	const VERSION     = 9;
 	const VERSION_OPT = 'publishrank_db_version';
 
 	/** @var array<string,bool> */
@@ -24,7 +24,7 @@ final class Database {
 
 	/** @return string[] */
 	public static function keys() {
-		return array( 'shield_attempts', 'security_log', '404', '404_daily', 'redirects', 'redirect_groups', 'redirect_history', 'ai_bots', 'ai_bots_daily', 'ai_citations', 'feed_stats', 'traffic_daily', 'traffic_seen', 'tg_events', 'tg_blocks', 'media_runs', 'media_changes', '404_refs', 'bulk_changes' );
+		return array( 'shield_attempts', 'security_log', '404', '404_daily', 'redirects', 'redirect_groups', 'redirect_history', 'ai_bots', 'ai_bots_daily', 'ai_citations', 'feed_stats', 'traffic_daily', 'traffic_seen', 'tg_events', 'tg_blocks', 'media_runs', 'media_changes', '404_refs', 'bulk_changes', 'intel_gsc', 'intel_issues', 'intel_revisions', 'intel_crawl' );
 	}
 
 	public static function register() {
@@ -353,6 +353,8 @@ final class Database {
 			subscribers bigint(20) unsigned NOT NULL DEFAULT 0,
 			PRIMARY KEY  (day,reader,feed)
 		) $c;";
+		// 3.1 (database version 9): intelligence tables. Additive only; existing tables and data are untouched.
+		$sql = array_merge( $sql, \PublishRankSEO\Intelligence\Store::sql( $c ) );
 		foreach ( $sql as $statement ) {
 			dbDelta( $statement );
 		}

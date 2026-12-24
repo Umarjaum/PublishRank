@@ -8,7 +8,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 		global $wpdb;
 		// Opt-in full erase (default OFF). Read before options are deleted below.
 		$delete_data = (bool) get_option( 'publishrank_delete_data_on_uninstall', 0 );
-		foreach ( array( 'publishrank_websub_ping', 'uj_newsroom_purge_trash', 'publishrank_404_retention', 'publishrank_shield_daily', 'publishrank_ai_log_retention', 'publishrank_ai_refresh_ip_lists', 'publishrank_ai_rdns_batch', 'publishrank_ai_citation_batch', 'publishrank_ai_citation_schedule', 'publishrank_traffic_daily', 'publishrank_daily_analytics_snapshot' ) as $publishrank_hook ) {
+		foreach ( array( 'publishrank_intel_gsc_sync', 'publishrank_intel_crawl_tick', 'publishrank_intel_crawl_scheduled', 'publishrank_websub_ping', 'uj_newsroom_purge_trash', 'publishrank_404_retention', 'publishrank_shield_daily', 'publishrank_ai_log_retention', 'publishrank_ai_refresh_ip_lists', 'publishrank_ai_rdns_batch', 'publishrank_ai_citation_batch', 'publishrank_ai_citation_schedule', 'publishrank_traffic_daily', 'publishrank_daily_analytics_snapshot' ) as $publishrank_hook ) {
 			wp_unschedule_hook( $publishrank_hook );
 		}
 		// 2.27.0: pseudonymous visitor codes have no value after removal; always erase them and the daily salt.
@@ -43,9 +43,9 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 		$private_meta      = array( 'publishrank_supabase_session_enc', 'publishrank_supabase_subject', 'publishrank_supabase_verified_at', 'publishrank_ps_seen', 'publishrank_news_seen', 'publishrank_news_dismissed' );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE meta_key IN (%s, %s, %s, %s, %s, %s)', $wpdb->usermeta, ...$private_meta ) );
-		$post_meta              = array( '_publishrank_baidu_submitted', '_publishrank_baidu_pending' );
+		$post_meta              = array( '_publishrank_baidu_submitted', '_publishrank_baidu_pending', '_publishrank_intel_checklist' );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE meta_key IN (%s, %s)', $wpdb->postmeta, ...$post_meta ) );
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE meta_key IN (%s, %s, %s)', $wpdb->postmeta, ...$post_meta ) );
 		$like = $wpdb->esc_like( 'publishrank_' ) . '%';
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", $like, $wpdb->esc_like( '_transient_publishrank_' ) . '%', $wpdb->esc_like( '_transient_timeout_publishrank_' ) . '%' ) );
