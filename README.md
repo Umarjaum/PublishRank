@@ -1,8 +1,13 @@
 # PublishRank SEO for WordPress
 
-## What's new in 2.28.0
+## What's new in 3.2.0
 
-PublishRank 2.28.0 shortens the admin menu and block-editor SEO panel, adds a one-save Minor edit option for typo fixes, and makes SEO fields read-only in the block editor for users without the Edit SEO permission. Read the [2.28.0 release notes](https://publishrankseo.vercel.app/changelog#v2-28-0) and [package report](https://publishrankseo.vercel.app/reports/publishrank-2.28.0-release-report.md). The [2.26.0 release video](https://publishrankseo.vercel.app/video) remains available.
+PublishRank 3.2.0 adds Smart Coach in the editor, Schema Studio with 75 ready-made templates and every Schema.org type, a 12-step Setup Wizard, a rebuilt Site Navigation with your own names for pages, automatic year updates, and starter translations in 14 languages. Read the [3.2.0 release notes](https://publishrankseo.vercel.app/changelog#v3-2-0).
+
+<p>
+  <a href="https://raw.githubusercontent.com/Umarjaum/PublishRank/main/docs/media/publishrank-3.2.0-demo.mp4"><img src="https://raw.githubusercontent.com/Umarjaum/PublishRank/main/docs/media/publishrank-3.2.0-demo-preview.gif" width="640" alt="Animated preview of the PublishRank 3.2.0 demo: Smart Coach in the editor; click to open the full 7-minute 45-second video" /></a>
+</p>
+<p><a href="https://raw.githubusercontent.com/Umarjaum/PublishRank/main/docs/media/publishrank-3.2.0-demo.mp4"><strong>Watch the PublishRank 3.2.0 demo (7m 45s, MP4)</strong></a> — Setup Wizard, Site Navigation schema, Smart Coach, Schema Studio templates and the Arabic right-to-left interface. Also on the [WordPress.org listing](https://wordpress.org/plugins/publishrank/) and the [official website](https://publishrankseo.vercel.app/video).</p>
 
 <p>
   <a href="https://raw.githubusercontent.com/Umarjaum/PublishRank/main/docs/media/publishrank-introduction.mp4"><img src="https://raw.githubusercontent.com/Umarjaum/PublishRank/main/docs/media/publishrank-intro-preview.gif" width="280" alt="Autoplaying preview of the 15-second PublishRank introduction; click to open the original video with audio" /></a>
@@ -21,28 +26,28 @@ PublishRank 2.28.0 shortens the admin menu and block-editor SEO panel, adds a on
 
 PublishRank combines technical SEO, metadata, connected structured data, XML and News sitemaps, Local SEO, WooCommerce SEO, redirects, security, analytics and optional editorial workflows. These tools help prepare public pages for discovery; search engines decide what to crawl, index and display.
 
-Release-specific test results and limits belong to their own release reports. The 2.28.0 package declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1. The supplied status note reports targeted sandbox checks on WordPress 7.2, PHP 8.4 and SQLite; that run does not change the declared tested-up-to version. PHP 7.4, MySQL/MariaDB and the owner's live site were not verified for 2.28.0.
+Release-specific test results and limits belong to their own release reports. The 3.2.0 package declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.
 
 ## Current release
-- **Version:** 2.28.0
+- **Version:** 3.2.0
 - **License:** GPLv2 or later
 - **Requires WordPress:** 6.3 or newer
 - **Requires PHP:** 7.4 or newer
 - **Repository:** <https://github.com/Umarjaum/PublishRank>
 - **Release downloads:** <https://github.com/Umarjaum/PublishRank/releases>
-- **Direct plugin download:** <https://publishrankseo.vercel.app/downloads/PublishRank-2.28.0.zip>
+- **Direct plugin download:** <https://publishrankseo.vercel.app/downloads/PublishRank-3.2.0.zip>
 - **Official website:** <https://publishrankseo.vercel.app/>
 - **Developer:** <https://umarjaum.vercel.app/>
 - **WordPress.org listing:** <https://wordpress.org/plugins/publishrank/>
 
-### 2.28.0 release highlights
-- **Shorter admin menu:** the main screens stay visible and other screens are grouped under a folded “More tools” section; no screen was removed.
-- **Clearer block-editor SEO panel:** six tabs fit in one row, the score summary is compact and check explanations open on demand.
-- **Minor edit:** one save can preserve the modified date for typo fixes on published content; headline, date or status changes bypass it, and each use is recorded.
-- **Permission-aware editor:** users without Edit SEO see read-only fields in the block editor.
-- **Package metadata:** WordPress 6.3+, PHP 7.4+, tested up to WordPress 7.1. The supplied status note reports 346 integration checks on sandbox WordPress 7.2 / PHP 8.4 / SQLite and browser checks as administrator, author and contributor; it does not verify PHP 7.4, MySQL/MariaDB or the owner's live site.
-
-The [2.28.0 release report](https://publishrankseo.vercel.app/reports/publishrank-2.28.0-release-report.md) records the final package hash, verification and test limits.
+### 3.2.0 release highlights
+- **Smart Coach in the editor** (block editor and Classic Editor): what a searcher most likely wants for your focus keyword, a headline check, and next steps most important first. It runs on your own site; no text is sent anywhere.
+- **Schema Studio:** Simple and Advanced modes, 75 ready-made templates in 19 categories, and a type chooser listing every Schema.org type (1,016 types, 1,624 properties bundled) with live JSON-LD preview on a real page.
+- **12-step Setup Wizard:** publisher, details, site type, social, search appearance, sitemaps, schema, technical SEO, local, security and review — with validation, Skip and revisiting; recommended settings apply only if you tick the box.
+- **Site Navigation rebuilt:** several groups, custom links, drag-and-drop ordering, two levels, your own name per page (fixed: names no longer replaced by "Sample"), WordPress menu following and a live schema preview.
+- **Automatic year:** copyright notices and year tokens follow the current year; publication years are never changed.
+- **Languages:** starter translations for Arabic, Persian, Hindi, Bengali, Chinese (Simplified), Japanese, Korean, Russian, French, German, Spanish and Portuguese (Brazil and Portugal), plus Urdu — 14 languages, with right-to-left layout in Arabic and Urdu. Schema.org type names stay untranslated.
+- Existing settings, saved schema templates and public output of unchanged features are preserved. See `docs/release-3.2.0/`.
 
 ## Historical release: 2.27.1
 - Fixed stale cached WordPress toolbar CSS when version hiding is enabled by adding a non-revealing per-release cache token to core asset URLs.
@@ -77,7 +82,19 @@ Older changelog details are preserved in the [2.23.0-and-earlier history archive
 
 ## Actual interface screenshots
 
-These are real WordPress-admin captures from the earlier 2.25.0 interface set. They are historical examples, not 2.27.1 screenshots:
+PublishRank 3.2.0 screens — the same captures used on the [WordPress.org listing](https://wordpress.org/plugins/publishrank/):
+
+![PublishRank dashboard: SEO score, sitemap, schema and security status with real site data](https://ps.w.org/publishrank/assets/screenshot-1.png)
+
+![Smart Coach in the Classic Editor: what searchers want, headline check and next steps most important first](https://ps.w.org/publishrank/assets/screenshot-11.png)
+
+![Setup Wizard site type step: recommended settings applied only if you tick the box, every step skippable](https://ps.w.org/publishrank/assets/screenshot-12.png)
+
+![Schema Studio on a phone: 75 templates in Simple and Advanced modes with a live JSON-LD preview](https://ps.w.org/publishrank/assets/screenshot-4.png)
+
+![Site Navigation and Setup Wizard in Urdu and Arabic (right-to-left): your own page names in 14 languages](https://ps.w.org/publishrank/assets/screenshot-14.png)
+
+Older captures from the 2.25.0 interface set, kept as historical examples:
 
 ![PublishRank Dashboard](docs/screenshots/publishrank-dashboard.png)
 
