@@ -228,10 +228,10 @@ final class FeedManager {
 	public static function copyright_text() {
 		$s = self::settings();
 		if ( '' !== $s['copyright'] ) {
-			return str_replace( array( '%%year%%', '%%sitename%%' ), array( gmdate( 'Y' ), self::publisher_name() ), $s['copyright'] );
+			return \PublishRankSEO\Core\CurrentYear::notice( str_replace( '%%sitename%%', self::publisher_name(), $s['copyright'] ) );
 		}
 		/* translators: 1: current year, 2: publication name. */
-		return sprintf( __( '© %1$s %2$s. All rights reserved.', 'publishrank' ), gmdate( 'Y' ), self::publisher_name() );
+		return sprintf( __( '© %1$s %2$s. All rights reserved.', 'publishrank' ), \PublishRankSEO\Core\CurrentYear::year(), self::publisher_name() );
 	}
 
 	private static function xml( $text ) {
@@ -308,7 +308,7 @@ final class FeedManager {
 			'%%sitename%%'  => self::publisher_name(),
 			'%%author%%'    => (string) get_the_author_meta( 'display_name', (int) $post->post_author ),
 			'%%date%%'      => (string) get_the_date( '', $post ),
-			'%%year%%'      => gmdate( 'Y' ),
+			'%%year%%'      => \PublishRankSEO\Core\CurrentYear::year(),
 		);
 		$text = strtr( (string) $text, $map );
 		return trim( (string) preg_replace( '/%%[a-z0-9_]+%%/i', '', $text ) );

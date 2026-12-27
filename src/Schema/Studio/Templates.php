@@ -50,7 +50,7 @@ final class Templates {
 		$stored = is_array( $stored ) ? $stored : array();
 		$out    = array();
 		foreach ( self::builtins() as $id => $tpl ) {
-			$out[ $id ] = isset( $stored[ $id ] ) && is_array( $stored[ $id ] ) ? array_merge( $tpl, self::sanitize( $stored[ $id ] ), array( 'builtin' => true, 'id' => $id ) ) : $tpl;
+			$out[ $id ] = isset( $stored[ $id ] ) && is_array( $stored[ $id ] ) ? array_merge( $tpl, self::sanitize( $stored[ $id ] ), array( 'builtin' => true, 'id' => $id, 'category' => isset( $tpl['category'] ) ? $tpl['category'] : '' ) ) : $tpl;
 		}
 		foreach ( $stored as $id => $tpl ) {
 			if ( ! isset( $out[ $id ] ) && is_array( $tpl ) ) {
@@ -201,6 +201,7 @@ final class Templates {
 			'id'          => isset( $in['id'] ) ? sanitize_key( (string) $in['id'] ) : '',
 			'name'        => $text( 'name', 120 ),
 			'description' => $text( 'description', 300 ),
+			'category'    => isset( $in['category'] ) && is_scalar( $in['category'] ) ? sanitize_key( (string) $in['category'] ) : '',
 			'type'        => preg_match( '/^[A-Z][A-Za-z0-9]{1,60}$/', $type ) ? $type : '',
 			'status'      => isset( $in['status'] ) && 'enabled' === $in['status'] ? 'enabled' : 'disabled',
 			'builtin'     => ! empty( $in['builtin'] ),
@@ -449,7 +450,7 @@ final class Templates {
 
 	/* ---------------------------------------------------------------- Built-ins */
 
-	private static function p( $name, $source, $a = '', $extra = array() ) {
+	public static function p( $name, $source, $a = '', $extra = array() ) {
 		$base = array( 'name' => $name, 'source' => $source, 'value' => '', 'field' => '', 'fallback' => '', 'format' => '', 'required' => false, 'type' => '', 'props' => array(), 'items' => array() );
 		if ( 'dynamic' === $source || 'ref' === $source ) {
 			$base['field'] = $a;
@@ -461,7 +462,7 @@ final class Templates {
 		return array_merge( $base, $extra );
 	}
 
-	private static function cond( $post_types = array(), $extra = array() ) {
+	public static function cond( $post_types = array(), $extra = array() ) {
 		return array_merge( array( 'post_types' => $post_types, 'posts' => array(), 'exclude' => array(), 'taxonomies' => array(), 'archives' => array(), 'front' => false, 'business_types' => array() ), $extra );
 	}
 
@@ -555,6 +556,17 @@ final class Templates {
 				array( $p( 'name', 'dynamic', 'post.title', array( 'required' => true ) ), $p( 'description', 'dynamic', 'post.description', array( 'required' => true ) ), $p( 'thumbnailUrl', 'dynamic', 'pr:video_thumbnail', array( 'required' => true, 'fallback' => '' ) ), $p( 'uploadDate', 'dynamic', 'post.date_published', array( 'required' => true ) ), $p( 'contentUrl', 'dynamic', 'pr:video_url', array( 'format' => 'url' ) ), $p( 'embedUrl', 'dynamic', 'pr:video_embed_url', array( 'format' => 'url' ) ), $p( 'duration', 'dynamic', 'pr:video_duration' ) )
 			),
 		);
+		$cats = array( 'article-enrichment' => 'articles', 'service-page' => 'business', 'course' => 'education', 'event' => 'events', 'medical-web-page' => 'health', 'product-enrichment' => 'products', 'recipe' => 'food', 'location-page' => 'business', 'video-post' => 'media' );
+		foreach ( $cats as $id => $cat ) {
+			$b[ $id ]['category'] = $cat;
+		}
+		// 3.2: the ready-made template library (articles, organisations, products, events, education, health,
+		// food, media, books, software, podcasts and more). Every template ships switched off.
+		foreach ( TemplateLibrary::templates() as $id => $tpl ) {
+			if ( ! isset( $b[ $id ] ) ) {
+				$b[ $id ] = $t( $id, $tpl['name'], $tpl['description'], $tpl['type'], $tpl['conditions'], $tpl['properties'], array( 'category' => $tpl['category'] ) + $tpl['extra'] );
+			}
+		}
 		foreach ( $b as $id => $tpl ) {
 			$b[ $id ]['properties'] = self::props( $tpl['properties'], 0 );
 		}

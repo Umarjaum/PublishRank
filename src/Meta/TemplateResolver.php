@@ -107,6 +107,17 @@ final class TemplateResolver {
 					return self::plain( $context['focus_keyword'] );
 				}
 				return $post ? self::plain( PostMeta::get( $post_id, PostMeta::FOCUS_KEYWORD, '' ) ) : '';
+			// 3.2: calendar values. They follow today's date; the article's own dates are never changed.
+			case 'currentyear':
+			case 'current_year':
+			case 'year':
+				return \PublishRankSEO\Core\CurrentYear::year();
+			case 'currentmonth':
+			case 'current_month':
+				return self::plain( wp_date( 'F' ) );
+			case 'currentdate':
+			case 'current_date':
+				return self::plain( wp_date( (string) get_option( 'date_format', 'F j, Y' ) ) );
 		}
 
 		if ( ! $post ) {

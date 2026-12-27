@@ -1,0 +1,21 @@
+/* PublishRank "How to use this screen" hints: one ? mark, one × to close. */
+.pr-howto{position:relative;margin:12px 0 16px;border:1px solid var(--pr-border,#E2DFF2);border-radius:12px;background:var(--pr-surface,#fff);box-sizing:border-box;max-width:100%}
+.pr-howto.is-closed{display:inline-flex;border-color:transparent;background:transparent;margin:6px 0 10px}
+.pr-howto__mark{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:0;padding:8px 44px 8px 12px;border:0;background:none;color:var(--pr-ink,#1B1830);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer;text-align:start}
+.pr-howto.is-closed .pr-howto__mark{padding:4px 12px 4px 4px;border:1px solid var(--pr-border,#E2DFF2);border-radius:999px;background:var(--pr-surface,#fff);font-weight:500;font-size:13px}
+.pr-howto__mark:focus-visible,.pr-howto__close:focus-visible{outline:2px solid var(--pr-primary,#5B3DF5);outline-offset:2px}
+.pr-howto__q{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--pr-primary,#5B3DF5);color:#fff;font:700 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.pr-howto__panel{padding:0 16px 12px 46px}
+.pr-howto__panel[hidden]{display:none}
+.pr-howto__close{position:absolute;top:6px;inset-inline-end:6px;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--pr-muted,#5F5B7A);font-size:22px;line-height:1;cursor:pointer}
+.pr-howto__close:hover{background:var(--pr-canvas,#F4F3FB);color:var(--pr-ink,#1B1830)}
+.pr-howto__steps{margin:0;padding:0 0 0 18px;color:var(--pr-ink,#1B1830);font-size:13.5px;line-height:1.55}
+.pr-howto__steps li{margin:0 0 4px;padding-inline-start:2px}
+.pr-howto__more{margin:8px 0 0;font-size:13px}
+.rtl .pr-howto__panel{padding:0 46px 12px 16px}
+.rtl .pr-howto__steps{padding:0 18px 0 0}
+.rtl .pr-howto__mark{padding:8px 12px 8px 44px}
+.rtl .pr-howto.is-closed .pr-howto__mark{padding:4px 4px 4px 12px}
+@media (max-width:600px){.pr-howto__panel{padding:0 14px 12px 14px}.rtl .pr-howto__panel{padding:0 14px 12px 14px}.pr-howto__mark{font-size:13.5px}}
+/* Inside the post editor boxes */
+.postbox .pr-howto{margin:0 0 12px}

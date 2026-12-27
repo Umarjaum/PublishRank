@@ -18,16 +18,22 @@ final class Engine {
 	 * @return array{node:array|null,skipped:string,trace:array<string,string>,missing:array<int,string>}
 	 */
 	public static function build( array $tpl, Context $ctx, array $overrides = array() ) {
-		$trace   = array();
-		$missing = array();
-		$node    = array( '@type' => $tpl['type'] );
+		$trace    = array();
+		$missing  = array();
+		$explicit = array();
+		$node     = array( '@type' => $tpl['type'] );
 		foreach ( $tpl['properties'] as $p ) {
 			if ( isset( $overrides[ $p['name'] ] ) ) {
 				$value = self::format( Fields::interpolate( $overrides[ $p['name'] ], $ctx ), $p['format'] ? $p['format'] : self::auto_format( $p['name'] ) );
 				$trace[ $p['name'] ] = __( 'Per-post override', 'publishrank' );
+				$explicit[]          = $p['name'];
 			} else {
 				$value = self::resolve( $p, $ctx, $missing, $p['name'] );
 				$trace[ $p['name'] ] = self::describe( $p );
+				// 3.2: a value the user typed for this template is a decision, not a gap-filler.
+				if ( 'static' === $p['source'] && '' !== trim( (string) $p['value'] ) ) {
+					$explicit[] = $p['name'];
+				}
 			}
 			if ( self::is_empty( $value ) ) {
 				if ( $p['required'] ) {
@@ -46,12 +52,13 @@ final class Engine {
 				'skipped' => sprintf( __( 'Not printed: required properties are empty for this page (%s).', 'publishrank' ), implode( ', ', $missing ) ),
 				'trace'   => $trace,
 				'missing' => $missing,
+				'explicit' => array(),
 			);
 		}
 		if ( count( $node ) < 2 ) {
-			return array( 'node' => null, 'skipped' => __( 'Not printed: no property has a value for this page.', 'publishrank' ), 'trace' => $trace, 'missing' => array() );
+			return array( 'node' => null, 'skipped' => __( 'Not printed: no property has a value for this page.', 'publishrank' ), 'trace' => $trace, 'missing' => array(), 'explicit' => array() );
 		}
-		return array( 'node' => $node, 'skipped' => '', 'trace' => $trace, 'missing' => array() );
+		return array( 'node' => $node, 'skipped' => '', 'trace' => $trace, 'missing' => array(), 'explicit' => array_values( array_unique( array_intersect( $explicit, array_keys( $node ) ) ) ) );
 	}
 
 	/** Human description of a property source for the preview trace. */

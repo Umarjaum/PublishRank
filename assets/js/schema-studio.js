@@ -5,7 +5,7 @@
 	var C = window.publishrankSchemaStudio;
 	if (!C) { return; }
 	var T = C.i18n || {};
-	var S = { mode: (function () { try { return localStorage.getItem('publishrank-ss-mode') || 'basic'; } catch (e) { return 'basic'; } })(), typeFilter: '', googleOnly: false, collapsed: {}, templates: [], settings: {}, fields: null, catalog: null, typeCache: {}, current: null, saved: null, dirty: false, sample: null, samples: [], preview: null, previewTab: 'readable', seq: 0, timer: null };
+	var S = { mode: (function () { try { return localStorage.getItem('publishrank-ss-mode') || 'basic'; } catch (e) { return 'basic'; } })(), typeFilter: '', googleOnly: false, collapsed: {}, templates: [], settings: {}, fields: null, catalog: null, typeCache: {}, current: null, saved: null, dirty: false, sample: null, samplePicked: false, samples: [], listFilter: '', listQuery: '', allTypes: false, preview: null, previewTab: 'readable', seq: 0, timer: null };
 
 	/* ---------- helpers ---------- */
 	function el(tag, attrs, kids) {
@@ -33,9 +33,32 @@
 	function blankTemplate(type) { return { id: '', name: '', description: '', type: type || 'Thing', status: 'disabled', priority: 10, is_default: false, mode: 'merge', main_entity: true, replace_article: false, conditions: { post_types: [], posts: [], exclude: [], taxonomies: [], archives: [], front: false, business_types: [] }, properties: [] }; }
 	function typeLabel(t) { var c = S.catalog && S.catalog.byType[t]; return c ? c.label : t; }
 	function loadType(t) { if (S.typeCache[t]) { return Promise.resolve(S.typeCache[t]); } return api('/type/' + encodeURIComponent(t)).then(function (d) { S.typeCache[t] = d; return d; }); }
-	function propDef(info, name) { var out = null; (info.groups || []).forEach(function (g) { g.properties.forEach(function (p) { if (p.name === name) { out = p; } }); }); return out; }
+	function propDef(info, name) { var out = null; ((info && info.groups) || []).forEach(function (g) { g.properties.forEach(function (p) { if (p.name === name) { out = p; } }); }); return out; }
 	var DATATYPES = ['Text', 'URL', 'Date', 'DateTime', 'Time', 'Number', 'Integer', 'Float', 'Boolean', 'CssSelectorType', 'XPathType', 'PronounceableText'];
 	function classRanges(def) { return (def && def.ranges || []).filter(function (r) { return DATATYPES.indexOf(r) < 0; }); }
+
+	/* ---------- 3.2: Simple mode wording and preview page selection ---------- */
+	function human(name) { var s = String(name || '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); }
+	/* The preview must run on a page the template is meant for: an Article template on a real article,
+	   not on whichever page happens to be first in the list. A page the user picked by hand is kept. */
+	function sampleFits(s, t) {
+		var c = t.conditions;
+		if (s.kind === 'post') { return c.post_types.indexOf(s.post_type) >= 0 || c.posts.indexOf(s.id) >= 0; }
+		if (s.kind === 'term') { return c.archives.indexOf(s.taxonomy) >= 0; }
+		return !!c.front;
+	}
+	function pickSample(force) {
+		var t = S.current; if (!t || !S.samples.length) { return false; }
+		if (S.samplePicked && !force && S.sample) { return false; }
+		var c = t.conditions, targeted = c.post_types.length || c.posts.length || c.archives.length || c.front;
+		var best = null;
+		if (targeted) { S.samples.some(function (s) { if (sampleFits(s, t)) { best = s; return true; } return false; }); }
+		if (!best && !S.sample) { S.samples.some(function (s) { if (s.kind === 'post' && s.post_type === 'post') { best = s; return true; } return false; }); best = best || S.samples[1] || S.samples[0]; }
+		if (best && (!S.sample || best.kind !== S.sample.kind || best.id !== S.sample.id)) { S.sample = best; return true; }
+		return false;
+	}
+	function syncSampleSelect() { Array.prototype.forEach.call(document.querySelectorAll('select[data-pr-ss-sample]'), function (sel) { S.samples.forEach(function (s, i) { if (S.sample && s.kind === S.sample.kind && s.id === S.sample.id) { sel.value = String(i); } }); }); }
+	function refreshSamples() { return api('/samples').then(function (list) { S.samples = list; if (S.sample) { var keep = null; list.forEach(function (s) { if (s.kind === S.sample.kind && s.id === S.sample.id) { keep = s; } }); S.sample = keep; if (!keep) { S.samplePicked = false; } } pickSample(false); }); }
 
 	/* ---------- guided editing helpers (2.26.1) ---------- */
 	function isAdvanced() { return S.mode === 'advanced'; }
@@ -94,7 +117,7 @@
 			{ id: 'props', label: 'Select properties', ok: t.properties.length > 0 && !missingReq.length, hint: missingReq.length ? 'Google required: ' + missingReq.join(', ') : t.properties.length + ' properties' },
 			{ id: 'values', label: 'Fill in values', ok: t.properties.length > 0 && !empty && !bad, hint: bad ? bad + ' invalid value(s)' : (empty ? empty + ' empty' : 'All set') },
 			{ id: 'rules', label: 'Where it applies', ok: !!targeted, hint: targeted ? targetSummary(t) : 'Not targeted yet' },
-			{ id: 'preview', label: 'Preview & validate', ok: errs === 0 && !(pv && pv.skipped), hint: errs < 0 ? 'Waiting for preview' : (pv && pv.skipped ? 'Not printed on the sample' : (errs ? errs + ' error(s)' : 'No Schema.org errors')) },
+			{ id: 'preview', label: 'Preview & validate', ok: errs === 0 && !(pv && pv.skipped), hint: errs < 0 ? 'Waiting for preview' : (pv && pv.skipped ? 'Not printed on the preview page' : (errs ? errs + ' error(s)' : 'No Schema.org errors')) },
 			{ id: 'save', label: 'Save & publish', ok: !S.dirty && !!t.id && t.status === 'enabled', hint: S.dirty ? 'Unsaved changes' : (t.status === 'enabled' ? 'Live on matching pages' : 'Saved as draft') }
 		];
 	}
@@ -141,7 +164,7 @@
 				val(n, 0)
 			]));
 		});
-		if (!wrap.firstChild) { wrap.appendChild(el('p', { class: 'pr-ds-help', text: 'Nothing to show for this sample.' })); }
+		if (!wrap.firstChild) { wrap.appendChild(el('p', { class: 'pr-ds-help', text: 'Nothing to show for this page.' })); }
 		return wrap;
 	}
 	/* Three separate verdicts: Schema.org validity, Google's documented requirements, optional recommendations. */
@@ -151,8 +174,8 @@
 		var el2 = (d.eligibility || []).filter(function (e) { return !mine || e.type === mine || String(e.type).split('/').indexOf(mine) >= 0; });
 		if (d.skipped) {
 			return el('div', { class: 'pr-ss-verdicts', role: 'status' }, [
-				el('div', { class: 'pr-ss-verdict pr-ss-verdict--err' }, [el('strong', { text: 'Not printed on this sample' }), el('span', { text: d.skipped })]),
-				el('div', { class: 'pr-ss-verdict pr-ss-verdict--info' }, [el('strong', { text: 'Google rich-result requirements' }), el('span', { text: 'Not evaluated until the entity is printed. Fill the required properties or pick another sample page.' })])
+				el('div', { class: 'pr-ss-verdict pr-ss-verdict--err' }, [el('strong', { text: 'Not printed on this page' }), el('span', { text: d.skipped })]),
+				el('div', { class: 'pr-ss-verdict pr-ss-verdict--info' }, [el('strong', { text: 'Google rich-result requirements' }), el('span', { text: 'Not evaluated until the entity is printed. Fill the required properties or choose another page under "Preview with".' })])
 			]);
 		}
 		var incomplete = el2.filter(function (e) { return e.status === 'incomplete'; }), rec = 0; el2.forEach(function (e) { rec += (e.recommended || []).length; });
@@ -195,17 +218,33 @@
 	function renderTemplates() {
 		var p = clear(panel('templates'));
 		var head = el('div', { class: 'pr-ds-card__head' }, [
-			el('div', null, [el('h2', { class: 'pr-ds-card__title', text: 'Templates' }), el('p', { class: 'pr-ds-card__sub', text: 'Built-in templates ship switched off, so existing output never changes until you enable one.' })]),
+			el('div', null, [el('h2', { class: 'pr-ds-card__title', text: 'Templates' }), el('p', { class: 'pr-ds-card__sub', text: 'Ready-made templates ship switched off, so your site does not change until you switch one on. They use the real details of each page, never sample text.' })]),
 			el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--primary', text: 'New template', onclick: function () { chooseType(function (type) { openEditor(blankTemplate(type)); }); } })
 		]);
 		p.appendChild(head);
+		var cats = (S.catalog && S.catalog.categories) || {}, counts = { '': S.templates.length, on: 0, custom: 0 };
+		S.templates.forEach(function (t) { if (t.status === 'enabled') { counts.on++; } var c = t.builtin ? (t.category || 'creative') : 'custom'; counts[c] = (counts[c] || 0) + 1; });
+		var chips = el('div', { class: 'pr-ss-catchips', role: 'group', 'aria-label': 'Template categories' });
+		[['', 'All'], ['on', 'Switched on']].concat(Object.keys(cats).map(function (k) { return [k, cats[k]]; })).forEach(function (o) {
+			if (!counts[o[0]] && o[0] !== '' && o[0] !== 'on') { return; }
+			chips.appendChild(el('button', { type: 'button', class: 'pr-ss-catchip', 'aria-pressed': S.listFilter === o[0] ? 'true' : 'false', text: o[1] + ' (' + (counts[o[0]] || 0) + ')', onclick: function () { S.listFilter = o[0]; renderTemplates(); } }));
+		});
+		var lq = el('input', { type: 'search', class: 'pr-ss-listsearch', value: S.listQuery, placeholder: 'Search ' + S.templates.length + ' templates, for example “recipe”, “job” or “podcast”', 'aria-label': 'Search templates' });
+		lq.addEventListener('input', function () { S.listQuery = lq.value; drawRows(); });
+		p.appendChild(lq); p.appendChild(chips);
 		if (!S.templates.length) { p.appendChild(el('div', { class: 'pr-ds-empty' }, [el('strong', { text: 'No templates yet' }), 'Create one from any Schema.org type.'])); return; }
-		var tbody = el('tbody');
+		var tbody = el('tbody'), none = el('p', { class: 'pr-ds-help', role: 'status', 'aria-live': 'polite' });
+		function drawRows() {
+		clear(tbody); var shown = 0, q = S.listQuery.toLowerCase().trim();
 		S.templates.forEach(function (t) {
+			var cat = t.builtin ? (t.category || 'creative') : 'custom';
+			if (S.listFilter === 'on' ? t.status !== 'enabled' : (S.listFilter && cat !== S.listFilter)) { return; }
+			if (q && (t.name + ' ' + t.type + ' ' + (t.description || '') + ' ' + (cats[cat] || '')).toLowerCase().indexOf(q) < 0) { return; }
+			shown++;
 			var sw = el('input', { type: 'checkbox', checked: t.status === 'enabled', 'aria-label': 'Enable ' + t.name, onchange: function () { api('/templates/' + t.id + '/status', { method: 'POST', body: { status: sw.checked ? 'enabled' : 'disabled' } }).then(function (r) { Object.assign(t, r); toast(t.name + ': ' + (sw.checked ? 'enabled' : 'disabled')); }).catch(function (e) { sw.checked = !sw.checked; toast(e.message, true); }); } });
 			var g = S.catalog && S.catalog.byType[t.type] && S.catalog.byType[t.type].google;
 			tbody.appendChild(el('tr', null, [
-				el('td', null, [el('strong', { text: t.name }), t.builtin ? ' ' : '', t.builtin ? badge('built-in') : '', t.is_default ? ' ' : '', t.is_default ? badge('default', 'brand') : '', el('div', { class: 'pr-ds-help', text: t.description || '' })]),
+				el('td', null, [el('strong', { text: t.name }), ' ', badge(cats[cat] || (t.builtin ? 'ready-made' : 'My templates'), t.builtin ? '' : 'brand'), t.is_default ? ' ' : '', t.is_default ? badge('default', 'brand') : '', el('div', { class: 'pr-ds-help', text: t.description || '' })]),
 				el('td', null, [el('code', { text: t.type }), g && g.retired ? ' ' : '', g && g.retired ? badge('Google feature retired', 'warn') : '']),
 				el('td', { text: targetSummary(t) }),
 				el('td', { text: String(t.priority) }),
@@ -221,6 +260,10 @@
 				])])
 			]));
 		});
+		none.textContent = shown ? shown + ' template' + (shown === 1 ? '' : 's') : 'No template matches. Try another word, or create one from any Schema.org type with “New template”.';
+		}
+		drawRows();
+		p.appendChild(none);
 		p.appendChild(el('div', { class: 'pr-ds-table-wrap' }, [el('table', { class: 'pr-ds-table pr-ss-list' }, [el('thead', null, [el('tr', null, ['Template', 'Type', 'Applies to', 'Priority', 'Mode', 'On', 'Actions'].map(function (h) { return el('th', { scope: 'col', text: h }); }))]), tbody])]));
 	}
 	function download(data, name) { var a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: name }); document.body.appendChild(a); a.click(); a.remove(); }
@@ -230,7 +273,11 @@
 	function chooseType(cb) {
 		var modal = el('div', { class: 'pr-ds-modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'pr-ss-ct' });
 		var list = el('div', { class: 'pr-ss-typelist' });
-		var search = el('input', { type: 'search', placeholder: 'Search ' + S.catalog.types.length + ' Schema.org types by name or description…', 'aria-label': 'Search types' });
+		var total = S.catalog.total || S.catalog.types.length;
+		var search = el('input', { type: 'search', placeholder: 'Search ' + total + ' Schema.org types by name or description…', 'aria-label': 'Search types' });
+		var OTHER = 'All other Schema.org types';
+		var extra = (S.catalog.all || []).map(function (a) { return { type: a.type, label: human(a.type), group: OTHER, comment: (a.enum ? 'Enumeration. ' : '') + 'A kind of ' + (a.parents.length ? a.parents.join(' › ') : 'Thing') + '.', parents: a.parents, google: a.google, extra: true }; });
+		var allBox = el('input', { type: 'checkbox', checked: S.allTypes }); allBox.addEventListener('change', function () { S.allTypes = allBox.checked; draw(); });
 		var cats = []; S.catalog.types.forEach(function (t) { if (cats.indexOf(t.group) < 0) { cats.push(t.group); } });
 		var chips = el('div', { class: 'pr-ss-catchips', role: 'group', 'aria-label': 'Type categories' });
 		function chip(label, value) { return el('button', { type: 'button', class: 'pr-ss-catchip', 'aria-pressed': S.typeFilter === value ? 'true' : 'false', text: label, onclick: function () { S.typeFilter = value; Array.prototype.forEach.call(chips.children, function (b) { b.setAttribute('aria-pressed', b === this ? 'true' : 'false'); }, this); draw(); } }); }
@@ -242,7 +289,8 @@
 			clear(list); var q = search.value.toLowerCase(), groups = {}, n = 0;
 			var rank = function (t) { var nm = (t.type + ' ' + t.label).toLowerCase(); return !q ? 0 : (t.type.toLowerCase() === q || t.label.toLowerCase() === q ? 0 : (nm.indexOf(q) === 0 ? 1 : (nm.indexOf(q) > 0 ? 2 : 3))); };
 			var hits = [];
-			S.catalog.types.forEach(function (t, i) { if (q && (t.type + ' ' + t.label + ' ' + t.group + ' ' + (t.comment || '')).toLowerCase().indexOf(q) < 0) { return; } if (S.typeFilter && t.group !== S.typeFilter) { return; } if (S.googleOnly && !(t.google && !t.google.retired)) { return; } hits.push({ t: t, r: rank(t), i: i }); });
+			// Typing a search always looks through every Schema.org type; the tick box lists them without a search.
+			S.catalog.types.concat(q || S.allTypes ? extra : []).forEach(function (t, i) { if (q && (t.type + ' ' + t.label + ' ' + t.group + ' ' + (t.comment || '')).toLowerCase().indexOf(q) < 0) { return; } if (S.typeFilter && t.group !== S.typeFilter) { return; } if (S.googleOnly && !(t.google && !t.google.retired)) { return; } hits.push({ t: t, r: rank(t), i: i }); });
 			hits.sort(function (a, b) { return a.r - b.r || a.i - b.i; });
 			hits.forEach(function (h) { n++; (groups[h.t.group] = groups[h.t.group] || []).push(h.t); });
 			count.textContent = n + ' type' + (n === 1 ? '' : 's');
@@ -258,14 +306,14 @@
 			if (!list.firstChild) { list.appendChild(el('p', { class: 'pr-ds-help', text: 'No matching type. Names that are not Schema.org types (for example JobPosition) are not offered.' })); }
 		}
 		search.addEventListener('input', draw);
-		modal.appendChild(el('div', { class: 'pr-ds-modal__box pr-ss-chooser' }, [el('div', { class: 'pr-ds-modal__head' }, [el('h2', { id: 'pr-ss-ct', text: 'Choose a Schema.org type' }), el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--ghost', text: 'Close', onclick: close })]), el('p', { class: 'pr-ds-help', text: 'Step 1 of 6. Pick what this content is. Each type lists what it describes; a green badge means Google documents a search feature for it.' }), search, chips, el('label', { class: 'pr-ds-check' }, [gOnly, 'Only types with a documented Google Search feature']), count, list]));
+		modal.appendChild(el('div', { class: 'pr-ds-modal__box pr-ss-chooser' }, [el('div', { class: 'pr-ds-modal__head' }, [el('h2', { id: 'pr-ss-ct', text: 'Choose a Schema.org type' }), el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--ghost', text: 'Close', onclick: close })]), el('p', { class: 'pr-ds-help', text: 'Step 1 of 6. Pick what this content is. Each type lists what it describes; a green badge means Google documents a search feature for it.' }), search, chips, el('label', { class: 'pr-ds-check' }, [gOnly, 'Only types with a documented Google Search feature']), el('label', { class: 'pr-ds-check' }, [allBox, 'List every Schema.org type (' + total + '), not only the common ones']), count, list]));
 		modal.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); } });
 		modal.addEventListener('click', function (e) { if (e.target === modal) { close(); } });
 		document.body.appendChild(modal); draw(); search.focus();
 	}
 
 	/* ---------- editor ---------- */
-	function openEditor(tpl) { S.current = tpl; S.saved = clone(tpl); S.dirty = false; show('editor'); }
+	function openEditor(tpl) { S.current = tpl; S.saved = clone(tpl); S.dirty = false; S.samplePicked = false; pickSample(true); show('editor'); refreshSamples().then(function () { var sel = document.querySelector('select[data-pr-ss-sample]'); if (sel && sel._fill) { sel._fill(); } schedulePreview(0); }).catch(function () {}); }
 	function changed() { S.dirty = true; updateDirty(); schedulePreview(); drawSteps(); }
 	function updateDirty() { var b = document.getElementById('pr-ss-dirty'); if (b) { b.textContent = S.dirty ? T.unsaved : T.saved; b.className = 'pr-ds-badge ' + (S.dirty ? 'pr-ds-badge--warn' : 'pr-ds-badge--ok'); } }
 
@@ -278,14 +326,15 @@
 			el('div', null, [el('strong', { text: (t.name || 'Untitled template') + ' ' }), el('code', { text: t.type }), ' ', el('span', { id: 'pr-ss-dirty', class: 'pr-ds-badge pr-ds-badge--ok', text: T.saved })]),
 			el('div', { class: 'pr-ds-btn-row' }, [
 				el('button', { type: 'button', class: 'pr-ds-btn', text: 'Discard changes', onclick: function () { if (!S.dirty || confirm(T.confirmDiscard)) { S.current = clone(S.saved); S.dirty = false; renderEditor(); } } }),
+				isAdvanced() ? el('button', { type: 'button', class: 'pr-ds-btn', text: 'Paste JSON-LD', onclick: pasteJsonLd }) : null,
 				t.id ? el('button', { type: 'button', class: 'pr-ds-btn', text: 'Revisions', onclick: revisions }) : null,
 				el('button', { type: 'button', class: 'pr-ds-btn', text: 'Save draft', onclick: function () { save(false); } }),
 				el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--primary', text: t.status === 'enabled' ? 'Save & keep live' : 'Save & publish', onclick: function () { save(true); } })
 			])
 		]));
-		var modeSeg = el('div', { class: 'pr-ds-seg pr-ss-mode', role: 'group', 'aria-label': 'Editing mode' }, [['basic', 'Basic'], ['advanced', 'Advanced']].map(function (o) { return el('button', { type: 'button', 'aria-pressed': S.mode === o[0] ? 'true' : 'false', text: o[1], onclick: function () { if (S.mode !== o[0]) { setMode(o[0]); } } }); }));
+		var modeSeg = el('div', { class: 'pr-ds-seg pr-ss-mode', role: 'group', 'aria-label': 'Editing mode' }, [['basic', 'Simple'], ['advanced', 'Advanced']].map(function (o) { return el('button', { type: 'button', 'aria-pressed': S.mode === o[0] ? 'true' : 'false', text: o[1], onclick: function () { if (S.mode !== o[0]) { setMode(o[0]); } } }); }));
 		p.appendChild(el('div', { class: 'pr-ss-guide' }, [
-			el('div', { class: 'pr-ss-guide__head' }, [el('p', { class: 'pr-ds-help', text: S.mode === 'basic' ? 'Basic mode shows the essentials. Switch to Advanced for output modes, priorities, links between entities, lists and taxonomy rules.' : 'Advanced mode shows every option, including entity links (@id), lists, value formats and fine-grained targeting.' }), modeSeg]),
+			el('div', { class: 'pr-ss-guide__head' }, [el('p', { class: 'pr-ds-help', text: S.mode === 'basic' ? 'Simple mode asks plain questions and fills in what it can from each page. Switch to Advanced for JSON-LD import, custom properties, links between entities (@id), lists, formats and detailed rules.' : 'Advanced mode shows every option: JSON-LD import, custom properties, entity links (@id), nested objects, lists, value formats, output modes and detailed rules.' }), modeSeg]),
 			el('ol', { class: 'pr-ss-steps', id: 'pr-ss-steps', 'aria-label': 'Schema editing steps' })
 		]));
 		p.appendChild(el('div', { class: 'pr-ss-editor' }, [left, right]));
@@ -314,7 +363,8 @@
 		if (g && g.note) { box.appendChild(el('div', { class: 'pr-ds-notice pr-ds-notice--warn', text: g.note })); }
 		if (g && g.reviewed) { meta.appendChild(badge('Google notes reviewed ' + g.reviewed, '')); }
 		var grid = el('div', { class: 'pr-ds-grid pr-ds-grid--2' });
-		grid.appendChild(field('Name', bind(t, 'name', el('input', { type: 'text', value: t.name, placeholder: 'e.g. Hospital department page' }))));
+		var nameInput = bind(t, 'name', el('input', { type: 'text', value: t.name, placeholder: 'e.g. Hospital department page' })); nameInput.addEventListener('input', function () { var b = document.querySelector('.pr-ss-editor__bar strong'); if (b) { b.textContent = (t.name || 'Untitled template') + ' '; } });
+		grid.appendChild(field('Name', nameInput));
 		var typeBtn = el('button', { type: 'button', class: 'pr-ds-btn', text: 'Change type (' + t.type + ')', onclick: function () { chooseType(function (nt) { if (nt === t.type) { return; } t.type = nt; changed(); renderEditor(); }); } });
 		grid.appendChild(el('div', { class: 'pr-ds-field' }, [el('span', { class: 'pr-ds-label', text: 'Schema.org type' }), typeBtn]));
 		var mode = el('select', null, [['merge', 'Merge into the matching entity (recommended)'], ['replace', 'Merge, template values win'], ['add', 'Always add a separate entity']].map(function (o) { return el('option', { value: o[0], text: o[1], selected: t.mode === o[0] }); }));
@@ -339,7 +389,7 @@
 	function checks(list, selected, onToggle) {
 		return el('div', { class: 'pr-ss-checks' }, list.map(function (o) { var c = el('input', { type: 'checkbox', value: o.name, checked: selected.indexOf(o.name) >= 0 }); c.addEventListener('change', function () { onToggle(o.name, c.checked); }); return el('label', { class: 'pr-ds-check' }, [c, o.label]); }));
 	}
-	function toggleIn(arr, v, on) { var i = arr.indexOf(v); if (on && i < 0) { arr.push(v); } if (!on && i >= 0) { arr.splice(i, 1); } changed(); }
+	function toggleIn(arr, v, on) { var i = arr.indexOf(v); if (on && i < 0) { arr.push(v); } if (!on && i >= 0) { arr.splice(i, 1); } if (pickSample(false)) { syncSampleSelect(); } changed(); }
 	function idList(arr, input) { input.addEventListener('input', function () { arr.length = 0; input.value.split(/[\s,]+/).forEach(function (x) { var n = parseInt(x, 10); if (n > 0) { arr.push(n); } }); changed(); }); return input; }
 
 	function rules(t) {
@@ -408,11 +458,12 @@
 		var isReq = !depth && (ginfo.req || []).indexOf(p.name) >= 0, isRec = !depth && (ginfo.rec || []).indexOf(p.name) >= 0;
 		var ckey = (depth + ':' + p.name + ':' + idx), collapsed = !!S.collapsed[ckey];
 		var head = el('div', { class: 'pr-ss-prop__head' }, [
-			el('strong', { class: 'pr-ss-prop__name', text: p.name || 'item' }),
-			ranges.length ? el('span', { class: 'pr-ss-prop__ranges', text: ranges.join(' | ') }) : null,
+			el('strong', { class: 'pr-ss-prop__name', text: isAdvanced() ? (p.name || 'item') : human(p.name || 'item') }),
+			!isAdvanced() && p.name ? el('code', { class: 'pr-ss-prop__code', text: p.name }) : null,
+			isAdvanced() && ranges.length ? el('span', { class: 'pr-ss-prop__ranges', text: ranges.join(' | ') }) : null,
 			def && def.pending ? badge('pending', 'info') : null,
 			isReq ? badge('Google required', 'err') : null, isRec ? badge('Google recommended', 'ok') : null, p.required ? badge('stops output when empty', '') : null,
-			def ? null : (p.name ? badge('not in Schema.org vocabulary for this type', 'warn') : null),
+			def ? null : (p.name ? badge(isAdvanced() ? 'custom property: not defined by Schema.org for this type' : 'not a Schema.org property for this type', 'warn') : null),
 			el('span', { class: 'pr-ss-prop__spacer' }),
 			el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--sm pr-ds-btn--ghost', 'aria-expanded': collapsed ? 'false' : 'true', 'aria-label': (collapsed ? 'Expand ' : 'Collapse ') + (p.name || 'item'), text: collapsed ? '▸' : '▾', onclick: function () { S.collapsed[ckey] = !collapsed; redraw(); } }),
 			idx > 0 ? el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--sm pr-ds-btn--ghost', 'aria-label': 'Move up', text: '↑', onclick: function () { list.splice(idx - 1, 0, list.splice(idx, 1)[0]); changed(); redraw(); } }) : null,
@@ -422,7 +473,7 @@
 		if (collapsed) { row.appendChild(el('p', { class: 'pr-ds-help pr-ss-prop__summary', text: p.source === 'static' ? (p.value ? 'Fixed: ' + p.value : 'Fixed value (empty)') : (p.source === 'dynamic' || p.source === 'ref' ? (p.field || 'No field chosen') : (p.source === 'object' ? 'Nested ' + (p.type || 'object') + ' · ' + (p.props || []).length + ' properties' : (p.items || []).length + ' list items')) })); return row; }
 		if (def && def.comment) { row.appendChild(el('p', { class: 'pr-ds-help', text: def.comment })); }
 		var srcOpts = [['static', 'Fixed value'], ['dynamic', 'Dynamic field'], ['ref', 'Link to entity (@id)'], ['object', 'Nested object'], ['list', 'List of values (repeatable)']];
-		if (!isAdvanced()) { srcOpts = srcOpts.filter(function (o) { return ['static', 'dynamic', 'object'].indexOf(o[0]) >= 0 || o[0] === p.source; }); }
+		if (!isAdvanced()) { var plain = { 'static': 'I will type it', dynamic: 'Fill in automatically from the page', object: 'A group of details' }; srcOpts = srcOpts.filter(function (o) { return ['static', 'dynamic', 'object'].indexOf(o[0]) >= 0 || o[0] === p.source; }).map(function (o) { return [o[0], plain[o[0]] || o[1]]; }); }
 		var source = el('select', { 'aria-label': 'Value source for ' + p.name }, srcOpts.map(function (o) { return el('option', { value: o[0], text: o[1], selected: p.source === o[0] }); }));
 		source.addEventListener('change', function () { p.source = source.value; if (p.source === 'object' && !p.type) { p.type = classRanges(def)[0] || 'Thing'; } changed(); redraw(); });
 		var body = el('div', { class: 'pr-ss-prop__body' }, [source]);
@@ -451,7 +502,7 @@
 			var fmt = el('select', { 'aria-label': 'Format' }, S.fields.formats.map(function (f) { return el('option', { value: f, text: f === '' ? 'Format: automatic' : 'Format: ' + f.replace('_', ' '), selected: p.format === f }); }));
 			body.appendChild(bind(p, 'format', fmt));
 		}
-		body.appendChild(el('label', { class: 'pr-ds-check' }, [bind(p, 'required', el('input', { type: 'checkbox', checked: p.required })), 'Required']));
+		if (isAdvanced()) { body.appendChild(el('label', { class: 'pr-ds-check' }, [bind(p, 'required', el('input', { type: 'checkbox', checked: p.required })), 'Required']), null); }
 		row.appendChild(body);
 		if (row._msg) { row.appendChild(row._msg); }
 		if (p.source === 'object') {
@@ -520,15 +571,49 @@
 			]));
 		}
 		wrap.appendChild(q);
+		if (isAdvanced()) {
+			var cname = el('input', { type: 'text', placeholder: 'Custom property name, e.g. myProperty', 'aria-label': 'Custom property name' });
+			var cmsg = el('p', { class: 'pr-ss-prop__err', role: 'status', 'aria-live': 'polite' });
+			var cadd = function () { var n = cname.value.trim(); if (!/^[A-Za-z][A-Za-z0-9]{0,79}$/.test(n)) { cmsg.textContent = 'Use letters and digits only, starting with a letter (for example energyLabel).'; return; } if (used.indexOf(n) >= 0) { cmsg.textContent = 'This property is already in the template.'; return; } list.push(blankProp(n)); changed(); onAdd(); };
+			cname.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); cadd(); } });
+			wrap.appendChild(el('div', { class: 'pr-ss-row pr-ss-custom' }, [cname, el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--sm', text: 'Add custom property', onclick: cadd })]));
+			wrap.appendChild(cmsg);
+			wrap.appendChild(el('p', { class: 'pr-ds-help', text: 'Custom properties are printed as typed. Use them for properties Schema.org added recently or for an extension vocabulary; the validator marks them so you can tell them from typing mistakes.' }));
+		}
 		if (miss.length && !g.retired) { wrap.appendChild(el('p', { class: 'pr-ds-help pr-ss-dir__hint' }, ['Google documents these as required for ' + (g.feature || info.type) + ': ', el('strong', { text: miss.join(', ') })])); }
 		wrap.appendChild(res);
 		return wrap;
 	}
 
 	function properties(t, info) {
-		var box = el('div', { class: 'pr-ds-card', id: 'pr-ss-card-props' }, [el('div', { class: 'pr-ds-card__head' }, [el('div', null, [el('h2', { class: 'pr-ds-card__title', text: '2–3. Properties and values' }), el('p', { class: 'pr-ds-card__sub', text: 'Map each property to a fixed value, a dynamic field, a link to another entity, a nested object or a list. Empty values are never printed; a required property that is empty stops the entity from printing on that page.' })])])]);
+		var box = el('div', { class: 'pr-ds-card', id: 'pr-ss-card-props' }, [el('div', { class: 'pr-ds-card__head' }, [el('div', null, [el('h2', { class: 'pr-ds-card__title', text: isAdvanced() ? '2–3. Properties and values' : '2–3. What should it say?' }), el('p', { class: 'pr-ds-card__sub', text: 'Map each property to a fixed value, a dynamic field, a link to another entity, a nested object or a list. Empty values are never printed; a required property that is empty stops the entity from printing on that page.' })])])]);
 		box.appendChild(propList(t.properties, info, 0));
 		return box;
+	}
+
+	function pasteJsonLd() {
+		var modal = el('div', { class: 'pr-ds-modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'pr-ss-pj' });
+		var close = function () { modal.remove(); };
+		var ta = el('textarea', { rows: 12, class: 'pr-ss-json', 'aria-label': 'JSON-LD', placeholder: '{ "@context": "https://schema.org", "@type": "Event", "name": "…" }' });
+		var msg = el('p', { class: 'pr-ss-prop__err', role: 'status', 'aria-live': 'polite' });
+		var pick = el('div');
+		function run(index) {
+			msg.textContent = '';
+			api('/from-jsonld', { method: 'POST', body: { json: ta.value, index: index || 0 } }).then(function (r) {
+				if (r.entities.length > 1 && index === undefined) {
+					clear(pick).appendChild(el('p', { class: 'pr-ds-help', text: 'This JSON-LD holds ' + r.entities.length + ' entities (@graph). Choose the one to turn into this template:' }));
+					r.entities.forEach(function (e) { pick.appendChild(el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--sm', text: (e.type || '?') + (e.name ? ' — ' + e.name : ''), onclick: function () { run(e.index); } })); });
+					return;
+				}
+				S.current.type = r.type; S.current.properties = r.properties; close(); changed(); renderEditor(); toast('Converted ' + r.properties.length + ' properties. Review them, then save.');
+			}).catch(function (e) { msg.textContent = e.message; });
+		}
+		modal.appendChild(el('div', { class: 'pr-ds-modal__box' }, [el('div', { class: 'pr-ds-modal__head' }, [el('h2', { id: 'pr-ss-pj', text: 'Paste JSON-LD' }), el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--ghost', text: 'Close', onclick: close })]),
+			el('p', { class: 'pr-ds-help', text: 'Paste a JSON-LD snippet. Its type and properties replace the ones in this template: values become fixed values, nested objects stay nested, arrays become lists and { "@id": … } becomes a link. You can then swap any fixed value for an automatic one.' }),
+			ta, msg, pick,
+			el('div', { class: 'pr-ds-btn-row' }, [el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--primary', text: 'Convert to template', onclick: function () { clear(pick); run(); } })])]));
+		modal.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); } });
+		document.body.appendChild(modal); ta.focus();
 	}
 
 	function revisions() {
@@ -551,16 +636,16 @@
 
 	/* ---------- preview ---------- */
 	function sampleSelect(onChange) {
-		var sel = el('select', { 'aria-label': 'Sample page' });
+		var sel = el('select', { 'aria-label': 'Preview with', 'data-pr-ss-sample': '1' });
 		function fill() { clear(sel); S.samples.forEach(function (s, i) { sel.appendChild(el('option', { value: String(i), text: s.label, selected: S.sample && s.kind === S.sample.kind && s.id === S.sample.id })); }); }
-		fill();
-		sel.addEventListener('change', function () { S.sample = S.samples[parseInt(sel.value, 10)]; onChange(); });
+		fill(); sel._fill = fill;
+		sel.addEventListener('change', function () { S.sample = S.samples[parseInt(sel.value, 10)]; S.samplePicked = true; onChange(); });
 		return sel;
 	}
 	function previewPanel() {
 		var box = el('div', { class: 'pr-ds-card pr-ss-pv', id: 'pr-ss-pv' });
 		box.appendChild(el('div', { class: 'pr-ds-card__head' }, [el('h2', { class: 'pr-ds-card__title', text: '5. Preview & validate' }), el('span', { id: 'pr-ss-pv-status', class: 'pr-ds-help', role: 'status', 'aria-live': 'polite' })]));
-		box.appendChild(field('Sample page', sampleSelect(function () { schedulePreview(0); })));
+		box.appendChild(field('Preview with', sampleSelect(function () { schedulePreview(0); }), 'One of your own pages. The preview shows the real structured data for it, with its current title and details.'));
 		box.appendChild(el('p', { class: 'pr-ds-help', text: T.previewNote }));
 		var seg = el('div', { class: 'pr-ds-seg', role: 'group', 'aria-label': 'Preview view' });
 		[['readable', 'Readable'], ['jsonld', 'JSON-LD'], ['graph', 'Graph'], ['checks', 'Checks'], ['google', 'Google notes'], ['trace', 'Sources']].forEach(function (o) { seg.appendChild(el('button', { type: 'button', 'aria-pressed': S.previewTab === o[0] ? 'true' : 'false', text: o[1], onclick: function (e) { S.previewTab = o[0]; Array.prototype.forEach.call(seg.children, function (b) { b.setAttribute('aria-pressed', b === e.currentTarget ? 'true' : 'false'); }); drawPreview(); } })); });
@@ -600,7 +685,7 @@
 	function drawPreview() {
 		var b = document.getElementById('pr-ss-pv-body'), d = S.preview; if (!b || !d) { return; }
 		clear(b);
-		if (!d.matches) { b.appendChild(el('div', { class: 'pr-ds-notice pr-ds-notice--warn', text: 'This sample does not match the template\'s rules. The preview applies it anyway so you can test it; on the live site it would not be printed here.' })); }
+		if (!d.matches) { b.appendChild(el('div', { class: 'pr-ds-notice pr-ds-notice--warn', text: 'The page chosen under "Preview with" is not one this template applies to. The preview uses it anyway so you can test; on the live site the template would not be printed on it.' })); }
 		if (d.skipped) { b.appendChild(el('div', { class: 'pr-ds-notice pr-ds-notice--err', text: d.skipped })); }
 		if (d.note) { b.appendChild(el('div', { class: 'pr-ds-notice pr-ds-notice--info', text: d.note })); }
 		(d.result || []).forEach(function (r) { if (r.id === S.current.id || r.id === 'preview' || (!S.current.id && r.id === '')) { b.appendChild(el('p', { class: 'pr-ds-help', text: 'Result: ' + r.result + (r.target ? ' → ' + r.target : '') + (r.result === 'woocommerce' ? ' (merged into WooCommerce\'s Product markup)' : '') })); } });
@@ -614,7 +699,7 @@
 		if (S.previewTab === 'graph') { b.appendChild(graphView(d.graph, d.result)); }
 		if (S.previewTab === 'checks') { b.appendChild(el('h3', { text: 'This template\'s entity' })); b.appendChild(issueList(d.node_issues || [])); b.appendChild(el('h3', { text: 'Whole page graph' })); b.appendChild(issueList(d.issues || [])); }
 		if (S.previewTab === 'google') { b.appendChild(eligibilityList(d.eligibility || [], d.tools)); }
-		if (S.previewTab === 'trace') { var dl = el('dl', { class: 'pr-ds-kv' }); Object.keys(d.trace || {}).forEach(function (k) { dl.appendChild(el('dt', { text: k })); dl.appendChild(el('dd', { text: d.trace[k] })); }); b.appendChild(Object.keys(d.trace || {}).length ? dl : el('p', { class: 'pr-ds-help', text: 'No property resolved for this sample.' })); }
+		if (S.previewTab === 'trace') { var dl = el('dl', { class: 'pr-ds-kv' }); Object.keys(d.trace || {}).forEach(function (k) { dl.appendChild(el('dt', { text: k })); dl.appendChild(el('dd', { text: d.trace[k] })); }); b.appendChild(Object.keys(d.trace || {}).length ? dl : el('p', { class: 'pr-ds-help', text: 'No property has a value for this page.' })); }
 	}
 
 	/* ---------- graph visualisation (SVG) ---------- */
@@ -673,7 +758,7 @@
 			}).catch(function (e) { clear(out).appendChild(el('div', { class: 'pr-ds-notice pr-ds-notice--err', text: e.message })); });
 		};
 		var sampleSel = sampleSelect(function () {});
-		box.appendChild(el('div', { class: 'pr-ds-grid pr-ds-grid--2' }, [field('Check a sample page', sampleSel), field('…or any URL on this site', url)]));
+		box.appendChild(el('div', { class: 'pr-ds-grid pr-ds-grid--2' }, [field('Check one of your pages', sampleSel), field('…or any URL on this site', url)]));
 		box.appendChild(el('div', { class: 'pr-ds-btn-row' }, [el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--primary', text: 'Run diagnostics', onclick: function () { run(url.value ? { url: url.value } : { sample: S.sample }); } })]));
 		var json = el('textarea', { rows: 5, placeholder: 'Or paste JSON-LD to validate it', 'aria-label': 'JSON-LD to validate' });
 		box.appendChild(field('Validate pasted JSON-LD', json));
@@ -687,20 +772,22 @@
 		var p = clear(panel('catalog'));
 		var q = el('input', { type: 'search', placeholder: 'Search types, groups or descriptions', 'aria-label': 'Search the type catalog' });
 		var tbody = el('tbody');
+		var every = S.catalog.types.concat((S.catalog.all || []).map(function (a) { return { type: a.type, label: human(a.type), group: 'Other Schema.org types', comment: '', parents: a.parents, google: a.google, pending: false, extra: true }; }));
 		function draw() {
 			clear(tbody); var s = q.value.toLowerCase();
-			S.catalog.types.forEach(function (t) {
+			every.forEach(function (t) {
+				if (t.extra && !s) { return; }
 				if (s && (t.type + ' ' + t.label + ' ' + t.group + ' ' + t.comment).toLowerCase().indexOf(s) < 0) { return; }
 				var g = t.google;
 				tbody.appendChild(el('tr', null, [el('td', null, [el('strong', { text: t.label }), el('div', null, [el('code', { text: t.type })])]), el('td', { text: t.group }), el('td', { class: 'pr-ds-help', text: t.parents.slice(0, 3).join(' › ') }),
-					el('td', null, [t.pending ? badge('pending', 'info') : badge('core', 'ok')]),
+					el('td', null, [t.pending ? badge('pending', 'info') : badge(t.extra ? 'Schema.org' : 'core', 'ok')]),
 					el('td', null, [g ? badge((g.via !== t.type ? 'via ' + g.via + ': ' : '') + g.feature, g.retired ? 'warn' : 'ok') : el('span', { class: 'pr-ds-help', text: 'none' })]),
 					el('td', null, [el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--sm', text: 'Create template', onclick: function () { openEditor(blankTemplate(t.type)); } })])]));
 			});
 		}
 		q.addEventListener('input', draw);
 		var ex = S.catalog.excluded || {};
-		p.appendChild(el('div', { class: 'pr-ds-card' }, [el('div', { class: 'pr-ds-card__head' }, [el('div', null, [el('h2', { class: 'pr-ds-card__title', text: S.catalog.types.length + ' Schema.org types' }), el('p', { class: 'pr-ds-card__sub', text: 'Checked against the ' + S.catalog.version + '. "Pending" types are valid but still under review by Schema.org. The Google column is documentation-based and separate from Schema.org validity.' })])]),
+		p.appendChild(el('div', { class: 'pr-ds-card' }, [el('div', { class: 'pr-ds-card__head' }, [el('div', null, [el('h2', { class: 'pr-ds-card__title', text: (S.catalog.total || S.catalog.types.length) + ' Schema.org types, ' + (S.catalog.properties || 0) + ' properties' }), el('p', { class: 'pr-ds-help', text: 'The ' + S.catalog.types.length + ' most used types are listed. Type in the search box to find any of the others.' }), el('p', { class: 'pr-ds-card__sub', text: 'Checked against the ' + S.catalog.version + '. "Pending" types are valid but still under review by Schema.org. The Google column is documentation-based and separate from Schema.org validity.' })])]),
 			Object.keys(ex).length ? el('div', { class: 'pr-ds-notice pr-ds-notice--info' }, ['Not offered because they are not Schema.org types: ', Object.keys(ex).map(function (k) { return k + ' — ' + ex[k]; }).join(' ')]) : null,
 			q, el('div', { class: 'pr-ds-table-wrap' }, [el('table', { class: 'pr-ds-table' }, [el('thead', null, [el('tr', null, ['Type', 'Group', 'Parents', 'Status', 'Google Search feature', ''].map(function (h) { return el('th', { scope: 'col', text: h }); }))]), tbody])])]));
 		draw();
@@ -729,6 +816,14 @@
 			el('p', null, [el('label', { class: 'pr-ds-switch' }, [en, el('span', { class: 'pr-ds-switch__track' }), 'Print enabled templates on the site'])]),
 			el('p', null, [el('label', { class: 'pr-ds-switch' }, [orph, el('span', { class: 'pr-ds-switch__track' }), 'Connect stand-alone entities to their page (adds a stable @id and an isPartOf / mainEntityOfPage link)'])]),
 			el('button', { type: 'button', class: 'pr-ds-btn pr-ds-btn--primary', text: 'Save settings', onclick: function () { api('/settings', { method: 'POST', body: { enabled: en.checked, connect_orphans: orph.checked } }).then(function (s) { S.settings = s; toast('Settings saved'); }); } })]));
+		var up = S.catalog.update, vstatus = el('p', { class: 'pr-ds-help', role: 'status', 'aria-live': 'polite', text: up ? 'Last checked ' + up.fetched + ': ' + up.classes + ' new type(s) and ' + up.props + ' new propert' + (up.props === 1 ? 'y' : 'ies') + ' added to the bundled vocabulary.' : 'Not checked yet. The bundled vocabulary is used.' });
+		var vbtn = el('button', { type: 'button', class: 'pr-ds-btn', text: 'Check schema.org for new types', onclick: function () {
+			vbtn.disabled = true; vstatus.textContent = 'Downloading the current Schema.org release…';
+			api('/vocabulary/refresh', { method: 'POST' }).then(function (r) { vstatus.textContent = 'Checked ' + r.fetched + ': ' + r.classes + ' new type(s) and ' + r.props + ' new propert' + (r.props === 1 ? 'y' : 'ies') + ' added.'; S.typeCache = {}; return api('/catalog').then(function (c) { S.catalog = c; S.catalog.byType = {}; c.types.forEach(function (t) { S.catalog.byType[t.type] = t; }); }); }).catch(function (e) { vstatus.textContent = e.message; }).then(function () { vbtn.disabled = false; });
+		} });
+		p.appendChild(el('div', { class: 'pr-ds-card' }, [el('h2', { class: 'pr-ds-card__title', text: 'Schema.org vocabulary' }),
+			el('p', { class: 'pr-ds-card__sub', text: 'PublishRank ships with every Schema.org type and property: ' + (S.catalog.total || S.catalog.types.length) + ' types and ' + (S.catalog.properties || 0) + ' properties (' + S.catalog.version + '). When Schema.org publishes new ones, this button adds them without a plugin update. It contacts schema.org once, only when you press it.' }),
+			vbtn, vstatus]));
 	}
 
 	/* ---------- boot ---------- */

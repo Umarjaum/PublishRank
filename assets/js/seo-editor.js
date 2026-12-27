@@ -361,6 +361,7 @@
 			{ id: 'media', title: __('Images in this item', 'publishrank'), essential: true, render: function () { return el(MediaPanel); } }
 		] },
 		{ name: 'insights', title: __('Insights', 'publishrank'), panels: [
+			{ id: 'coach', title: __('Smart Coach', 'publishrank'), essential: true, parts: [{ box: 'publishrank-smart-coach' }], empty: __('The Smart Coach is switched off or not available for this content type.', 'publishrank') },
 			{ id: 'intel', title: __('Article Intelligence', 'publishrank'), essential: true, parts: [{ box: 'publishrank_article_intelligence' }], empty: __('Article Intelligence is switched off or not available for this content type.', 'publishrank') },
 			{ id: 'links', title: __('Internal linking', 'publishrank'), render: function () { return el(LinksPanel); } },
 			{ id: 'diagnostics', title: __('Indexing diagnostics', 'publishrank'), essential: true, parts: [{ box: OV, sel: '[data-publishrank-resolved-summary]' }], render: function () { return el(Diagnostics); } }
@@ -815,7 +816,7 @@
 		if (prefs.rememberSection && prefs.panelsOpen && prefs.panelsOpen.hasOwnProperty(p.id)) { return !!prefs.panelsOpen[p.id]; }
 		if (prefs.expand === 'all') { return true; }
 		if (prefs.expand === 'none') { return p.id === 'overview'; }
-		return !!p.essential && (p.id === 'overview' || p.id === 'meta' || p.id === 'social-preview' || p.id === 'social' || p.id === 'schema-studio' || p.id === 'robots' || p.id === 'intel' || p.id === 'media');
+		return !!p.essential && (p.id === 'overview' || p.id === 'meta' || p.id === 'social-preview' || p.id === 'social' || p.id === 'schema-studio' || p.id === 'robots' || p.id === 'intel' || p.id === 'coach' || p.id === 'media');
 	}
 	function Group(props) {
 		var p = props.panel, prefs = props.prefs;
