@@ -60,7 +60,7 @@ PublishRank does not guarantee rankings, crawling, indexing, traffic, or inclusi
 10. Sitemap Hub: your sitemap address, coverage and submission links.
 11. New in 3.2.0: Smart Coach in the Classic Editor — what searchers want, a headline check and next steps most important first. It runs on your own site; no text is sent anywhere.
 12. New in 3.2.0: the 12-step Setup Wizard, step 4 (site type). Recommended settings are applied only if you tick the box, and every step can be skipped and revisited.
-13. New in 3.2.0: every PublishRank screen fits a phone — Schema Studio templates at 390 pixels wide, with no sideways scrolling.
+13. New in 3.2.0: the Setup Wizard in Arabic (right-to-left), with the full PublishRank menu mirrored — the wizard, dashboard and settings work in 14 languages, and Schema.org type names stay untranslated so search engines still read them.
 14. Site Navigation and the Setup Wizard in Urdu and Arabic (right-to-left): your own names for pages, 14 languages, and Schema.org type names left untranslated so search engines still read them.
 
 == Source code ==
