@@ -1,4 +1,10 @@
-# PublishRank 3.1.0 — release status
+# PublishRank 3.2.0 — release status
+
+3.2.0 fixes "Sample" replacing custom names in Site Navigation and Article schema, rebuilds Site Navigation, extends Schema Studio (Simple and Advanced modes, 75 templates, every Schema.org type), adds the Smart Coach in both editors, automatic year updates, a 12-step Setup Wizard, how-to hints, starter translations for 14 locales and fixes for the hidden sign-in address.
+
+What was implemented, tested and not verified: `docs/release-3.2.0/README.md`.
+
+## Previous release: 3.1.0
 
 3.1.0 fixes invisible button labels on the dashboard, adds the Action Centre (Query Intelligence, Click Rescue, Content Decay, Topic Clusters, Site Audit, Issue Resolution Centre) and a Deep content analysis panel in both editors. It is a partial delivery of the 3.1 plan: Schema Studio 2.0, Search Appearance, Image Optimization 2.0, AI Visibility 2.0, Newsroom 2.0, WooCommerce 2.0, Local SEO 2.0, Sitemap and Analytics Intelligence 2.0 are not included. Upgrading keeps every setting and saved value; titles, descriptions, canonicals, robots output, sitemaps and JSON-LD are not changed.
 

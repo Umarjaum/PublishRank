@@ -328,3 +328,20 @@
 		}
 	})();
 })();
+
+/* 3.2 Security step: the private address fields only matter while "Move my sign-in page" is on. */
+(function () {
+	'use strict';
+	var sw = document.getElementById('prw_publishrank_login_hide');
+	if (!sw) { return; }
+	function sync() {
+		['prw_publishrank_login_slug', 'prw_publishrank_login_redirect'].forEach(function (id) {
+			var input = document.getElementById(id); if (!input) { return; }
+			var field = input.closest('.prw-field'); if (field) { field.classList.toggle('is-off', !sw.checked); }
+			input.readOnly = !sw.checked;
+			if (sw.checked) { input.removeAttribute('aria-disabled'); } else { input.setAttribute('aria-disabled', 'true'); }
+		});
+		var note = document.querySelector('[data-prw-loginurl]'); if (note) { note.hidden = !sw.checked; }
+	}
+	sw.addEventListener('change', sync); sync();
+})();

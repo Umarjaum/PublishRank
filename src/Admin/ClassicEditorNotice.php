@@ -56,12 +56,18 @@ final class ClassicEditorNotice {
 		$fallback = wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACTION ), self::ACTION );
 		?>
 		<div class="notice notice-info is-dismissible publishrank-classic-notice" data-action="<?php echo esc_attr( self::ACTION ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( self::ACTION ) ); ?>">
+			<style>.publishrank-classic-notice__list{margin:4px 0 8px 18px;list-style:disc}.publishrank-classic-notice__list li{margin:2px 0}.rtl .publishrank-classic-notice__list{margin:4px 18px 8px 0}</style>
 			<p><strong><?php esc_html_e( 'Recommended for publishers: Classic Editor', 'publishrank' ); ?></strong></p>
-			<p><?php esc_html_e( 'PublishRank recommends Classic Editor for a focused, traditional writing workflow. It provides a familiar editing experience for publishers and editorial teams.', 'publishrank' ); ?></p>
-			<p><?php esc_html_e( 'You can continue using Gutenberg if you prefer.', 'publishrank' ); ?></p>
+			<p><?php esc_html_e( 'If you prefer a traditional writing screen, the free Classic Editor plugin from the WordPress team gives you one text box with a toolbar, like a word processor. PublishRank works fully with it.', 'publishrank' ); ?></p>
+			<ul class="publishrank-classic-notice__list">
+				<li><?php esc_html_e( 'Everything in one place: the SEO score, search preview, keyphrase checks, schema and social boxes sit under the text, with no side panels to open.', 'publishrank' ); ?></li>
+				<li><?php esc_html_e( 'Faster on long articles and on slower computers, and familiar to editorial teams who write in Word or Google Docs.', 'publishrank' ); ?></li>
+				<li><?php esc_html_e( 'Compatible with older themes and plugins that add their own boxes to the editing screen.', 'publishrank' ); ?></li>
+			</ul>
+			<p><?php esc_html_e( 'This is only a suggestion. Nothing is installed or switched for you, the block editor (Gutenberg) keeps working with PublishRank exactly as before, and with Classic Editor installed each author can still choose either editor.', 'publishrank' ); ?></p>
 			<p>
-				<a class="button button-primary" href="<?php echo esc_url( $install ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View Classic Editor on WordPress.org', 'publishrank' ); ?></a>
-				<a class="button publishrank-classic-notice__dismiss" href="<?php echo esc_url( $fallback ); ?>"><?php esc_html_e( 'No thanks, keep Gutenberg', 'publishrank' ); ?></a>
+				<a class="button button-primary" href="<?php echo esc_url( $install ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( current_user_can( 'install_plugins' ) && ! is_multisite() ? __( 'See Classic Editor details', 'publishrank' ) : __( 'View Classic Editor on WordPress.org', 'publishrank' ) ); ?></a>
+				<a class="button publishrank-classic-notice__dismiss" href="<?php echo esc_url( $fallback ); ?>"><?php esc_html_e( 'No thanks, keep the block editor', 'publishrank' ); ?></a>
 			</p>
 		</div>
 		<script>

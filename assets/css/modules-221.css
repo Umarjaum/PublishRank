@@ -59,3 +59,74 @@
 .pr21-serp-desc{font-size:13.5px;color:#4d5156;line-height:1.5}
 .pr21-serp-rich{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:#4d5156}
 .pr21-serp-rich span+span::before{content:"·";margin-right:10px}
+
+/* ---- 3.2 Site Navigation builder ---- */
+.prnav-group{margin-bottom:var(--pr21-gap)}
+.prnav-group.is-removed{opacity:.55}
+.prnav-group__head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}
+.prnav-field{display:flex;flex-direction:column;gap:4px;min-width:0;font-weight:600;font-size:13px}
+.prnav-field--grow{flex:1 1 220px}
+.prnav-field input,.prnav-field select{font-weight:400;max-width:100%;width:100%}
+.prnav-count{align-self:center;margin-inline-start:auto}
+.prnav-count.is-bad{background:var(--pr-coral-soft,#FFE8F0);color:var(--pr-coral,#D6336C)}
+.prnav-cols-head,.prnav-row{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,.9fr) auto;gap:10px;align-items:start}
+.prnav-cols-head{padding:0 10px 6px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--pr-muted,#5F5B7A);font-weight:600}
+.prnav-cols-head[hidden]{display:none}
+.prnav-list{list-style:none;margin:0;padding:0}
+.prnav-row{margin:0 0 8px;padding:10px;border:1px solid var(--pr-border,#E2DFF2);border-radius:10px;background:var(--pr-surface,#fff);margin-inline-start:calc(var(--prnav-depth,0) * 28px);position:relative}
+.prnav-row[data-depth="1"],.prnav-row[data-depth="2"]{border-inline-start:3px solid var(--pr-primary,#5B3DF5)}
+.prnav-row.is-dragging{opacity:.5;border-style:dashed}
+.prnav-row.has-error{border-color:var(--pr-coral,#D6336C);background:var(--pr-coral-soft,#FFF4F7)}
+.prnav-handle{display:flex;align-items:center;justify-content:center;width:28px;height:32px;color:var(--pr-muted,#5F5B7A);cursor:grab;border-radius:6px}
+.prnav-handle:hover{background:var(--pr-canvas,#F4F3FB);color:var(--pr-ink,#1B1830)}
+.prnav-cell{min-width:0}
+.prnav-cell input[type=text],.prnav-cell input[type=url],.prnav-cell select{width:100%;max-width:100%;min-height:32px;box-sizing:border-box}
+.prnav-cell--target code{word-break:break-all}
+.prnav-hint{display:block;margin-top:3px;color:var(--pr-muted,#5F5B7A);overflow-wrap:anywhere}
+.prnav-row-error,.prnav-add-error{display:block;margin-top:4px;color:var(--pr-coral,#B4235A);font-weight:600}
+.prnav-row-error[hidden],.prnav-add-error[hidden]{display:none}
+.prnav-cell--move{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:150px}
+.prnav-cell--move .button{min-width:30px;min-height:30px;padding:0 6px;line-height:28px}
+.prnav-health{margin-top:4px}
+.prnav-health summary{cursor:pointer;list-style:none;display:inline-block}
+.prnav-health summary::-webkit-details-marker{display:none}
+.prnav-add{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.prnav-add__box{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px;border:1px dashed var(--pr-border-strong,#C9C4E6);border-radius:10px;background:var(--pr-canvas,#F4F3FB)}
+.prnav-add__box strong{flex:1 0 100%}
+.prnav-add__box select,.prnav-add__box input{flex:1 1 140px;min-width:0;max-width:100%}
+.prnav-remove-group{margin-top:12px;color:var(--pr-muted,#5F5B7A)}
+.prnav-menu-list{margin:8px 0;padding:0;list-style:none}
+.prnav-menu-list li{margin:0 0 6px;padding:8px 10px;border:1px solid var(--pr-border,#E2DFF2);border-radius:8px;margin-inline-start:calc(var(--prnav-depth,0) * 24px);overflow-wrap:anywhere}
+.prnav-menu-list li.is-out,.prnav-outline li.is-out{color:var(--pr-muted,#5F5B7A)}
+.prnav-outline{margin:8px 0 10px;font-size:13px}
+.prnav-outline strong{display:block;margin-top:6px}
+.prnav-outline ul{margin:4px 0 0;padding:0;list-style:none}
+.prnav-outline li{margin:2px 0;padding-inline-start:calc(14px + var(--prnav-depth,0) * 16px);position:relative;overflow-wrap:anywhere}
+.prnav-outline li::before{content:"›";position:absolute;inset-inline-start:calc(var(--prnav-depth,0) * 16px);color:var(--pr-primary,#5B3DF5)}
+.prnav #prnav-errors{margin:8px 0;padding:8px 12px}
+.prnav #prnav-errors[hidden],.prnav #prnav-preview[hidden]{display:none}
+@media (max-width:782px){
+	.prnav-cols-head{display:none}
+	.prnav-row{grid-template-columns:28px minmax(0,1fr);margin-inline-start:calc(var(--prnav-depth,0) * 14px)}
+	.prnav-row .prnav-cell{grid-column:2}
+	.prnav-cell--move{max-width:none;justify-content:flex-start}
+	.prnav-cell--move .button{min-width:40px;min-height:40px}
+	.prnav-cell input[type=text],.prnav-cell input[type=url],.prnav-cell select{min-height:40px;font-size:16px}
+	.prnav-count{margin-inline-start:0}
+}
+
+/* 3.2: Site Navigation rows follow the width of their own column, not the screen, so they stay readable on laptops
+   where the WordPress menu and the PublishRank menu take part of the width. */
+.prnav-group{container-type:inline-size}
+@container (max-width:640px){
+	.prnav-cols-head{display:none}
+	.prnav-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}
+	.prnav-row .prnav-cell--label{grid-column:2 / -1}
+	.prnav-row .prnav-cell--target{grid-column:2}
+	.prnav-row .prnav-cell--role{grid-column:3}
+	.prnav-row .prnav-cell--move{grid-column:2 / -1;max-width:none;justify-content:flex-start}
+}
+@container (max-width:380px){
+	.prnav-row{grid-template-columns:28px minmax(0,1fr)}
+	.prnav-row .prnav-cell{grid-column:2}
+}

@@ -150,7 +150,11 @@ final class LoginAddress {
 	/** Work out what this request is, using only the URL. */
 	private static function classify() {
 		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parsed below.
-		$path = rawurldecode( (string) wp_parse_url( $uri, PHP_URL_PATH ) );
+		// 3.2: "//wp-login.php" is read by wp_parse_url() as a host name with no path, while web servers merge
+		// the slashes and run wp-login.php. Read the path ourselves so such addresses cannot slip through.
+		$raw  = (string) preg_replace( '/[?#].*$/s', '', $uri );
+		$raw  = preg_match( '#^https?://[^/]*#i', $raw ) ? (string) preg_replace( '#^https?://[^/]*#i', '', $raw ) : $raw;
+		$path = self::normalize_path( rawurldecode( $raw ) );
 		$base = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 		$base = '/' === $base ? '' : untrailingslashit( $base );
 		$rel  = $path;
@@ -183,7 +187,40 @@ final class LoginAddress {
 				return;
 			}
 			self::$block = 'signed_out';
+			return;
 		}
+		// 3.2: whatever the address looked like (extra path after the file name, odd encodings, a server
+		// alias), the file PHP is actually running decides. This closes every spelling of the old addresses.
+		$script = strtolower( basename( str_replace( '\\', '/', isset( $_SERVER['SCRIPT_FILENAME'] ) ? (string) wp_unslash( $_SERVER['SCRIPT_FILENAME'] ) : ( isset( $_SERVER['SCRIPT_NAME'] ) ? (string) wp_unslash( $_SERVER['SCRIPT_NAME'] ) : '' ) ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared with fixed names only.
+		if ( 'wp-login.php' === $script ) {
+			$action      = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			self::$block = 'postpass' !== $action ? 'always' : '';
+			return;
+		}
+		if ( ! is_multisite() && in_array( $script, array( 'wp-signup.php', 'wp-activate.php' ), true ) ) {
+			self::$block = 'always';
+			return;
+		}
+		if ( is_admin() && ! in_array( $script, array( 'admin-ajax.php', 'admin-post.php', 'load-styles.php', 'load-scripts.php' ), true ) ) {
+			self::$block = 'signed_out';
+		}
+	}
+
+	/** Merge repeated slashes and resolve "." and ".." the way a web server does before it picks a file. */
+	public static function normalize_path( $path ) {
+		$path = str_replace( '\\', '/', (string) $path );
+		$out  = array();
+		foreach ( explode( '/', $path ) as $seg ) {
+			if ( '' === $seg || '.' === $seg ) {
+				continue;
+			}
+			if ( '..' === $seg ) {
+				array_pop( $out );
+				continue;
+			}
+			$out[] = $seg;
+		}
+		return '/' . implode( '/', $out ) . ( '/' === substr( $path, -1 ) && $out ? '/' : '' );
 	}
 
 	/** Serve or block once WordPress and the current user are fully loaded. */
@@ -239,7 +276,11 @@ final class LoginAddress {
 		if ( $wp_query instanceof \WP_Query ) {
 			$wp_query->set_404();
 		}
-		$template = function_exists( 'get_404_template' ) ? get_404_template() : '';
+		// 3.2: the customizer is refused on setup_theme, before the theme's functions.php has run. Including the
+		// theme's 404 template that early ends in a fatal error with most classic themes (Astra, GeneratePress,
+		// Twenty Twenty-One ...), so a plain page is sent until the theme is fully loaded.
+		$theme_ready = did_action( 'after_setup_theme' ) && did_action( 'init' );
+		$template    = $theme_ready && function_exists( 'get_404_template' ) ? get_404_template() : '';
 		if ( is_admin() ) {
 			// A theme template rendered for a hidden /wp-admin/ address runs wp_head() in admin context, where core only unhooks
 			// the deprecated print_emoji_styles() from admin_print_styles. Unhook the front-end copy too (avoids a PHP deprecation notice).
@@ -248,7 +289,8 @@ final class LoginAddress {
 		if ( $template && is_readable( $template ) ) {
 			include $template;
 		} else {
-			echo '<!doctype html><html><head><meta charset="utf-8"><title>' . esc_html__( 'Page not found', 'publishrank' ) . '</title><meta name="robots" content="noindex"></head><body><h1>' . esc_html__( 'Page not found', 'publishrank' ) . '</h1></body></html>';
+			$title = $theme_ready ? __( 'Page not found', 'publishrank' ) : 'Page not found'; // Translations must not load before init.
+			echo '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . esc_html( $title ) . '</title><meta name="robots" content="noindex"></head><body style="font-family:system-ui,sans-serif;margin:12vh auto;max-width:36rem;padding:0 1.25rem;text-align:center"><h1>' . esc_html( $title ) . '</h1><p><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) . '</a></p></body></html>';
 		}
 		exit;
 	}

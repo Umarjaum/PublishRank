@@ -88,7 +88,7 @@ final class Output {
 				self::$report[]  = $entry;
 				continue;
 			}
-			$graph           = self::place( $graph, $built['node'], $tpl, $ctx, $entry );
+			$graph           = self::place( $graph, $built['node'], $tpl, $ctx, $entry, isset( $built['explicit'] ) ? $built['explicit'] : array() );
 			self::$report[]  = $entry;
 			if ( 'added' === $entry['result'] && ! empty( $tpl['replace_article'] ) && ! empty( $tpl['main_entity'] ) ) {
 				$graph = self::drop_builtin_article( $graph, $ctx, $entry['target'] );
@@ -165,7 +165,7 @@ final class Output {
 		return -1;
 	}
 
-	private static function place( array $graph, array $node, array $tpl, Context $ctx, array &$entry ) {
+	private static function place( array $graph, array $node, array $tpl, Context $ctx, array &$entry, array $explicit = array() ) {
 		$index = 'add' === $tpl['mode'] ? -1 : self::target_index( $graph, $tpl['type'], $ctx );
 		if ( $index >= 0 ) {
 			$existing = $graph[ $index ];
@@ -173,7 +173,15 @@ final class Output {
 			if ( 'replace' === $tpl['mode'] ) {
 				$graph[ $index ] = array_merge( $existing, $node );
 			} else {
+				// "Merge" fills gaps with automatic values. A value the user typed (a fixed value in the
+				// template or a per-item override) always wins: before 3.2 it was silently dropped whenever
+				// PublishRank already printed that property, so a customised headline or name never appeared.
 				$graph[ $index ] = $existing + $node;
+				foreach ( $explicit as $name ) {
+					if ( isset( $node[ $name ] ) ) {
+						$graph[ $index ][ $name ] = $node[ $name ];
+					}
+				}
 			}
 			$entry['result'] = 'replace' === $tpl['mode'] ? 'replaced' : 'merged';
 			$entry['target'] = (string) ( $existing['@id'] ?? '' );
@@ -272,7 +280,13 @@ final class Output {
 			}
 			$node = $built['node'];
 			unset( $node['@type'] );
-			$markup = 'replace' === $tpl['mode'] ? array_merge( $markup, $node ) : $markup + $node;
+			$merged = 'replace' === $tpl['mode'] ? array_merge( $markup, $node ) : $markup + $node;
+			foreach ( isset( $built['explicit'] ) ? $built['explicit'] : array() as $name ) {
+				if ( isset( $node[ $name ] ) ) {
+					$merged[ $name ] = $node[ $name ];
+				}
+			}
+			$markup = $merged;
 		}
 		return $markup;
 	}

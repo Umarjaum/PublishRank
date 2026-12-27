@@ -4,30 +4,64 @@ Tags: seo, sitemap, schema, news, redirects
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.1.1
+Stable tag: 3.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: publishrank
 
-WordPress SEO plugin for metadata, XML sitemaps, schema markup, Local SEO, WooCommerce SEO, redirects and publisher tools.
+SEO tools for news publishers: News SEO, sitemaps, schema, metadata, redirects, and technical controls.
 
 == Description ==
 
-PublishRank is a free, open-source WordPress SEO plugin that helps businesses, online stores, service providers, bloggers and publishers manage search appearance and technical SEO from WordPress. Set SEO titles and meta descriptions, canonical URLs and robots directives; create XML and Google News sitemaps; manage structured data, redirects and Local SEO; and review content with practical editorial tools. WooCommerce SEO features support product visibility, while optional newsroom workflows help publishing teams coordinate their work.
+PublishRank 3.2.0 adds the Smart Coach, a rebuilt Site Navigation, Schema Studio with 75 templates and every Schema.org type, a 12-step Setup Wizard and automatic year updates. PublishRank 3.0.0 brought the 2027 look, realigned navigation, phone-safe breadcrumbs, an upgraded FAQ block and Table of contents and Key takeaways blocks. PublishRank 2.26.2 added Edit SEO permission checks, a unified Classic Editor dock, a Media tab with image licence fields, expanded search and social preview simulations, and a new REST API for SEO, analysis, head output, schema and sitemaps. It also limits analytics collection and protects public REST data. Back up first and review settings on a staging copy before updating a busy production site.
 
-Use PublishRank to organize essential WordPress SEO controls in one place, from on-page metadata and social previews to sitemap diagnostics and site maintenance. Features are configurable; review your theme and other plugins to avoid duplicate metadata or structured data. PublishRank does not guarantee rankings, indexing, traffic or inclusion in Google News.
+PublishRank is a free, open-source WordPress SEO plugin for businesses, stores, service providers, bloggers, creators, news publishers, newspapers, magazines and editorial teams. It brings technical SEO, Local SEO, WooCommerce SEO, site maintenance and optional newsroom workflows together. Compare the feature set with your current setup before switching; features and workflows are not identical across plugins.
+
+Requires WordPress 6.3+ and PHP 7.4+; tested up to WordPress 7.1. The 2.26.2 report records a WordPress 7.1.5, PHP 8.3 and SQLite test environment. WordPress 6.3 and PHP 7.4 were not runtime-tested in that report; PHP 7.4 received static compatibility scanning only.
+
+Copyright and project rights: Muhammad Umar Jabbar.
+
+Features include:
+
+* Features screen (formerly SEO Modules) with instant on/off toggle cards for sitemaps, schema, social metadata, the live SEO score, internal links, breadcrumbs, redirects, the 404 monitor, robots.txt, llms.txt and IndexNow.
+* Floating SEO Analysis panel in the editor with a live score ring out of 100, passed checks and items to improve, plus side-by-side Google, Facebook/LinkedIn and X previews.
+* SEO titles, descriptions, canonicals, robots directives, Open Graph and X/Twitter metadata.
+* Connected JSON-LD schema for organizations, people, webpages, articles, breadcrumbs and supported media/content types.
+* XML sitemaps for posts, pages, taxonomies, authors, images and videos, including a Google News sitemap.
+* Redirect management and a privacy-conscious local 404 monitor with normalized paths, grouped browser/mobile/crawler hits, referrer paths without query strings, noise suppression for assets and infrastructure probes, throttled and locked bounded writes, 90-day retention, searchable/sortable review, clearable logs, and same-site redirect creation.
+* Per-article author schema overrides for author name, job title and image, plus selectable Article, NewsArticle and BlogPosting types.
+* Migration & Portability workspace for Yoast SEO, Rank Math, All in One SEO, SEOPress and The SEO Framework, with preflight scans, safe merge/overwrite imports, preserved source metadata and normalized JSON exports.
+* Global and per-content robots directives, including index/noindex and follow/nofollow controls, plus configurable robots.txt rules.
+* Robots.txt controls, hreflang support and breadcrumbs.
+* IndexNow notifications and manual URL submission (optional; sends eligible public URLs to the IndexNow service when enabled).
+* Configurable llms.txt and optional llms-full.txt resources, with a public paginated schema-discovery endpoint linked from llms.txt.
+* Editorial SEO analysis, internal-link recommendations, sitemap diagnostics and WP-CLI commands.
+* Publisher Toolkit with permission-aware bulk SEO metadata editing, role-based access for the toolkit, and optional image alt-text assistance that preserves existing descriptions.
+* **Access Shield** — PublishRank's own security module: custom sign-in address with protection of the default login routes, brute-force lockouts, two-factor authentication, CAPTCHA, IP and country rules, session limits, a security log, emergency recovery (`wp publishrank shield disable`) and live verification with signed reports.
+* **Traffic Guard** — monitor or enforce mode, protection levels, a rule builder with conditions, priorities and test mode, temporary blocks that expire, rate limiting, bot classification with DNS-verified search crawlers, country allow/block lists, an event log with search, filters, export and false-positive reporting, and a rule tester.
+* **FAQ block and FAQ collections** — an accessible accordion or list with layouts, icons, colours, spacing, style presets, drag-and-drop ordering, bulk editing, templates, search and expand/collapse controls; reusable collections with categories, duplication and JSON import/export. FAQPage structured data uses exactly the questions shown on the page, once per page.
+* **SEO Inspector** — preview any page of your site as a search result and a social card, check titles, descriptions, canonicals, robots and headings, and validate every JSON-LD entity against documented required and recommended properties. Also checks pasted JSON-LD or HTML.
+* **Source Directory** — your newsroom's own list of cited sources with editorial classifications, priorities, notes, usage counts and import/export, plus an editor panel that suggests listed sources, flags unlisted links and warns about sources you marked "Use with caution" or "Do not cite". It never marks a source as verified and never edits content on its own.
+* Always-on technical source provenance markers in page source; they do not add a promotional link or visible footer credit.
+
+PublishRank does not guarantee rankings, crawling, indexing, traffic, or inclusion in Google News. IndexNow is not supported by Google.
 
 == Screenshots ==
-1. The PublishRank dashboard: SEO, sitemap, schema and security status with real site data.
+
+1. The PublishRank dashboard in the current design: SEO, sitemap, schema and security status with real site data.
 2. Live search snippet preview in the post editor, updated from unsaved edits, with Desktop and Mobile views.
 3. Social sharing previews for Google, Facebook/LinkedIn and X built from the values PublishRank outputs.
-4. Schema Studio template editor with conditions and a live JSON-LD preview of a real sample page.
+4. Schema Studio on a phone: ready-made templates in Simple and Advanced modes, with a live JSON-LD preview of a real page.
 5. Local SEO: business type, address, opening hours, services and multiple locations.
 6. Access Shield sign-in page designer with a live desktop and mobile preview.
 7. Traffic Guard in monitoring mode, with rules, countries and an activity timeline.
 8. Traffic Analytics overview with visitors, page views, sources and countries.
 9. WooCommerce SEO product preview: search snippet, score and Product structured data.
 10. Sitemap Hub: your sitemap address, coverage and submission links.
+11. New in 3.2.0: Smart Coach in the Classic Editor — what searchers want, a headline check and next steps most important first. It runs on your own site; no text is sent anywhere.
+12. New in 3.2.0: the 12-step Setup Wizard, step 4 (site type). Recommended settings are applied only if you tick the box, and every step can be skipped and revisited.
+13. New in 3.2.0: every PublishRank screen fits a phone — Schema Studio templates at 390 pixels wide, with no sideways scrolling.
+14. Site Navigation and the Setup Wizard in Urdu and Arabic (right-to-left): your own names for pages, 14 languages, and Schema.org type names left untranslated so search engines still read them.
 
 == Source code ==
 PublishRank includes reviewable PHP, JavaScript and CSS source. The maintained source repository is [github.com/Umarjaum/PublishRank](https://github.com/Umarjaum/PublishRank). First-party runtime assets in `assets/` are shipped unminified and human-readable; they are the source (there is no separate copy). Font Awesome Free 7.3.1 is bundled locally under `assets/vendor/fontawesome-free-7.3.1/` with its upstream license. There is no build step or third-party asset CDN request.
@@ -148,7 +182,25 @@ PublishRank is provided under the GPLv2-or-later license. The plugin does not gu
 
 Other website links in the administration interface (including the Schema.org vocabulary and links to provider documentation) are ordinary references, not background API integrations. PublishRank's source-provenance markers are technical metadata only; the plugin does not insert a visible footer credit or promotional link.
 
+= Schema.org vocabulary check (optional, on request) =
+
+Schema Studio includes the Schema.org vocabulary in the plugin. When an administrator presses "Check schema.org for new types" in Schema Studio settings, PublishRank downloads the current vocabulary file from https://schema.org/version/latest/schemaorg-current-https.jsonld to find types added since this release. No site or visitor data is sent; the request is made only when that button is pressed. Schema.org terms: https://schema.org/docs/terms.html
+
 == Changelog ==
+
+= 3.2.0 =
+* **Fixed: custom names in Site Navigation were replaced by "Sample".** A name you type for a page now appears in the preview and in the published structured data. Site Navigation was rebuilt: several navigation groups, custom links, drag-and-drop ordering, two levels, your own name per page, checks for duplicate and invalid addresses, the option to follow a WordPress menu (including its Navigation Labels), a live preview and an option to use the same names in breadcrumbs.
+* **Fixed: Article schema showed "Sample" instead of your headline.** A headline or name you enter in Schema Studio, or per article, now reaches the preview and the live page in Simple and Advanced mode.
+* **Schema Studio:** the two modes are now called Simple and Advanced. 75 ready-made templates in 19 categories (articles, organisations, people, products, services, events, education, health, food, media, books, software, podcasts, jobs, places, reviews and more). The type chooser lists every Schema.org type (1,016 types, 1,624 properties bundled); "Check schema.org for new types" adds types published later. Advanced mode can add any property and can import pasted JSON-LD. The preview uses a real page that matches the template instead of "Sample Page".
+* **New: Smart Coach in the editor** (block editor and Classic Editor). Tells you what a searcher most likely wants for your focus keyword and whether the article delivers it, checks the headline (length, shape, word balance), lists the next steps most important first with why and how, shows what the text is mostly about and questions readers ask. It runs on your own site: no text is sent to any service and no account or key is needed.
+* **New: automatic year.** Copyright notices and year tokens follow the current year (`%%currentyear%%`, `[publishrank_year]`, `[publishrank_copyright]`). Publication years and historical dates are never changed. Can be switched off.
+* **Setup Wizard: 12 steps** (welcome, publisher, details, site type, social, search appearance, sitemaps, schema, technical SEO, local, security, review). Real fields with validation, Back, Skip, Save & exit, and revisiting. Existing settings are only changed when you save a step; recommended settings for a site type are applied only if you tick the box. Hiding the sign-in page is now optional in the wizard.
+* **Access Shield, hidden sign-in address:** closed a way to reach the standard sign-in page with a doubled slash (`//wp-login.php`), and fixed an error page with classic themes when the hidden address was active. Tested with four themes.
+* **How-to hints:** every main screen has a short "How to use" box with one ? mark. Close it with × and it stays closed for you; the ? brings it back.
+* **Classic Editor:** the recommendation now explains the benefits and that nothing is switched for you. The Smart Coach, SEO analysis, article settings and schema controls were tested with Classic Editor active.
+* **Languages:** the translation template was regenerated (8,379 texts). Starter translations of the menu, the Setup Wizard steps, common buttons and the Smart Coach headings for Arabic, Persian, Hindi, Bengali, Chinese (Simplified), Japanese, Korean, Russian, French, German, Spanish, Portuguese (Brazil and Portugal); Urdu keeps its existing translation (about 28%). Other texts stay in English until translated. Right-to-left layout checked in Arabic and Urdu. Schema.org type and property names are never translated.
+* **Responsive:** every PublishRank screen was checked at 390, 768, 1024 and 1366 pixels; the Media Links toolbar no longer runs off the screen on laptops.
+* Existing settings, saved schema templates and public output of unchanged features are preserved. See `docs/release-3.2.0/`.
 
 = 3.1.1 =
 * **Fixed: the Action Centre was missing from the PublishRank menu.** It was only reachable from a card far down the dashboard. It now sits directly under Dashboard in the WordPress sidebar and in the PublishRank navigation, on desktop and phone.
@@ -484,6 +536,9 @@ Other website links in the administration interface (including the Schema.org vo
 * An Urdu translation of the PublishRank interface is included. Set the WordPress site language to Urdu (`ur`) or Urdu (Pakistan) (`ur_PK`) to use it; Urdu and all other RTL fields use the correct text direction.
 
 == Upgrade Notice ==
+
+= 3.2.0 =
+Fixes "Sample" replacing custom names in Site Navigation and Article schema. Adds the Smart Coach, 75 schema templates, a 12-step Setup Wizard, automatic year and starter translations. Existing settings are kept.
 
 = 3.0.0 =
 New 2027 look, realigned navigation, breadcrumbs that no longer get cut off on phones, an upgraded FAQ block and two new blocks. Settings and saved values are kept; structured data output is unchanged.

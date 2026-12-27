@@ -173,6 +173,8 @@ final class AdminAssets {
 		echo '</div><span class="rhs-header__badge">v' . esc_html( Branding::version() ) . '</span></div><hr class="wp-header-end" />';
 		do_action( 'publishrank_seo_after_admin_header', $page, $title );
 		echo '<!--/pr-header-->';
+		// 3.2: one "How to use this screen" hint per screen (one ? mark, one × to close it for good).
+		HowTo::auto( $page );
 	}
 
 	/** Store a one-time notice for the current user. */

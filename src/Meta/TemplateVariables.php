@@ -52,6 +52,10 @@ final class TemplateVariables {
 			array( 'id' => 'primary_category', 'group' => 'taxonomy', 'contexts' => $post, 'requires' => 'category', 'aliases' => array() ),
 			array( 'id' => 'date', 'group' => 'dates', 'contexts' => $post, 'requires' => '', 'aliases' => array() ),
 			array( 'id' => 'modified', 'group' => 'dates', 'contexts' => $post, 'requires' => '', 'aliases' => array() ),
+			// 3.2: values that follow the calendar, for titles such as "Best laptops in %%currentyear%%".
+			array( 'id' => 'currentyear', 'group' => 'dates', 'contexts' => $every, 'requires' => '', 'aliases' => array( 'current_year', 'year' ) ),
+			array( 'id' => 'currentmonth', 'group' => 'dates', 'contexts' => $every, 'requires' => '', 'aliases' => array( 'current_month' ) ),
+			array( 'id' => 'currentdate', 'group' => 'dates', 'contexts' => $every, 'requires' => '', 'aliases' => array( 'current_date' ) ),
 			array( 'id' => 'focus_keyword', 'group' => 'seo', 'contexts' => $post, 'requires' => '', 'aliases' => array( 'focuskw' ) ),
 		);
 	}
@@ -127,6 +131,21 @@ final class TemplateVariables {
 				'label'       => __( 'Modified date', 'publishrank' ),
 				'description' => __( 'The last-modified date, in the site date format.', 'publishrank' ),
 				'fallback'    => __( 'Empty outside posts.', 'publishrank' ),
+			),
+			'currentyear'      => array(
+				'label'       => __( 'Current year', 'publishrank' ),
+				'description' => __( 'This year, updated by itself every January. The publication date of the article is not changed.', 'publishrank' ),
+				'fallback'    => __( 'Always available.', 'publishrank' ),
+			),
+			'currentmonth'     => array(
+				'label'       => __( 'Current month', 'publishrank' ),
+				'description' => __( 'The name of this month in the site language.', 'publishrank' ),
+				'fallback'    => __( 'Always available.', 'publishrank' ),
+			),
+			'currentdate'      => array(
+				'label'       => __( 'Current date', 'publishrank' ),
+				'description' => __( 'Today\'s date, in the site date format.', 'publishrank' ),
+				'fallback'    => __( 'Always available.', 'publishrank' ),
 			),
 			'focus_keyword'    => array(
 				'label'       => __( 'Focus keyword', 'publishrank' ),

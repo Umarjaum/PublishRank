@@ -24,6 +24,7 @@ final class BoxRegistry {
 			'publishrank-seo-overrides',
 			'publishrank-live-preview',
 			'publishrank_article_intelligence',
+			'publishrank-smart-coach',
 			'publishrank-schema',
 			'publishrank-schema-studio',
 			'publishrank-schema-library',

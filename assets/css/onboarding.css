@@ -553,3 +553,13 @@ a.prw-steps__link:hover .prw-steps__dot { border-color: color-mix(in srgb, var(-
 .prw-loginurl__row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .prw-loginurl__row code{overflow-wrap:anywhere;padding:4px 8px;border-radius:8px;background:rgba(91, 61, 245,.08);color:#4d424b}
 .prw-loginurl__status{font-size:12px;color:#4d424b}
+
+/* ---- 3.2: site-type cards, 12-step track, optional sign-in step ---- */
+.prw-choices--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .prw-choices--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .prw-choices--grid, .prw-choices { grid-template-columns: minmax(0, 1fr); } }
+.prw-field.is-off { opacity: .55; }
+.prw-field.is-off input { pointer-events: none; }
+@media (max-width: 1500px) { .prw-steps__label { font-size: 10.5px; } }
+@media (max-width: 1180px) { .prw-steps__label { display: none; } .prw-steps__item.is-active .prw-steps__label { display: block; position: absolute; top: 100%; white-space: nowrap; } }
+@media (max-width: 600px) { .prw-steps { gap: 0; } .prw-steps__dot { transform: scale(.82); } }

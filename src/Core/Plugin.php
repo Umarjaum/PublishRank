@@ -138,6 +138,8 @@ final class Plugin {
 		$this->loader->register( InternalLinksModule::class, false );
 		$this->loader->register( PublisherLinkIntelligence::class, false );
 		$this->loader->register( ArticleIntelligence::class, false );
+		// 3.2: plain-language advice on top of the analysis (search intent, headline check, next steps).
+		$this->loader->register( \PublishRankSEO\SEO\SmartCoach::class, false );
 		// 3.1: Action Centre, Query Intelligence, Click Rescue, Content Decay, Topic Clusters, Site Audit, Issue Centre.
 		$this->loader->register( \PublishRankSEO\Intelligence\Module::class, false );
 				$this->loader->register( BreadcrumbEngine::class, false );
@@ -166,6 +168,7 @@ final class Plugin {
 		$this->loader->register( \PublishRankSEO\Schema\Studio\PostPanel::class, false );
 		$this->loader->register( \PublishRankSEO\MediaLinks\Module::class, false );
 		$this->loader->register( \PublishRankSEO\SEO\SiteNavigation::class, false );
+		$this->loader->register( \PublishRankSEO\Core\CurrentYear::class, false );
 		$this->loader->register( \PublishRankSEO\Integrations\WooCommerceSEO::class, false );
 		$this->loader->register( \PublishRankSEO\SEO\Language\InclusiveLanguage::class, false );
 		$this->register_cache_invalidation();
@@ -191,6 +194,7 @@ final class Plugin {
 			$this->loader->register( ImportExport::class, false );
 			$this->loader->register( SeoPortability::class, false );
 			$this->loader->register( AdminAssets::class, false );
+			$this->loader->register( \PublishRankSEO\Admin\HowTo::class, false );
 			$this->loader->register( RedirectsPage::class, false );
 			$this->loader->register( NotFoundPage::class, false );
 			$this->loader->register( RobotsPage::class, false );

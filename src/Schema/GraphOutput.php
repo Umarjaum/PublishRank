@@ -570,13 +570,10 @@ final class GraphOutput {
 		);
 		$copyright_notice = trim( sanitize_textarea_field( (string) get_option( 'publishrank_copyright', '' ) ) );
 		if ( '' !== $copyright_notice ) {
-			$uses_current_year = false !== strpos( $copyright_notice, '%current_year%' );
-			if ( $uses_current_year ) {
-				$current_year = wp_date( 'Y' );
-				$copyright_notice = str_replace( '%current_year%', $current_year, $copyright_notice );
-				$article['copyrightYear'] = (int) $current_year;
-			}
-			$article['copyrightNotice'] = $copyright_notice;
+			// 3.2: the notice shows the current year (variables and typed years), but copyrightYear stays the
+			// year the article was published. Before 3.2 a notice with %current_year% also moved copyrightYear
+			// of every old article to this year, which misdated the article.
+			$article['copyrightNotice'] = \PublishRankSEO\Core\CurrentYear::notice( $copyright_notice, (string) get_post_time( 'Y', true, $post ) );
 		}
 		$found        = \PublishRankSEO\Meta\SeoData::image_for_post( $post );
 		$story_poster = $this->is_web_story_post( $post ) ? (string) PostMeta::get( $post->ID, PostMeta::WEB_STORY_POSTER, '' ) : '';

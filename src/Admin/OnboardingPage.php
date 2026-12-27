@@ -18,7 +18,20 @@ defined( 'ABSPATH' ) || exit;
 
 final class OnboardingPage {
 	const SLUG        = 'publishrank-onboarding';
-	const TOTAL_STEPS = 9;
+	const TOTAL_STEPS = 12;
+	/* 3.2: steps by name, so adding a step never means hunting for bare numbers again. */
+	const STEP_WELCOME   = 1;
+	const STEP_PUBLISHER = 2;
+	const STEP_DETAILS   = 3;
+	const STEP_TYPE      = 4;
+	const STEP_SOCIAL    = 5;
+	const STEP_SEARCH    = 6;
+	const STEP_CONTENT   = 7;
+	const STEP_SCHEMA    = 8;
+	const STEP_TECH      = 9;
+	const STEP_LOCAL     = 10;
+	const STEP_SECURITY  = 11;
+	const STEP_READY     = 12;
 	/** Set on fresh activation; while set and setup is incomplete, PublishRank screens are locked to the wizard. */
 	const REQUIRED_OPTION = 'publishrank_setup_required';
 
@@ -53,43 +66,48 @@ final class OnboardingPage {
 	/** @return array<int, array{label:string, icon:string}> */
 	public static function steps() {
 		return array(
-			1 => array(
-				'label' => __( 'Welcome', 'publishrank' ),
-				'icon'  => 'fa-solid fa-flag',
-			),
-			2 => array(
-				'label' => __( 'Publisher', 'publishrank' ),
-				'icon'  => 'fa-solid fa-building',
-			),
-			3 => array(
-				'label' => __( 'Details', 'publishrank' ),
-				'icon'  => 'fa-solid fa-id-card',
-			),
-			4 => array(
-				'label' => __( 'Social', 'publishrank' ),
-				'icon'  => 'fa-solid fa-share-nodes',
-			),
-			5 => array(
-				'label' => __( 'Search', 'publishrank' ),
-				'icon'  => 'fa-solid fa-magnifying-glass',
-			),
-			6 => array(
-				'label' => __( 'Content', 'publishrank' ),
-				'icon'  => 'fa-solid fa-file-lines',
-			),
-			7 => array(
-				'label' => __( 'Local', 'publishrank' ),
-				'icon'  => 'fa-solid fa-location-dot',
-			),
-			8 => array(
-				'label' => __( 'Security', 'publishrank' ),
-				'icon'  => 'fa-solid fa-user-shield',
-			),
-			9 => array(
-				'label' => __( 'Ready', 'publishrank' ),
-				'icon'  => 'fa-solid fa-circle-check',
-			),
+			self::STEP_WELCOME   => array( 'label' => __( 'Welcome', 'publishrank' ), 'icon' => 'fa-solid fa-flag' ),
+			self::STEP_PUBLISHER => array( 'label' => __( 'Publisher', 'publishrank' ), 'icon' => 'fa-solid fa-building' ),
+			self::STEP_DETAILS   => array( 'label' => __( 'Details', 'publishrank' ), 'icon' => 'fa-solid fa-id-card' ),
+			self::STEP_TYPE      => array( 'label' => __( 'Site type', 'publishrank' ), 'icon' => 'fa-solid fa-shapes' ),
+			self::STEP_SOCIAL    => array( 'label' => __( 'Social', 'publishrank' ), 'icon' => 'fa-solid fa-share-nodes' ),
+			self::STEP_SEARCH    => array( 'label' => __( 'Search', 'publishrank' ), 'icon' => 'fa-solid fa-magnifying-glass' ),
+			self::STEP_CONTENT   => array( 'label' => __( 'Sitemaps', 'publishrank' ), 'icon' => 'fa-solid fa-sitemap' ),
+			self::STEP_SCHEMA    => array( 'label' => __( 'Schema', 'publishrank' ), 'icon' => 'fa-solid fa-diagram-project' ),
+			self::STEP_TECH      => array( 'label' => __( 'Technical', 'publishrank' ), 'icon' => 'fa-solid fa-gears' ),
+			self::STEP_LOCAL     => array( 'label' => __( 'Local', 'publishrank' ), 'icon' => 'fa-solid fa-location-dot' ),
+			self::STEP_SECURITY  => array( 'label' => __( 'Security', 'publishrank' ), 'icon' => 'fa-solid fa-user-shield' ),
+			self::STEP_READY     => array( 'label' => __( 'Ready', 'publishrank' ), 'icon' => 'fa-solid fa-circle-check' ),
 		);
+	}
+
+	/** Kinds of website offered on the Site type step. @return array<string,array{0:string,1:string,2:string}> id => label, description, icon */
+	public static function site_types() {
+		return array(
+			'news'      => array( __( 'News or magazine', 'publishrank' ), __( 'Newspapers, broadcasters, magazines and news blogs that publish every day.', 'publishrank' ), 'fa-newspaper' ),
+			'blog'      => array( __( 'Blog', 'publishrank' ), __( 'A personal or company blog with articles, guides and opinion.', 'publishrank' ), 'fa-pen-nib' ),
+			'business'  => array( __( 'Business or services', 'publishrank' ), __( 'A company, agency, clinic, school or local service with pages about what it offers.', 'publishrank' ), 'fa-briefcase' ),
+			'shop'      => array( __( 'Online shop', 'publishrank' ), __( 'A store that sells products, with or without WooCommerce.', 'publishrank' ), 'fa-cart-shopping' ),
+			'portfolio' => array( __( 'Portfolio or personal site', 'publishrank' ), __( 'A freelancer, artist, author or professional presenting their work.', 'publishrank' ), 'fa-user-pen' ),
+			'other'     => array( __( 'Something else', 'publishrank' ), __( 'A community, charity, directory or anything not listed. Nothing is changed for you.', 'publishrank' ), 'fa-shapes' ),
+		);
+	}
+
+	/**
+	 * Settings PublishRank recommends for a kind of website. They are applied only when the owner ticks
+	 * "apply the recommended settings" on the Site type step; choosing a type alone changes nothing.
+	 *
+	 * @return array<string,mixed> option name => value
+	 */
+	public static function site_type_defaults( $type ) {
+		$map = array(
+			'news'      => array( 'publishrank_schema_default_post_type' => 'NewsArticle', 'publishrank_seo_news_enabled' => 1, 'publishrank_seo_publisher_type' => 'NewsMediaOrganization' ),
+			'blog'      => array( 'publishrank_schema_default_post_type' => 'BlogPosting', 'publishrank_seo_news_enabled' => 0, 'publishrank_seo_publisher_type' => 'Organization' ),
+			'business'  => array( 'publishrank_schema_default_post_type' => 'Article', 'publishrank_seo_news_enabled' => 0, 'publishrank_seo_publisher_type' => 'Organization' ),
+			'shop'      => array( 'publishrank_schema_default_post_type' => 'Article', 'publishrank_seo_news_enabled' => 0, 'publishrank_seo_publisher_type' => 'Organization' ),
+			'portfolio' => array( 'publishrank_schema_default_post_type' => 'BlogPosting', 'publishrank_seo_news_enabled' => 0, 'publishrank_seo_publisher_type' => 'Organization' ),
+		);
+		return isset( $map[ $type ] ) ? $map[ $type ] : array();
 	}
 
 	/**
@@ -136,12 +154,13 @@ final class OnboardingPage {
 					'help'          => '',
 					'placeholder'   => '',
 					'default'       => '',
+					'store'         => true,
 				),
 				$extra
 			);
 		};
 		switch ( (int) $step ) {
-			case 2:
+			case self::STEP_PUBLISHER:
 				return array(
 					$f(
 						'publishrank_identity_type',
@@ -271,7 +290,7 @@ final class OnboardingPage {
 					),
 					$f( 'publishrank_timezone', 'timezone', __( 'Timezone', 'publishrank' ), array( 'default' => wp_timezone_string() ) ),
 				);
-			case 3:
+			case self::STEP_DETAILS:
 				return array(
 					$f(
 						'publishrank_identity_legal_name',
@@ -370,7 +389,6 @@ final class OnboardingPage {
 					),
 					$f( 'publishrank_schema_founding_location', 'text', __( 'Founding location', 'publishrank' ), array( 'for' => 'org' ) ),
 					$f( 'publishrank_identity_copyright_holder', 'text', __( 'Copyright holder', 'publishrank' ), array( 'for' => 'org' ) ),
-					$f( 'publishrank_copyright', 'textarea', __( 'Copyright notice', 'publishrank' ), array( 'wide' => true, 'san' => 'textarea', 'help' => __( 'Optional notice included with article structured data. Use %current_year% to keep the year current, for example: © %current_year% Your publication.', 'publishrank' ) ) ),
 					$f( 'publishrank_identity_owner_name', 'text', __( 'Owner / rights holder', 'publishrank' ), array( 'for' => 'org' ) ),
 					$f(
 						'publishrank_identity_owner_url',
@@ -445,7 +463,7 @@ final class OnboardingPage {
 						)
 					),
 				);
-			case 4:
+			case self::STEP_SOCIAL:
 				$fields = array();
 				foreach ( PublicationProfile::social_networks() as $network => $data ) {
 					$fields[] = $f(
@@ -502,7 +520,7 @@ final class OnboardingPage {
 					)
 				);
 				return $fields;
-			case 5:
+			case self::STEP_SEARCH:
 				$fields = array(
 					$f(
 						'publishrank_home_title',
@@ -537,6 +555,25 @@ final class OnboardingPage {
 						)
 					),
 				);
+				// 3.2 SEO defaults: how titles are built for every post, page and archive.
+				foreach ( array(
+					'post'    => array( __( 'Title pattern for posts', 'publishrank' ), '%%title%% %%sep%% %%sitename%% %%page%%' ),
+					'page'    => array( __( 'Title pattern for pages', 'publishrank' ), '%%title%% %%sep%% %%sitename%%' ),
+					'archive' => array( __( 'Title pattern for categories, tags and other archives', 'publishrank' ), '%%title%% %%sep%% %%sitename%%' ),
+				) as $ctx => $tpl ) {
+					$fields[] = $f(
+						'publishrank_seo_title_template_' . $ctx,
+						'text',
+						$tpl[0],
+						array(
+							'wide'        => true,
+							'san'         => 'sanitize_template',
+							'default'     => $tpl[1],
+							'placeholder' => $tpl[1],
+							'help'        => 'post' === $ctx ? __( 'Words between %% signs are filled in for you: %%title%% is the post title, %%sep%% the separator above, %%sitename%% your site name, %%currentyear%% this year. A title written for one post in the editor always wins.', 'publishrank' ) : '',
+						)
+					);
+				}
 				foreach ( array(
 					'google'    => 'Google Search Console',
 					'bing'      => 'Bing / Microsoft',
@@ -555,7 +592,7 @@ final class OnboardingPage {
 					);
 				}
 				return $fields;
-			case 6:
+			case self::STEP_CONTENT:
 				return array(
 					$f(
 						'publishrank_seo_news_enabled',
@@ -588,19 +625,100 @@ final class OnboardingPage {
 							'wide'    => true,
 						)
 					),
+					$f( 'publishrank_sitemap_pages_enabled', 'toggle', __( 'Include pages', 'publishrank' ), array( 'san' => 'bool', 'default' => 1, 'help' => __( 'About, Contact and other pages.', 'publishrank' ) ) ),
+					$f( 'publishrank_sitemap_taxonomies_enabled', 'toggle', __( 'Include categories and tags', 'publishrank' ), array( 'san' => 'bool', 'default' => 1, 'help' => __( 'Archive pages that list your posts by topic.', 'publishrank' ) ) ),
+					$f( 'publishrank_sitemap_authors_enabled', 'toggle', __( 'Include author pages', 'publishrank' ), array( 'san' => 'bool', 'default' => 1, 'help' => __( 'Switch off on a site with a single author.', 'publishrank' ) ) ),
+					$f( 'publishrank_sitemap_attachments_enabled', 'toggle', __( 'Include media attachment pages', 'publishrank' ), array( 'san' => 'bool', 'default' => 0, 'help' => __( 'Usually off: these pages hold one image each and little text.', 'publishrank' ) ) ),
 				);
-			case 8:
+			case self::STEP_TYPE:
 				return array(
+					$f(
+						'publishrank_site_type',
+						'cards',
+						__( 'What kind of website is this?', 'publishrank' ),
+						array( 'wide' => true, 'san' => 'site_type', 'default' => '', 'options' => self::site_types() )
+					),
+					$f(
+						'publishrank_site_type_apply',
+						'toggle',
+						__( 'Also apply the recommended settings for this type', 'publishrank' ),
+						array(
+							'wide'    => true,
+							'san'     => 'bool',
+							'default' => 0,
+							'store'   => false,
+							'help'    => __( 'Sets the default article schema, the News sitemap and the organization type to what suits this kind of site. Leave it off to keep every setting exactly as it is now.', 'publishrank' ),
+						)
+					),
+				);
+			case self::STEP_SCHEMA:
+				return array(
+					$f(
+						'publishrank_schema_default_post_type',
+						'select',
+						__( 'Default structured data for posts', 'publishrank' ),
+						array(
+							'wide'    => true,
+							'san'     => 'schema_type',
+							'default' => 'NewsArticle',
+							'options' => \PublishRankSEO\Schema\SchemaTypes::default_article_types(),
+							'help'    => __( 'Tells search engines what a post is. News sites use News Article, blogs use Blog Posting, everything else Article. Editors can still choose another type for a single post.', 'publishrank' ),
+						)
+					),
+					$f(
+						'publishrank_copyright',
+						'textarea',
+						__( 'Copyright notice', 'publishrank' ),
+						array(
+							'wide'        => true,
+							'san'         => 'textarea',
+							'placeholder' => '© %current_year% ' . get_bloginfo( 'name' ),
+							'help'        => __( 'Optional. Added to article structured data. Write %current_year% and the year changes by itself every January.', 'publishrank' ),
+						)
+					),
+					$f(
+						'publishrank_auto_year',
+						'toggle',
+						__( 'Keep copyright years up to date automatically', 'publishrank' ),
+						array(
+							'wide'    => true,
+							'san'     => 'bool',
+							'default' => 1,
+							'help'    => __( 'A notice typed as “© 2024 Your name” is shown with the current year, and “© 2019–2024” keeps 2019. Article publication dates are never changed.', 'publishrank' ),
+						)
+					),
+				);
+			case self::STEP_TECH:
+				return array(
+					$f( 'publishrank_indexnow_enabled', 'toggle', __( 'Tell Bing, Yandex and other IndexNow search engines about new and updated pages', 'publishrank' ), array( 'wide' => true, 'san' => 'bool', 'default' => 0, 'help' => __( 'A key is created for you. Google does not use IndexNow; it reads your sitemap.', 'publishrank' ) ) ),
+					$f( 'publishrank_llms_txt_enabled', 'toggle', __( 'Publish an llms.txt file for AI assistants', 'publishrank' ), array( 'wide' => true, 'san' => 'bool', 'default' => 1, 'help' => __( 'A short, readable summary of your site at /llms.txt.', 'publishrank' ) ) ),
+					$f( 'publishrank_redirect_auto_enabled', 'toggle', __( 'Redirect the old address automatically when a page address changes', 'publishrank' ), array( 'wide' => true, 'san' => 'bool', 'default' => 1, 'help' => __( 'Visitors and search engines that open the old address are sent to the new one.', 'publishrank' ) ) ),
+					$f( 'publishrank_noindex_author_archives', 'toggle', __( 'Keep author archive pages out of search results', 'publishrank' ), array( 'san' => 'bool', 'default' => 0, 'help' => __( 'Useful on a site with one author, where the archive repeats the blog page.', 'publishrank' ) ) ),
+					$f( 'publishrank_noindex_date_archives', 'toggle', __( 'Keep date archive pages out of search results', 'publishrank' ), array( 'san' => 'bool', 'default' => 0, 'help' => __( 'Monthly and yearly lists rarely help searchers.', 'publishrank' ) ) ),
+				);
+			case self::STEP_SECURITY:
+				return array(
+					$f(
+						'publishrank_login_hide',
+						'toggle',
+						__( 'Move my sign-in page to a private address', 'publishrank' ),
+						array(
+							'wide'    => true,
+							'san'     => 'bool',
+							'default' => \PublishRankSEO\AccessShield\LoginBridge::enabled() ? 1 : 0,
+							'store'   => false,
+							'help'    => __( 'Optional. When this is off, nothing about signing in changes and you keep using wp-login.php.', 'publishrank' ),
+						)
+					),
 					$f(
 						'publishrank_login_slug',
 						'slug',
 						__( 'Private login address', 'publishrank' ),
 						array(
 							'san'         => 'login_slug',
-							'required'    => true,
 							'wide'        => true,
-							'default'     => 'login',
-							'placeholder' => 'login',
+							'default'     => self::suggested_login_slug(),
+							'placeholder' => 'desk-4k7m2x',
 							'help'        => __( 'Your sign-in page moves here. wp-login.php and wp-admin are hidden from visitors who are not signed in. Bookmark the new address.', 'publishrank' ),
 						)
 					),
@@ -628,7 +746,7 @@ final class OnboardingPage {
 	 * @return string[]
 	 */
 	public static function setup_keys() {
-		$keep = array( 'publishrank_seo_news_enabled', 'publishrank_seo_news_post_types', 'publishrank_sitemap_post_types', 'publishrank_seo_title_separator', 'publishrank_login_slug', 'publishrank_login_redirect' ); // Also editable in Settings.
+		$keep = array( 'publishrank_seo_news_enabled', 'publishrank_seo_news_post_types', 'publishrank_sitemap_post_types', 'publishrank_seo_title_separator', 'publishrank_login_slug', 'publishrank_login_redirect', 'publishrank_seo_title_template_post', 'publishrank_seo_title_template_page', 'publishrank_seo_title_template_archive', 'publishrank_sitemap_pages_enabled', 'publishrank_sitemap_taxonomies_enabled', 'publishrank_sitemap_authors_enabled', 'publishrank_sitemap_attachments_enabled', 'publishrank_schema_default_post_type', 'publishrank_indexnow_enabled', 'publishrank_llms_txt_enabled', 'publishrank_redirect_auto_enabled', 'publishrank_noindex_author_archives', 'publishrank_noindex_date_archives', 'publishrank_site_type_apply', 'publishrank_login_hide' ); // Also editable in Settings.
 		$keys = array( 'publishrank_social_profiles', 'publishrank_copyright', 'publishrank_identity_person_name', 'publishrank_identity_person_alternate_name', 'publishrank_identity_person_description', 'publishrank_identity_person_image', 'publishrank_identity_person_email' );
 		foreach ( array_keys( self::steps() ) as $step ) {
 			foreach ( self::fields( $step ) as $field ) {
@@ -670,6 +788,19 @@ final class OnboardingPage {
 
 	/** Current stored value for a field, honouring legacy fallbacks and defaults. */
 	private function value( array $field ) {
+		if ( empty( $field['store'] ) ) {
+			return $field['default']; // Asked each time, never stored.
+		}
+		if ( 'toggle' === $field['type'] ) {
+			// A switch saved as false must show as off, not fall back to a default of "on".
+			// WordPress stores a registered true/false setting that is off as an empty string, so "saved as off"
+			// and "never saved" must be told apart with a marker instead of by the value.
+			$unset = new \stdClass();
+			$raw   = get_option( $field['key'], $unset );
+			if ( $unset !== $raw ) {
+				return empty( $raw ) || 'false' === $raw ? 0 : 1;
+			}
+		}
 		$value = get_option( $field['key'], '' );
 		if ( '' === (string) $value ) {
 			foreach ( (array) $field['fallback'] as $legacy ) {
@@ -1026,6 +1157,11 @@ final class OnboardingPage {
 	 * ---------------------------------------------------------------- */
 
 	/** Sanitize a raw submitted value according to a field's sanitizer key. */
+	/** A valid, hard-to-guess suggestion for the private sign-in address (stable for the day so reloads do not change it). */
+	public static function suggested_login_slug() {
+		return 'desk-' . substr( strtolower( preg_replace( '/[^a-z0-9]/i', '', wp_hash( 'publishrank-login-' . gmdate( 'Y-m-d' ) . home_url() ) ) ), 0, 6 );
+	}
+
 	private function clean( array $field, $raw, SettingsPage $settings ) {
 		$san = $field['san'];
 		if ( 'posttypes' === $field['type'] ) {
@@ -1043,6 +1179,12 @@ final class OnboardingPage {
 				return empty( $raw ) ? 0 : 1;
 			case 'country':
 				return \PublishRankSEO\Core\Countries::sanitize( $raw );
+			case 'site_type':
+				$type = sanitize_key( (string) $raw );
+				return isset( self::site_types()[ $type ] ) ? $type : '';
+			case 'schema_type':
+				$type = sanitize_text_field( (string) $raw );
+				return isset( \PublishRankSEO\Schema\SchemaTypes::default_article_types()[ $type ] ) ? $type : (string) get_option( 'publishrank_schema_default_post_type', 'NewsArticle' );
 			case 'login_slug':
 				return \PublishRankSEO\AccessShield\LoginBridge::clean_login_slug( (string) $raw );
 			case 'redirect_slug':
@@ -1062,13 +1204,19 @@ final class OnboardingPage {
 		$errors   = array();
 		$slug_error = false;
 
-		if ( 2 === $step && isset( $_POST['publishrank_identity_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( self::STEP_PUBLISHER === $step && isset( $_POST['publishrank_identity_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			$identity = $settings->sanitize_identity_type( sanitize_text_field( wp_unslash( $_POST['publishrank_identity_type'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		}
 		$is_person = 'person' === $identity;
 
+		// 3.2: hiding the sign-in page is a choice, not a requirement. Unless the owner switches it on here,
+		// nothing on the Security step is written and wp-login.php keeps working as before.
+		$hide_login = self::STEP_SECURITY === $step && ! empty( $_POST['publishrank_login_hide'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		foreach ( self::fields( $step ) as $field ) {
 			if ( ( 'org' === $field['for'] && $is_person ) || ( 'person' === $field['for'] && ! $is_person ) ) {
+				continue;
+			}
+			if ( empty( $field['store'] ) || ( self::STEP_SECURITY === $step && ! $hide_login ) ) {
 				continue;
 			}
 			$raw   = isset( $_POST[ $field['key'] ] ) ? map_deep( wp_unslash( $_POST[ $field['key'] ] ), 'sanitize_textarea_field' ) : ( 'toggle' === $field['type'] ? 0 : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -1094,11 +1242,24 @@ final class OnboardingPage {
 		}
 
 		// Saving the Security step is the moment the owner has seen the new address: the Access Shield login address may now switch on.
-		if ( 8 === $step && ! $slug_error ) {
+		if ( self::STEP_SECURITY === $step && $hide_login && ! $slug_error ) {
 			\PublishRankSEO\AccessShield\LoginBridge::confirm_login_address();
 		}
 
-		if ( 7 === $step ) {
+		if ( self::STEP_TYPE === $step && ! empty( $_POST['publishrank_site_type_apply'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			// The owner asked for the recommended settings of this site type.
+			foreach ( self::site_type_defaults( (string) get_option( 'publishrank_site_type', '' ) ) as $opt => $val ) {
+				if ( 'publishrank_seo_publisher_type' === $opt && $is_person ) {
+					continue;
+				}
+				update_option( $opt, $val );
+			}
+		}
+		if ( self::STEP_TECH === $step && get_option( 'publishrank_indexnow_enabled', false ) && ! get_option( 'publishrank_indexnow_key', '' ) ) {
+			update_option( 'publishrank_indexnow_key', wp_generate_password( 32, false, false ), false );
+		}
+
+		if ( self::STEP_LOCAL === $step ) {
 			$local_input = isset( $_POST['local_seo'] ) && is_array( $_POST['local_seo'] ) ? map_deep( wp_unslash( $_POST['local_seo'] ), 'sanitize_textarea_field' ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			// Merge with the stored profile so the wizard's short form never erases fields only the Local SEO screen edits.
 			update_option( 'publishrank_local_seo_profile', \PublishRankSEO\SEO\LocalSEO::sanitize_profile( array_merge( \PublishRankSEO\SEO\LocalSEO::profile(), $local_input ) ) );
@@ -1177,7 +1338,7 @@ final class OnboardingPage {
 
 	/** Steps that have no required fields and may be skipped. @return int[] */
 	public static function optional_steps() {
-		return array( 3, 4, 5, 6, 7 );
+		return array( self::STEP_DETAILS, self::STEP_TYPE, self::STEP_SOCIAL, self::STEP_SEARCH, self::STEP_CONTENT, self::STEP_SCHEMA, self::STEP_TECH, self::STEP_LOCAL, self::STEP_SECURITY );
 	}
 
 	/** Render a single field. */
@@ -1219,6 +1380,16 @@ final class OnboardingPage {
 				echo '<label class="prw-choice"><input type="radio" name="' . esc_attr( $key ) . '" value="' . esc_attr( $option ) . '"' . checked( $value, $option, false ) . ' data-prw-identity /><span class="prw-choice__icon" aria-hidden="true"><i class="fa-solid ' . esc_attr( $copy[2] ) . '"></i></span><span class="prw-choice__text"><b>' . esc_html( $copy[0] ) . '</b><small>' . esc_html( $copy[1] ) . '</small></span><span class="prw-choice__check" aria-hidden="true"><i class="fa-solid fa-check"></i></span></label>';
 			}
 			echo '</div>';
+		} elseif ( 'cards' === $field['type'] ) {
+			// 3.2: one choice out of several, each with a plain description (used for the site type).
+			echo '<span class="prw-label" id="' . esc_attr( $id . '_label' ) . '">' . esc_html( $field['label'] ) . '</span><div class="prw-choices prw-choices--grid" role="radiogroup" aria-labelledby="' . esc_attr( $id . '_label' ) . '">';
+			foreach ( (array) $field['options'] as $option => $copy ) {
+				echo '<label class="prw-choice"><input type="radio" name="' . esc_attr( $key ) . '" value="' . esc_attr( $option ) . '"' . checked( (string) $value, (string) $option, false ) . ' /><span class="prw-choice__icon" aria-hidden="true"><i class="fa-solid ' . esc_attr( $copy[2] ) . '"></i></span><span class="prw-choice__text"><b>' . esc_html( $copy[0] ) . '</b><small>' . esc_html( $copy[1] ) . '</small></span></label>';
+			}
+			echo '</div>';
+			if ( $field['help'] ) {
+				echo '<small class="prw-help" id="' . esc_attr( 'prw_help_' . $key ) . '">' . esc_html( $field['help'] ) . '</small>';
+			}
 		} elseif ( 'toggle' === $field['type'] ) {
 			echo '<input type="hidden" name="' . esc_attr( $key ) . '" value="0" /><label class="prw-switch-row" for="' . esc_attr( $id ) . '"><span class="prw-switch-row__text"><b>' . esc_html( $field['label'] ) . '</b>' . ( $field['help'] ? '<small>' . esc_html( $field['help'] ) . '</small>' : '' ) . '</span><span class="pr-switch"><input id="' . esc_attr( $id ) . '" type="checkbox" name="' . esc_attr( $key ) . '" value="1"' . checked( (bool) $value, true, false ) . ' /><span class="pr-switch__track"><span class="pr-switch__thumb"></span></span></span></label>';
 		} else {
@@ -1333,11 +1504,14 @@ final class OnboardingPage {
 			array( 2, 'fa-building', 'person' === PublicationProfile::identity_type() ? __( 'Publisher · person', 'publishrank' ) : __( 'Publisher · organization', 'publishrank' ), '' !== $name ? $name : PublicationProfile::publication_name(), '' !== $name ),
 			array( 2, 'fa-earth-europe', __( 'Country', 'publishrank' ), '' !== $country ? $country : __( 'Not set', 'publishrank' ), '' !== $country ),
 			/* translators: %d: number of social profiles. */
-			array( 4, 'fa-share-nodes', __( 'Social profiles', 'publishrank' ), sprintf( _n( '%d profile', '%d profiles', $social, 'publishrank' ), $social ), $social > 0 ),
-			array( 5, 'fa-heading', __( 'Homepage SEO title', 'publishrank' ), $title, '' !== trim( (string) get_option( 'publishrank_home_title', '' ) ) ),
-			array( 6, 'fa-sitemap', __( 'Sitemaps', 'publishrank' ), ( $news ? __( 'News sitemap on', 'publishrank' ) : __( 'News sitemap off', 'publishrank' ) ) . ' · ' . str_replace( ',', ', ', (string) get_option( 'publishrank_seo_news_post_types', 'post' ) ), $news ),
-			array( 7, 'fa-location-dot', __( 'Local business', 'publishrank' ), ! empty( $local['enabled'] ) ? ( ! empty( $local['name'] ) ? (string) $local['name'] : __( 'Local business on', 'publishrank' ) ) : __( 'Local SEO off', 'publishrank' ), ! empty( $local['enabled'] ) ),
-			array( 8, 'fa-user-shield', __( 'Private login address', 'publishrank' ), \PublishRankSEO\AccessShield\LoginBridge::enabled() ? '/' . \PublishRankSEO\AccessShield\LoginBridge::current_login_slug() : __( 'Access Shield login address is off', 'publishrank' ), \PublishRankSEO\AccessShield\LoginBridge::enabled() ),
+			array( self::STEP_SOCIAL, 'fa-share-nodes', __( 'Social profiles', 'publishrank' ), sprintf( _n( '%d profile', '%d profiles', $social, 'publishrank' ), $social ), $social > 0 ),
+			array( self::STEP_SEARCH, 'fa-heading', __( 'Homepage SEO title', 'publishrank' ), $title, '' !== trim( (string) get_option( 'publishrank_home_title', '' ) ) ),
+			array( self::STEP_CONTENT, 'fa-sitemap', __( 'Sitemaps', 'publishrank' ), ( $news ? __( 'News sitemap on', 'publishrank' ) : __( 'News sitemap off', 'publishrank' ) ) . ' · ' . str_replace( ',', ', ', (string) get_option( 'publishrank_seo_news_post_types', 'post' ) ), $news ),
+			array( self::STEP_TYPE, 'fa-shapes', __( 'Site type', 'publishrank' ), isset( self::site_types()[ (string) get_option( 'publishrank_site_type', '' ) ] ) ? self::site_types()[ (string) get_option( 'publishrank_site_type', '' ) ][0] : __( 'Not chosen', 'publishrank' ), '' !== (string) get_option( 'publishrank_site_type', '' ) ),
+			array( self::STEP_SCHEMA, 'fa-diagram-project', __( 'Default structured data for posts', 'publishrank' ), (string) get_option( 'publishrank_schema_default_post_type', 'NewsArticle' ), true ),
+			array( self::STEP_TECH, 'fa-gears', __( 'Technical', 'publishrank' ), ( get_option( 'publishrank_indexnow_enabled', false ) ? __( 'IndexNow on', 'publishrank' ) : __( 'IndexNow off', 'publishrank' ) ) . ' · ' . ( get_option( 'publishrank_redirect_auto_enabled', 1 ) ? __( 'automatic redirects on', 'publishrank' ) : __( 'automatic redirects off', 'publishrank' ) ), (bool) get_option( 'publishrank_indexnow_enabled', false ) ),
+			array( self::STEP_LOCAL, 'fa-location-dot', __( 'Local business', 'publishrank' ), ! empty( $local['enabled'] ) ? ( ! empty( $local['name'] ) ? (string) $local['name'] : __( 'Local business on', 'publishrank' ) ) : __( 'Local SEO off', 'publishrank' ), ! empty( $local['enabled'] ) ),
+			array( self::STEP_SECURITY, 'fa-user-shield', __( 'Private login address', 'publishrank' ), \PublishRankSEO\AccessShield\LoginBridge::enabled() ? '/' . \PublishRankSEO\AccessShield\LoginBridge::current_login_slug() : __( 'Not moved: wp-login.php is used', 'publishrank' ), \PublishRankSEO\AccessShield\LoginBridge::enabled() ),
 		);
 		echo '<ul class="prw-recap">';
 		foreach ( $items as $item ) {
@@ -1516,21 +1690,24 @@ final class OnboardingPage {
 	/** Heading and lead sentence for a step. @return array{0:string,1:string} */
 	private function step_copy( $step, $is_person ) {
 		$lead = array(
-			1 => array( __( 'Welcome to PublishRank', 'publishrank' ), __( 'This one-time setup tells search engines who publishes this site. It takes about three minutes, and everything can be edited later.', 'publishrank' ) ),
-			2 => array( __( 'Who publishes this site?', 'publishrank' ), __( 'Powers your Organization/Person schema and keeps publisher information consistent across search surfaces. Fields marked * are required.', 'publishrank' ) ),
-			3 => array( $is_person ? __( 'About the publisher', 'publishrank' ) : __( 'Organization details', 'publishrank' ), __( 'All optional. Only add details that are public and accurate.', 'publishrank' ) ),
-			4 => array( __( 'Social profiles and sharing', 'publishrank' ), __( 'Official profiles become the schema sameAs list. Enter a handle or a full URL.', 'publishrank' ) ),
-			5 => array( __( 'Search appearance and verification', 'publishrank' ), __( 'Homepage title and description, plus ownership verification for search engines.', 'publishrank' ) ),
-			6 => array( __( 'Content scope', 'publishrank' ), __( 'Choose which content types appear in your sitemaps.', 'publishrank' ) ),
-			7 => array( __( 'Local business (optional)', 'publishrank' ), __( 'Only enable this if the publication has a real, public-facing business location.', 'publishrank' ) ),
-			8 => array( __( 'Protect your sign-in page', 'publishrank' ), __( 'Choose a private address for the WordPress login. Fields marked * are required. You can change this any time in General Settings.', 'publishrank' ) ),
-			9 => array( __( 'Review and finish', 'publishrank' ), __( 'Check your configuration, then finish. Ongoing controls such as the News window, breadcrumbs and robots live in General Settings.', 'publishrank' ) ),
+			self::STEP_WELCOME   => array( __( 'Welcome to PublishRank', 'publishrank' ), __( 'This setup tells search engines who publishes this site and how you want it to appear. It takes about five minutes. Every step shows what is saved now, nothing is replaced until you press “Save & continue”, and you can come back at any time.', 'publishrank' ) ),
+			self::STEP_PUBLISHER => array( __( 'Who publishes this site?', 'publishrank' ), __( 'Powers your Organization/Person schema and keeps publisher information consistent across search surfaces. Fields marked * are required.', 'publishrank' ) ),
+			self::STEP_DETAILS   => array( $is_person ? __( 'About the publisher', 'publishrank' ) : __( 'Organization details', 'publishrank' ), __( 'All optional. Only add details that are public and accurate.', 'publishrank' ) ),
+			self::STEP_TYPE      => array( __( 'What kind of website is this?', 'publishrank' ), __( 'Your answer lets PublishRank suggest sensible settings. Choosing a type changes nothing by itself.', 'publishrank' ) ),
+			self::STEP_SOCIAL    => array( __( 'Social profiles and sharing', 'publishrank' ), __( 'Official profiles become the schema sameAs list. Enter a handle or a full URL.', 'publishrank' ) ),
+			self::STEP_SEARCH    => array( __( 'Search appearance and SEO defaults', 'publishrank' ), __( 'Your homepage title and description, how titles are built for every other page, and the codes that prove to search engines that the site is yours.', 'publishrank' ) ),
+			self::STEP_CONTENT   => array( __( 'Sitemaps', 'publishrank' ), __( 'A sitemap is the list of pages you want search engines to find. Choose what goes on it.', 'publishrank' ) ),
+			self::STEP_SCHEMA    => array( __( 'Structured data (schema)', 'publishrank' ), __( 'Structured data describes your content to search engines in their own vocabulary. These are the site-wide defaults; Schema Studio has the detailed templates.', 'publishrank' ) ),
+			self::STEP_TECH      => array( __( 'Search integrations and technical SEO', 'publishrank' ), __( 'Switches that work in the background. The values shown are your current settings.', 'publishrank' ) ),
+			self::STEP_LOCAL     => array( __( 'Local business (optional)', 'publishrank' ), __( 'Only enable this if the publication has a real, public-facing business location.', 'publishrank' ) ),
+			self::STEP_SECURITY  => array( __( 'Protect your sign-in page (optional)', 'publishrank' ), __( 'You can move the WordPress sign-in page to a private address so that bots cannot find it. This is your choice: skip the step and signing in stays exactly as it is.', 'publishrank' ) ),
+			self::STEP_READY     => array( __( 'Review and finish', 'publishrank' ), __( 'Check your configuration, then finish. Use the pencil next to a line to change it. Everything stays editable in General Settings and here.', 'publishrank' ) ),
 		);
 		return $lead[ $step ];
 	}
 
 	private function render_step_body( $step, $is_person, $locked, $edit_base = '' ) {
-		if ( 1 === $step ) {
+		if ( self::STEP_WELCOME === $step ) {
 			$quick = array(
 				array( 'fa-building', __( 'Publisher identity', 'publishrank' ), __( 'Your publication name, logo and country, used in schema, Open Graph and the News sitemap.', 'publishrank' ) ),
 				array( 'fa-magnifying-glass', __( 'Search appearance', 'publishrank' ), __( 'Homepage title, social profiles, verification codes and which content goes in your sitemaps.', 'publishrank' ) ),
@@ -1561,7 +1738,7 @@ final class OnboardingPage {
 			}
 			return;
 		}
-		if ( 7 === $step ) {
+		if ( self::STEP_LOCAL === $step ) {
 			$this->render_local_step();
 			return;
 		}
@@ -1574,7 +1751,7 @@ final class OnboardingPage {
 			$this->recap( $edit_base );
 			return;
 		}
-		if ( 8 === (int) $step ) {
+		if ( self::STEP_SECURITY === (int) $step ) {
 			$this->render_login_url_notice();
 		}
 		echo '<div class="prw-fields">';
@@ -1582,7 +1759,7 @@ final class OnboardingPage {
 			$this->render_field( $field, $is_person );
 		}
 		echo '</div>';
-		if ( 5 === (int) $step ) {
+		if ( self::STEP_SEARCH === (int) $step ) {
 			$this->render_home_preview();
 		}
 	}
