@@ -1,5 +1,7 @@
 # PublishRank SEO for WordPress
 
+🎉 **Happy New Year 2027!** Wishing every publisher, business and creator a bright year of better publishing. Start 2027 with PublishRank 3.2.0 — Smart Coach, Schema Studio templates, a 12-step Setup Wizard and automatic year updates that roll your copyright notices into the new year on their own. Watch the [3.2.0 demo](https://publishrankseo.vercel.app/video) or [download the free plugin](https://publishrankseo.vercel.app/downloads/PublishRank-3.2.0.zip).
+
 ## What's new in 3.2.0
 
 PublishRank 3.2.0 adds Smart Coach in the editor, Schema Studio with 75 ready-made templates and every Schema.org type, a 12-step Setup Wizard, a rebuilt Site Navigation with your own names for pages, automatic year updates, and starter translations in 14 languages. Read the [3.2.0 release notes](https://publishrankseo.vercel.app/changelog#v3-2-0).
@@ -48,6 +50,10 @@ Release-specific test results and limits belong to their own release reports. Th
 - **Automatic year:** copyright notices and year tokens follow the current year; publication years are never changed.
 - **Languages:** starter translations for Arabic, Persian, Hindi, Bengali, Chinese (Simplified), Japanese, Korean, Russian, French, German, Spanish and Portuguese (Brazil and Portugal), plus Urdu — 14 languages, with right-to-left layout in Arabic and Urdu. Schema.org type names stay untranslated.
 - Existing settings, saved schema templates and public output of unchanged features are preserved. See `docs/release-3.2.0/`.
+
+## Recent releases: 3.1.1 and 3.1.0
+- **3.1.1:** the Action Centre now sits directly under Dashboard in the PublishRank menu, on desktop and phone, with a “New” label.
+- **3.1.0 — Action Centre:** Query Intelligence, Click Rescue, Content Decay, Topic Clusters, Site Audit and the Issue Resolution Centre in one reviewable workspace, plus deeper block/Classic editor analysis (vague or thin sections, heading order, repeated text, old years, image text) with a reason for every finding. No ranking improvement is promised and nothing is rewritten automatically.
 
 ## Historical release: 2.27.1
 - Fixed stale cached WordPress toolbar CSS when version hiding is enabled by adding a non-revealing per-release cache token to core asset URLs.
