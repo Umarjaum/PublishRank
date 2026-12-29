@@ -24,7 +24,7 @@ PublishRank 3.2.0 adds Smart Coach in the editor, Schema Studio with 75 ready-ma
 
 ![PublishRank](assets/images/publishrank-brand-mark.png)
 
-**Free, open-source WordPress SEO that helps businesses, stores, creators and publishers prepare pages for search engines and relevant public search queries.**
+**Free, open-source WordPress SEO for technical SEO, search optimization, metadata, structured data, XML and News sitemaps, Smart Coach and WooCommerce.**
 
 PublishRank combines technical SEO, metadata, connected structured data, XML and News sitemaps, Local SEO, WooCommerce SEO, redirects, security, analytics and optional editorial workflows. These tools help prepare public pages for discovery; search engines decide what to crawl, index and display.
 
@@ -43,6 +43,8 @@ Release-specific test results and limits belong to their own release reports. Th
 - **WordPress.org listing:** <https://wordpress.org/plugins/publishrank/>
 
 ### 3.2.0 release highlights
+- **Image Optimization 2.0:** attachment audits for alt text, file size, dimensions and format; local alt-text suggestions that require approval; and optional native lazy loading and async decoding delivery controls.
+- **Advanced image editing:** per-image metadata, rights, preview, resize, quality, format, rotation and flip controls with original-file preservation.
 - **Smart Coach in the editor** (block editor and Classic Editor): what a searcher most likely wants for your focus keyword, a headline check, and next steps most important first. It runs on your own site; no text is sent anywhere.
 - **Schema Studio:** Simple and Advanced modes, 75 ready-made templates in 19 categories, and a type chooser listing every Schema.org type (1,016 types, 1,624 properties bundled) with live JSON-LD preview on a real page.
 - **12-step Setup Wizard:** publisher, details, site type, social, search appearance, sitemaps, schema, technical SEO, local, security and review — with validation, Skip and revisiting; recommended settings apply only if you tick the box.
@@ -111,6 +113,10 @@ Older captures from the 2.25.0 interface set, kept as historical examples:
 ![PublishRank SEO score](docs/screenshots/publishrank-seo-score.png)
 
 ![PublishRank Newsroom](docs/screenshots/publishrank-newsroom.png)
+
+## 3.0.0 screenshot collection
+
+The supplied [3.0.0 verification screenshot collection](docs/screenshots/release-3.0.0/README.md) includes 64 admin captures, 22 frontend and phone captures, and the verification metadata for that release environment.
 
 See the [full official interface screenshot gallery](https://publishrankseo.vercel.app/features#product-screenshots) for the complete set of dashboard, SEO, schema, sitemap and newsroom screens.
 

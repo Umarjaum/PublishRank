@@ -167,6 +167,7 @@ final class Plugin {
 		$this->loader->register( \PublishRankSEO\Schema\Studio\RestApi::class, false );
 		$this->loader->register( \PublishRankSEO\Schema\Studio\PostPanel::class, false );
 		$this->loader->register( \PublishRankSEO\MediaLinks\Module::class, false );
+		$this->loader->register( \PublishRankSEO\MediaLinks\ImageOptimization::class, false );
 		$this->loader->register( \PublishRankSEO\SEO\SiteNavigation::class, false );
 		$this->loader->register( \PublishRankSEO\Core\CurrentYear::class, false );
 		$this->loader->register( \PublishRankSEO\Integrations\WooCommerceSEO::class, false );

@@ -1,6 +1,6 @@
 === PublishRank ===
 Contributors: umarjaum
-Tags: seo, sitemap, schema, news, redirects
+Tags: seo, technical seo, sitemap, schema, news seo
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
@@ -9,11 +9,11 @@ License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: publishrank
 
-Free WordPress SEO plugin for publishers, businesses and stores: News sitemaps, schema, metadata, redirects, Smart Coach and WooCommerce SEO.
+Free WordPress SEO plugin for search optimization: technical SEO, metadata, JSON-LD schema, XML and News sitemaps, Smart Coach and WooCommerce SEO.
 
 == Description ==
 
-PublishRank is a free, open-source WordPress SEO plugin for news publishers, newspapers, magazines, blogs, businesses, stores and service providers. It covers technical SEO, News SEO, Local SEO and WooCommerce SEO in one place: XML and Google News sitemaps, connected JSON-LD schema, SEO titles and descriptions, canonicals, robots controls, redirects, breadcrumbs, social previews, and a live SEO score in the editor.
+PublishRank is a free, open-source WordPress SEO plugin for news publishers, newspapers, magazines, blogs, businesses, stores and service providers. Optimize technical SEO and on-page search content with SEO titles and descriptions, focus-keyword guidance, canonicals, index controls, redirects, breadcrumbs, connected JSON-LD schema, XML and Google News sitemaps, social previews and a live editor SEO score. PublishRank also includes Local SEO, WooCommerce SEO and optional newsroom workflows.
 
 **Watch PublishRank 3.2.0 in action (7m 45s demo):** [PublishRank 3.2.0 demo video](https://ps.w.org/publishrank/assets/publishrank-3.2.0-demo.mp4) — the Setup Wizard, Site Navigation schema, Smart Coach in the editor, Schema Studio templates and the Arabic right-to-left interface.
 
@@ -27,6 +27,8 @@ Copyright and project rights: Muhammad Umar Jabbar.
 
 Features include:
 
+* **Image Optimization 2.0** — audit recent Media Library images for missing alt text, oversized files and dimensions, review local alt-text suggestions, apply only with approval and preserve existing metadata. Optional lazy loading and async decoding improve image delivery without replacing source files automatically.
+* **Advanced image editing** — preview recent images and edit alt text, title, caption, description, creator, credit, copyright and license URLs in place. Create a separately retained edited copy with per-image width, quality, format, rotation and flip controls.
 * Features screen (formerly SEO Modules) with instant on/off toggle cards for sitemaps, schema, social metadata, the live SEO score, internal links, breadcrumbs, redirects, the 404 monitor, robots.txt, llms.txt and IndexNow.
 * Floating SEO Analysis panel in the editor with a live score ring out of 100, passed checks and items to improve, plus side-by-side Google, Facebook/LinkedIn and X previews.
 * SEO titles, descriptions, canonicals, robots directives, Open Graph and X/Twitter metadata.

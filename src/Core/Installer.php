@@ -63,6 +63,8 @@ final class Installer {
 				'publishrank_seo_title_template_archive'  => '%%title%% %%sep%% %%sitename%%',
 				'publishrank_seo_image_sitemap'           => 1,
 				'publishrank_image_license_url'           => '',
+				'publishrank_image_lazy_loading'          => 1,
+				'publishrank_image_async_decoding'        => 1,
 				'publishrank_seo_video_sitemap'           => 1,
 				'publishrank_seo_media_post_types'        => 'all',
 				// Visible footer credit is opt-in only: off until an administrator ticks the box.

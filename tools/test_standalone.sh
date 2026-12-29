@@ -7,17 +7,19 @@ mapfile -t tests < <(
   find tests -maxdepth 1 -type f -name '*.php' \
     ! -name 'bootstrap.php' \
     ! -name 'run.php' \
+    ! -name '*-integration.php' \
+    ! -name '*-test.php' \
     ! -name 'PublishRankTestCase.php' \
     -print | sort
 )
 if ((${#tests[@]} == 0)); then
-  echo "No standalone PHP tests found." >&2
-  exit 1
+  echo "No standalone-only PHP tests found; WordPress integration tests are run separately."
+else
+  for test in "${tests[@]}"; do
+    printf '\n==> %s\n' "$test"
+    php "$test"
+  done
 fi
-for test in "${tests[@]}"; do
-  printf '\n==> %s\n' "$test"
-  php "$test"
-done
 
 if [[ -n "${PR_WP_PATH:-}" ]]; then
   printf '\n==> WordPress integration tests\n'

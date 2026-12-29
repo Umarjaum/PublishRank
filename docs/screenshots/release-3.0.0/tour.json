@@ -1,0 +1,552 @@
+[
+ {
+  "slug": "publishrank-seo-dashboard",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Dashboard",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-modules",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Features",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-onboarding",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "PublishRank Setup",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-analytics",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Analytics",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-seo-score",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "SEO Score",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-author-expertise",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Author Expertise",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-publisher-toolkit",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Publisher Toolkit",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-image-optimizer",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Image Optimizer",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-seo-internal-links",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Content Graph",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-link-intelligence",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Link Health Audit",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-local-seo",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Local SEO",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "uj-newsroom",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Newsroom",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "uj-newsroom-board",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Editorial Board",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "uj-newsroom-calendar",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Newsroom Calendar",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "uj-newsroom-activity",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Activity History",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "uj-newsroom-notifications",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Notifications",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "uj-newsroom-settings",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Configuration",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "uj-newsroom-roles",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Roles & permissions",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-search-console",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Google Search Console",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-sitemap-health",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Sitemap Hub",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-indexnow",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "IndexNow",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-baidu",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Baidu & Search Engines",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-google-preferred-sources",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Google Preferred Sources",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-verification",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Site Verification",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-schema",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Schema",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-breadcrumbs",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Breadcrumbs",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-site-navigation",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Site Navigation SEO",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-feeds",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "RSS Feeds",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-mastodon",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Mastodon",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-seo-robots",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Robots.txt",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-crawl-optimization",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Crawl Optimization",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-llms-txt",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "AI & llms.txt",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-insights",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "PublishRank Insights",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-seo-redirects",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Redirects",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-seo-404",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "404 Monitor",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-traffic-guard",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Traffic Guard",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-seo-config-history",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "SEO Configuration History",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-seo-diagnostics",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "PublishRank Diagnostics",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "PublishRank Settings",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-pr-settings-titles",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "PublishRank Settings",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-pr-settings-portability",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "PublishRank Settings",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-documentation",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Help & documentation",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-access-shield",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Access Shield",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-ai-visibility",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "AI Visibility",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-publishing-desk",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Publishing Desk",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-whats-new",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "News & What's New",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-schema-studio",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Schema Studio",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-media-links",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Media Link Manager",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-seo-portability",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "SEO Migration & Portability",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank_faq",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": false,
+  "title": "FAQ Collections",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank_source",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": false,
+  "title": "Source Directory",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-woocommerce",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "WooCommerce SEO",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-theme-seo",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Theme SEO & Masking",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-seo-inspector",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "SEO Inspector",
+  "js": [],
+  "console": []
+ },
+ {
+  "slug": "publishrank-roles",
+  "status": 200,
+  "php": "",
+  "overflow": 0,
+  "skin": true,
+  "title": "Roles & permissions",
+  "js": [],
+  "console": []
+ }
+]

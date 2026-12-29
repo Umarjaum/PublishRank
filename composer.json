@@ -1,6 +1,6 @@
 {
 	"name": "publishrank/publishrank",
-	"description": "PublishRank — SEO, schema, sitemaps and newsroom tools for news publishers.",
+	"description": "PublishRank — a free WordPress SEO plugin for technical SEO, metadata, JSON-LD schema, XML and News sitemaps, Smart Coach and WooCommerce SEO.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": { "php": ">=7.4" },

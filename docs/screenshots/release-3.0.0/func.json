@@ -1,0 +1,264 @@
+[
+ [
+  "designer preview reflects look + phone mode",
+  true,
+  "publishrank-breadcrumbs publishrank-breadcrumbs--glass publishrank-breadcrumbs--size-medium publishrank-breadcrumbs--align-left publishrank-breadcrumbs--m-collapse publishrank-breadcrumbs--truncate"
+ ],
+ [
+  "settings saved notice",
+  true,
+  ""
+ ],
+ [
+  "settings persist after reload",
+  true,
+  [
+   "glass",
+   "collapse",
+   "30"
+  ]
+ ],
+ [
+  "front end uses saved look/mode",
+  true,
+  "publishrank-breadcrumbs publishrank-breadcrumbs--glass publishrank-breadcrumbs--size-medium publishrank-breadcrumbs--align-left publishrank-breadcrumbs--m-collapse publishrank-breadcrumbs--truncate"
+ ],
+ [
+  "desktop: shortened current keeps full title",
+  true,
+  ""
+ ],
+ [
+  "desktop: collapse control hidden",
+  true,
+  ""
+ ],
+ [
+  "exactly one BreadcrumbList with 5 items",
+  true,
+  [
+   "Home",
+   "World News",
+   "Asia Pacific",
+   "Economy and Markets",
+   "Central bank holds interest rates steady as regional exporters post their strongest quarter in a decade"
+  ]
+ ],
+ [
+  "BreadcrumbList ends with the full title",
+  true,
+  [
+   "Central bank holds interest rates steady as regional exporters post their strongest quarter in a decade"
+  ]
+ ],
+ [
+  "exactly one FAQPage with 3 questions",
+  true,
+  ""
+ ],
+ [
+  "FAQ answers in schema have no 'Copy link' text",
+  true,
+  ""
+ ],
+ [
+  "FAQ search filters to 1 question",
+  true,
+  ""
+ ],
+ [
+  "FAQ shows no-results message",
+  true,
+  ""
+ ],
+ [
+  "FAQ expand all",
+  true,
+  ""
+ ],
+ [
+  "FAQ collapse all",
+  true,
+  ""
+ ],
+ [
+  "FAQ copy link puts question URL on clipboard",
+  true,
+  "http://127.0.0.1:9400/central-bank-holds-rates/#faq-who"
+ ],
+ [
+  "FAQ opens question from address fragment",
+  true,
+  ""
+ ],
+ [
+  "FAQ numbering shown",
+  true,
+  "counter(prfaq, decimal-leading-zero)"
+ ],
+ [
+  "TOC lists 4 headings incl. FAQ title",
+  true,
+  ""
+ ],
+ [
+  "TOC link jumps to heading",
+  true,
+  ""
+ ],
+ [
+  "phone wrap: all 11 looks show every crumb in full, no sideways scroll",
+  true,
+  []
+ ],
+ [
+  "phone collapse: Home, \u2026, parent, current visible",
+  true,
+  4
+ ],
+ [
+  "phone collapse: \u2026 opens full path",
+  true,
+  ""
+ ],
+ [
+  "phone scroll: row opens on the current page, page itself does not scroll sideways",
+  true,
+  {
+   "sl": 563,
+   "curLeft": 24.390625,
+   "over": 0
+  }
+ ],
+ [
+  "phone back: single parent link",
+  true,
+  ""
+ ],
+ [
+  "hide current: not shown, still in markup and schema",
+  true,
+  ""
+ ],
+ [
+  "phone article: no sideways scroll with all blocks",
+  true,
+  ""
+ ],
+ [
+  "editor: all four blocks registered",
+  true,
+  [
+   true,
+   true,
+   true,
+   true
+  ]
+ ],
+ [
+  "editor: Glass and Aurora presets offered",
+  true,
+  [
+   [
+    "glass",
+    "aurora",
+    "boxed",
+    "minimal",
+    "bold"
+   ],
+   [
+    "glass",
+    "aurora",
+    "plain"
+   ],
+   [
+    "glass",
+    "aurora",
+    "plain"
+   ]
+  ]
+ ],
+ [
+  "editor: saved PublishRank blocks load as valid",
+  true,
+  [
+   "publishrank/takeaways:true",
+   "publishrank/toc:true",
+   "publishrank/faq:true"
+  ]
+ ],
+ [
+  "TOC shortcode: unique ids for repeated headings",
+  true,
+  [
+   "#first-part",
+   "#second-part",
+   "#first-part-2"
+  ]
+ ],
+ [
+  "dashboard: feature switch saves",
+  true,
+  [
+   false,
+   true
+  ]
+ ],
+ [
+  "sidebar: current screen visible and marked",
+  true,
+  ""
+ ],
+ [
+  "sidebar: submenu stays inside the sidebar",
+  true,
+  ""
+ ],
+ [
+  "sidebar: icons share one column",
+  true,
+  [
+   14
+  ]
+ ],
+ [
+  "sidebar: More tools opens",
+  true,
+  ""
+ ],
+ [
+  "toolbar drop-down: rows aligned and equal",
+  true,
+  [
+   [
+    424,
+    36
+   ],
+   [
+    424,
+    36
+   ],
+   [
+    424,
+    36
+   ],
+   [
+    424,
+    36
+   ],
+   [
+    424,
+    36
+   ],
+   [
+    424,
+    36
+   ]
+  ]
+ ],
+ [
+  "no JavaScript errors during the run",
+  true,
+  []
+ ]
+]
